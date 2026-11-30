@@ -15466,3 +15466,10 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
 }
 /* Task grid: price in grey, like the stacked cards. */
 .task-grid .task-price { color: var(--muted); }
+/* WhatsApp bubble hugs its message: width follows the text (EN/FR), a few px past it. */
+.big-footer .cg--wa .cg__bubble { width: max-content; max-width: 100%; }
+.big-footer .cg--wa .cg__msg { position: relative; top: auto; left: auto; right: auto; display: block; padding: 9px 30px 0 17px; }
+@media (max-width: 640px) {
+  .big-footer .cg--wa .cg__bubble { width: max-content; }
+  .big-footer .cg--wa .cg__msg { top: auto; left: auto; right: auto; padding: 7px 25px 0 14px; }
+}
