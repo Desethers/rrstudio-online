@@ -15473,3 +15473,9 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
   .big-footer .cg--wa .cg__bubble { width: max-content; }
   .big-footer .cg--wa .cg__msg { top: auto; left: auto; right: auto; padding: 7px 25px 0 14px; }
 }
+/* Footer: five service links now, so trim the outer spacing to still fit a 13" screen (800px). */
+@media (min-width: 901px) {
+  .big-footer.big-footer--statement { padding-top: 36px; }
+  .big-footer.big-footer--statement .big-footer__meta { margin-top: auto; }
+  .big-footer.big-footer--statement .big-footer__nav { margin-bottom: 28px; }
+}
