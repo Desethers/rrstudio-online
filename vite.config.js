@@ -1,6 +1,5 @@
 import { defineConfig } from "vite";
 import path from "path";
-
 export default defineConfig({
   base: "/",
   server: {
@@ -26,6 +25,8 @@ export default defineConfig({
         editorialFr0: path.resolve(__dirname, "fr/use-cases/index.html"),
         editorialFr1: path.resolve(__dirname, "fr/what-we-do/index.html"),
         editorialFr2: path.resolve(__dirname, "fr/approach/index.html"),
+        chatgptFr: path.resolve(__dirname, "fr/chatgpt-galerie-art/index.html"),
+        chatgptEn: path.resolve(__dirname, "chatgpt-art-galleries/index.html"),
         // Task category pages (EN + FR).
         contact: path.resolve(__dirname, "contact/index.html"),
         contactFr: path.resolve(__dirname, "fr/contact/index.html"),

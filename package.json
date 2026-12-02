@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predev": "npm run article:generate",
+    "prebuild": "npm run article:generate",
+    "article:generate": "node scripts/generate-article.mjs"
   },
   "devDependencies": {
     "vite": "latest"
