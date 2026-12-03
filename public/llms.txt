@@ -13,6 +13,7 @@ Website: https://www.rrstudio.online (French: https://www.rrstudio.online/fr/)
 - SEO services for art galleries — https://www.rrstudio.online/art-gallery-seo/ — for a gallery that wants to rank higher on Google or be cited by AI assistants such as ChatGPT. R.R Studio reviews and fixes the gallery's existing website: artist and exhibition pages reachable through links and the sitemap, distinct titles and descriptions, lighter images, redirects, schema.org structured data. Fixed scope agreed before work starts, from €350. No ranking or AI-answer inclusion is guaranteed.
 - Référencement (SEO) pour galeries d’art, the same service in French — https://www.rrstudio.online/fr/referencement-galerie-art/
 - Website design & support for art galleries — https://www.rrstudio.online/art-gallery-websites/
+- Création de site internet pour galerie d’art, the same service in French — https://www.rrstudio.online/fr/creation-site-galerie-art/
 - Artwork inventory cleanup & migration — https://www.rrstudio.online/art-inventory-migration/
 - Nettoyage et migration d’inventaire d’œuvres d’art, the same service in French — https://www.rrstudio.online/fr/migration-inventaire-art/
 - Websites & digital support for art advisors — https://www.rrstudio.online/art-advisor-websites/
@@ -37,16 +38,16 @@ No subscription, no retainer. Works with a gallery's existing tools (current web
 ## Tasks and pricing (fixed price per task, EUR)
 
 ### Website
-- Publish an exhibition — €120 — text, images and dates turned into a published exhibition page.
+- Publish an exhibition — €250 — text, images and dates turned into a published exhibition page.
 - Prepare for an opening — €220 — homepage, exhibition and artist pages refreshed and ready before opening.
 - Add an artist page — €90 — biography, works, images and basic metadata added to the gallery website.
 - Update 10 artworks — €90 — update images, captions, availability or other artwork information.
-- Fix a website issue — €90 — investigate and fix one defined issue.
+- Fix a website issue — €190 — investigate and fix one defined issue.
 
 ### Inventory
 - Organise your inventory — €150 — clean categories, fields and structure.
-- Import 50 artworks — €220 — clean and import a spreadsheet or export.
-- Clean 50 artwork records — €180 — fix inconsistent artwork information.
+- Import 50 artworks — €490 — clean and import a spreadsheet or export.
+- Clean 50 artwork records — €380 — fix inconsistent artwork information.
 - Clean up your Artlogic inventory — €120 — remove duplicates, complete missing records and make the inventory reliable again.
 
 ### Sales material
@@ -54,7 +55,7 @@ No subscription, no retainer. Works with a gallery's existing tools (current web
 - Private viewing room — €120 — prepare and publish a private online artwork selection for a collector.
 
 ### Visibility
-- Artist Google indexing — €120 — find the main issues keeping an artist page out of Google.
+- Artist Google indexing — €350 — find the main issues keeping an artist page out of Google.
 
 ## Who it's for
 

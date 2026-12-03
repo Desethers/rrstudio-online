@@ -15485,3 +15485,14 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
   .svc-stage:has(> .svc-stage__note) { padding-bottom: 24px; }
   .svc-stage > .svc-stage__note { position: static; grid-column: 1 / -1; }
 }
+
+/* Links inside running text on the service, task and offer pages. */
+.svc-row p a, .svc-faq details p a, .cat-faq details p a, .studio-offer-overview .ai-step p a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Mockups keep inside their frame when French labels are longer. */
+.svc-panel { grid-template-columns: minmax(0, 1fr); }
+.svc-desk__nav span { white-space: nowrap; }
+@media (min-width: 641px) and (max-width: 900px) {
+  .svc-desk__nav { gap: 16px; padding-right: 28px; }
+  .svc-desk__nav span:nth-of-type(n+5) { display: none; }
+}

@@ -14,6 +14,7 @@ export default defineConfig({
         main: path.resolve(__dirname, "index.html"),
         fr: path.resolve(__dirname, "fr/index.html"),
         components: path.resolve(__dirname, "components/index.html"),
+        seo0Fr: path.resolve(__dirname, "fr/creation-site-galerie-art/index.html"),
         seo0: path.resolve(__dirname, "art-gallery-websites/index.html"),
         seo1: path.resolve(__dirname, "art-gallery-seo/index.html"),
         seo1Fr: path.resolve(__dirname, "fr/referencement-galerie-art/index.html"),
