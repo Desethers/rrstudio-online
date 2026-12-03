@@ -110,9 +110,9 @@ const TASK_COPY = {
     },
     "fix-website-issue": {
       label: "Website",
-      title: "Fix my website",
+      title: "Fix a website issue",
       description:
-        "Mobile issues, broken pages, slow loading or small improvements.",
+        "Something looks wrong or stopped working? I investigate and fix one defined issue.",
     },
     "organise-database": {
       label: "Inventory",
@@ -127,13 +127,13 @@ const TASK_COPY = {
     },
     "import-artworks": {
       label: "Inventory",
-      title: "Migrate my inventory",
-      description: "Move artwork data between spreadsheets and existing inventory tools.",
+      title: "Import 50 artworks",
+      description: "Import up to 50 structured artwork rows from a spreadsheet into your existing inventory.",
     },
     "clean-records": {
       label: "Inventory",
-      title: "Clean up my inventory",
-      description: "Organize artwork records, images, dimensions, prices and availability.",
+      title: "Clean 50 artwork records",
+      description: "Correct inconsistent fields in up to 50 existing artwork records.",
     },
     "artlogic-check": {
       label: "Inventory",
@@ -149,9 +149,9 @@ const TASK_COPY = {
     },
     "collector-emails": {
       label: "Sales material",
-      title: "Set up my newsletter",
+      title: "Prepare your collector emails",
       description:
-        "Connect your mailing list, signup form and newsletter tool.",
+        "Turn your artwork information into ready-to-use email templates for collector inquiries and follow-ups.",
     },
     "viewing-room": {
       label: "Sales material",
@@ -167,15 +167,15 @@ const TASK_COPY = {
     },
     "seo-check": {
       label: "Visibility",
-      title: "Improve my Google visibility",
+      title: "Improve your Google visibility",
       description:
-        "Improve your website's SEO so collectors can find you.",
+        "Improve your website’s SEO so collectors can find you. No ranking is guaranteed.",
     },
     "ai-search": {
       label: "Visibility",
-      title: "Make my website AI-ready",
+      title: "Prepare your gallery for AI search",
       description:
-        "Help AI search engines understand your artists, artworks and exhibitions.",
+        "Help AI search tools better discover and understand your gallery, artists and exhibitions.",
     },
     "website-migration": {
       label: "Website Migration",
@@ -217,9 +217,9 @@ const TASK_COPY = {
     },
     "fix-website-issue": {
       label: "Site web",
-      title: "Réparer mon site",
+      title: "Corriger un problème sur le site",
       description:
-        "Problèmes mobiles, pages cassées, lenteurs ou petites améliorations.",
+        "Quelque chose s’affiche mal ou ne fonctionne plus ? Je cherche et je corrige un problème défini.",
     },
     "organise-database": {
       label: "Inventaire",
@@ -234,13 +234,13 @@ const TASK_COPY = {
     },
     "import-artworks": {
       label: "Inventaire",
-      title: "Migrer mon inventaire",
-      description: "Déplacer les données d’œuvres entre tableurs et outils d’inventaire existants.",
+      title: "Importer 50 œuvres",
+      description: "Importer jusqu’à 50 lignes structurées depuis un tableur dans votre inventaire existant.",
     },
     "clean-records": {
       label: "Inventaire",
-      title: "Remettre mon inventaire en ordre",
-      description: "Organiser les fiches d’œuvres, images, dimensions, prix et disponibilités.",
+      title: "Nettoyer 50 fiches d’œuvres",
+      description: "Corriger les champs incohérents de 50 fiches d’œuvres existantes au maximum.",
     },
     "artlogic-check": {
       label: "Inventaire",
@@ -256,9 +256,9 @@ const TASK_COPY = {
     },
     "collector-emails": {
       label: "Supports de vente",
-      title: "Mettre en place ma newsletter",
+      title: "Préparer vos e-mails aux collectionneurs",
       description:
-        "Connecter votre liste de diffusion, formulaire d’inscription et outil de newsletter.",
+        "Transformer les informations sur vos œuvres en modèles d’e-mails prêts à utiliser pour les demandes et les relances.",
     },
     "viewing-room": {
       label: "Supports de vente",
@@ -274,15 +274,15 @@ const TASK_COPY = {
     },
     "seo-check": {
       label: "Visibilité",
-      title: "Améliorer ma visibilité sur Google",
+      title: "Améliorer votre visibilité sur Google",
       description:
-        "Améliorer le SEO de votre site pour que les collectionneurs vous trouvent.",
+        "Améliorer le SEO de votre site pour que les collectionneurs vous trouvent. Sans promesse de classement.",
     },
     "ai-search": {
       label: "Visibilité",
-      title: "Rendre mon site prêt pour l’IA",
+      title: "Préparer votre galerie à la recherche par IA",
       description:
-        "Aider les moteurs de recherche IA à comprendre vos artistes, œuvres et expositions.",
+        "Aider les outils de recherche par IA à mieux découvrir et comprendre votre galerie, vos artistes et vos expositions.",
     },
     "website-migration": {
       label: "Migration de site",
