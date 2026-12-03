@@ -3,12 +3,19 @@ export default {
   "language": "fr",
   "category": "Intelligence artificielle",
   "title": "ChatGPT et les galeries d’art.",
+  "subtitle": "Le guide pratique.",
+  "seoTitle": "ChatGPT pour les galeries d’art : le guide pratique",
   "description": "Découvrez comment intégrer ChatGPT et ChatGPT Work dans votre galerie d’art : inventaire, collectionneurs, automatisation et récapitulatif quotidien.",
   "excerpt": "De la conversation à l’action : connecter ses outils, interroger son inventaire et déléguer le travail quotidien de sa galerie.",
   "intro": [
     "Vous utilisez déjà ChatGPT pour rédiger vos e-mails, reformuler vos communiqués d’exposition ou trouver les bons mots pour fixer des limites à un artiste. Vous y avez découvert un juriste, un comptable, un chercheur en esthétique de l’art, parfois même un confident.",
     "Mais ChatGPT peut aussi travailler pour vous : consulter votre inventaire, préparer une sélection d’œuvres, produire des documents ou vous transmettre chaque matin un briefing de vos e-mails.",
     "Connecté à vos outils, il devient un assistant capable d’exécuter des tâches et d’automatiser une partie de la gestion quotidienne de votre galerie."
+  ],
+  "points": [
+    ["Inventaire", "Interrogez votre inventaire en langage courant, à partir d’un simple fichier Excel."],
+    ["Chaque matin", "Recevez un point sur vos e-mails, vos rendez-vous et vos relances."],
+    ["Missions", "Déléguez une mission complète et gardez la validation finale."]
   ],
   "author": {
     "name": "R.R Studio",
@@ -17,7 +24,8 @@ export default {
     "type": "Organization"
   },
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
+  "checked": "2026-12-02",
   "sections": [
     {
       "type": "ModularSection",
@@ -28,7 +36,7 @@ export default {
       "paragraphs": [
         "ChatGPT peut se connecter à des applications comme Gmail et Google Drive pour travailler directement avec vos e-mails et vos documents.",
         "Vous pouvez lui demander de retrouver une conversation avec un collectionneur, de consulter les archives d’une exposition ou de croiser les informations contenues dans plusieurs fichiers.",
-        "Des intégrations sur mesure permettent également de le connecter à votre outil de suivi des collectionneurs, à votre inventaire ou à un logiciel de gestion de galerie comme Artlogic, selon les possibilités techniques de chaque outil.",
+        "Des [intégrations sur mesure](/fr/what-we-do/) permettent également de le connecter à votre outil de suivi des collectionneurs, à votre inventaire ou à un logiciel de gestion de galerie comme Artlogic, selon les possibilités techniques de chaque outil.",
         "Vous n’avez plus besoin de copier et coller systématiquement vos informations dans ChatGPT."
       ],
       "note": "Disponibilité selon le compte. Inventaire, outil de suivi des collectionneurs et Artlogic : intégrations sur mesure, sous réserve de compatibilité.",
@@ -58,7 +66,8 @@ export default {
         "Prépare une sélection de cinq œuvres pour ce collectionneur."
       ],
       "after": [
-        "ChatGPT peut également restructurer vos fichiers, produire des tableaux et préparer des documents à partir de vos données existantes."
+        "ChatGPT peut également restructurer vos fichiers, produire des tableaux et préparer des documents à partir de vos données existantes.",
+        "Si vos fiches sont incomplètes ou dispersées, commencez par [nettoyer et migrer votre inventaire](/fr/migration-inventaire-art/)."
       ]
     },
     {
@@ -113,7 +122,7 @@ export default {
     {
       "type": "ModularSection",
       "id": "memoire",
-      "title": "Construire la mémoire de votre galerie",
+      "title": "Réunir les documents de votre galerie",
       "visual": "knowledge",
       "label": "Des projets qui vous ressemblent",
       "paragraphs": [
@@ -170,7 +179,7 @@ export default {
   "related": [
     [
       "Nettoyer et migrer son inventaire",
-      "/art-inventory-migration/"
+      "/fr/migration-inventaire-art/"
     ],
     [
       "Les outils du studio pour les galeries",

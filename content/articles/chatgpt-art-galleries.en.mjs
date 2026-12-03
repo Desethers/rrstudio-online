@@ -2,10 +2,15 @@ import french from './chatgpt-galerie-art.fr.mjs';
 
 export default {
   slug: 'chatgpt-art-galleries', path: '/chatgpt-art-galleries/', language: 'en',
-  category: 'Artificial intelligence', title: 'ChatGPT and art galleries.',
+  category: 'Artificial intelligence', title: 'ChatGPT and art galleries.', subtitle: 'A practical guide.', seoTitle: 'ChatGPT for Art Galleries: A Practical Guide',
   description: 'How to use ChatGPT and ChatGPT Work in an art gallery: artwork inventory, collector correspondence, scheduled tasks and a daily briefing.',
+  points: [
+    ['Inventory', 'Question your inventory in everyday language, starting from a simple Excel file.'],
+    ['Every morning', 'Get an update on your emails, appointments and follow-ups.'],
+    ['Tasks', 'Delegate a complete task and keep the final approval.']
+  ],
   author: {name:'R.R Studio',role:'Design and technology for the art world',url:'/#studio',type:'Organization'},
-  published: '2026-12-02', updated: '2026-12-02',
+  published: '2026-12-02', updated: '2026-12-03', checked: '2026-12-02',
   translations: {fr:'/fr/chatgpt-galerie-art/',en:'/chatgpt-art-galleries/'},
   intro: [
     'You already use ChatGPT to write emails, rework exhibition press releases or find the right words to set boundaries with an artist. In it you have found a lawyer, an accountant, a researcher in aesthetics, sometimes even a confidant.',
@@ -16,7 +21,7 @@ export default {
     {type:'ModularSection',id:'connections',title:'Connect ChatGPT to your gallery’s tools',visual:'connections',label:'A connected workspace',paragraphs:[
       'ChatGPT can connect to applications such as Gmail and Google Drive to work with your emails and documents directly.',
       'You can ask it to find a conversation with a collector, consult an exhibition archive or bring together information from several files.',
-      'Custom integrations can also connect it to your CRM, artwork inventory or gallery management software such as Artlogic, depending on the technical capabilities of each tool.',
+      '[Custom integrations](/what-we-do/) can also connect it to your CRM, artwork inventory or gallery management software such as Artlogic, depending on the technical capabilities of each tool.',
       'You no longer have to copy and paste every piece of information into ChatGPT.'
     ],note:'Availability depends on your account. Inventory systems, CRMs and Artlogic require custom integrations and a compatibility check.',source:['apps','Connected apps']},
     {type:'ModularSection',id:'inventory',title:'Work with your artwork inventory in ChatGPT',visual:'inventory',label:'From data to a selection',paragraphs:[
@@ -26,7 +31,7 @@ export default {
       'Which works by this artist have not yet been sold?',
       'Which artwork records have missing information?',
       'Prepare a selection of five works for this collector.'
-    ],after:['ChatGPT can also restructure your files, create tables and prepare documents from the data you already have.'],note:'An export reflects your inventory at the time it was created. Check prices and availability in your source system before sharing a selection.',source:['data','Analyse an Excel or CSV file']},
+    ],after:['ChatGPT can also restructure your files, create tables and prepare documents from the data you already have.','If your records are incomplete or scattered, start with an [artwork inventory cleanup and migration](/art-inventory-migration/).'],note:'An export reflects your inventory at the time it was created. Check prices and availability in your source system before sharing a selection.',source:['data','Analyse an Excel or CSV file']},
     {type:'ModularSection',id:'scheduled-tasks',title:'Automate your gallery’s everyday tasks',visual:'brief',label:'Recurring tasks',paragraphs:[
       'You can schedule tasks for ChatGPT to run automatically at a particular time or frequency.',
       'Imagine receiving an 8 am briefing each morning that includes:'
@@ -48,7 +53,7 @@ export default {
       'ChatGPT can find the information, consult accessible files, produce the document and prepare the email draft without you carrying out every step yourself.',
       'You review the selection and approve what happens next.'
     ],note:'Available tools depend on your environment. Specify the sources it may use and require approval before anything is sent.',source:['work','Get started with ChatGPT Work']},
-    {type:'ModularSection',id:'projects',title:'Build a working memory for your gallery',visual:'knowledge',label:'Projects built around your work',paragraphs:[
+    {type:'ModularSection',id:'projects',title:'Bring your gallery’s documents together',visual:'knowledge',label:'Projects built around your work',paragraphs:[
       'ChatGPT projects bring documents, conversations and instructions together in dedicated workspaces.',
       'You can create a project for each artist, exhibition or art fair, gathering biographies, texts, archives and useful background information.',
       'You can also define your writing preferences, vocabulary and approach to collector correspondence.',

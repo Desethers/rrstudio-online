@@ -18,6 +18,7 @@ export default defineConfig({
         seo1: path.resolve(__dirname, "art-gallery-seo/index.html"),
         seo1Fr: path.resolve(__dirname, "fr/referencement-galerie-art/index.html"),
         seo2: path.resolve(__dirname, "art-inventory-migration/index.html"),
+        seo2Fr: path.resolve(__dirname, "fr/migration-inventaire-art/index.html"),
         seo3: path.resolve(__dirname, "art-advisor-websites/index.html"),
         editorialEn0: path.resolve(__dirname, "use-cases/index.html"),
         editorialEn1: path.resolve(__dirname, "what-we-do/index.html"),

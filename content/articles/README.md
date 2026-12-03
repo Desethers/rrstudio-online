@@ -7,7 +7,7 @@ Un article, deux versions complètes, sans rubrique ni index :
 
 `npm run article:generate` produit les deux HTML, les entrées du sitemap et les règles de routes. Il est exécuté avant le développement et le build.
 
-Le gabarit `scripts/lib/article-template.mjs` réutilise les composants SEO partagés : `svc`, `svc-head`, `svc-lead`, `svc-row`, `svc-group`, `svc-card`, `svc-related` et `svc-cta`. Le texte complet figure dans le HTML initial. Les textes français et anglais conservent chacun quatre paragraphes d’introduction, sept sections, deux listes et l’exemple de mission Work.
+Le gabarit `scripts/lib/article-template.mjs` réutilise les composants SEO partagés : `svc`, `svc-head`, `svc-lead`, `svc-row`, `svc-group`, `svc-card`, `svc-related` et `svc-cta`. Le texte complet figure dans le HTML initial. Les textes français et anglais conservent chacun trois paragraphes d’introduction, trois points « En bref », sept sections, deux listes et l’exemple de mission Work.
 
 Les illustrations HTML/SVG de `scripts/lib/article-visuals.mjs` utilisent le dictionnaire de textes `scripts/lib/article-languages.mjs`. Les contrôles d’animation sont traduits dans `src/article.js`. Les données et œuvres sont fictives. Les noms des produits restent inchangés.
 

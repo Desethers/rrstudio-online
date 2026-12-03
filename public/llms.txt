@@ -14,6 +14,7 @@ Website: https://www.rrstudio.online (French: https://www.rrstudio.online/fr/)
 - Référencement (SEO) pour galeries d’art, the same service in French — https://www.rrstudio.online/fr/referencement-galerie-art/
 - Website design & support for art galleries — https://www.rrstudio.online/art-gallery-websites/
 - Artwork inventory cleanup & migration — https://www.rrstudio.online/art-inventory-migration/
+- Nettoyage et migration d’inventaire d’œuvres d’art, the same service in French — https://www.rrstudio.online/fr/migration-inventaire-art/
 - Websites & digital support for art advisors — https://www.rrstudio.online/art-advisor-websites/
 
 ## Tools

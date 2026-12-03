@@ -15479,3 +15479,9 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
   .big-footer.big-footer--statement .big-footer__meta { margin-top: auto; }
   .big-footer.big-footer--statement .big-footer__nav { margin-bottom: 28px; }
 }
+
+/* Phones: the stage note sits in the flow so long text never touches the last card. */
+@media (max-width: 640px) {
+  .svc-stage:has(> .svc-stage__note) { padding-bottom: 24px; }
+  .svc-stage > .svc-stage__note { position: static; grid-column: 1 / -1; }
+}

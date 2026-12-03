@@ -25,6 +25,10 @@
       "destination": "/art-inventory-migration/index.html"
     },
     {
+      "source": "/fr/migration-inventaire-art",
+      "destination": "/fr/migration-inventaire-art/index.html"
+    },
+    {
       "source": "/art-advisor-websites",
       "destination": "/art-advisor-websites/index.html"
     },
