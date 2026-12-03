@@ -1,4 +1,5 @@
 import {visual} from './article-visuals.mjs';
+import {typography} from './article-typography.mjs';
 export const escapeHtml = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e=escapeHtml, origin='https://www.rrstudio.online';
 export const articlePath = article => article.path;
@@ -38,5 +39,5 @@ ${Object.entries(a.translations).map(([lang,url])=>`<link rel="alternate" hrefla
 <link rel="icon" type="image/png" href="/favicon.png" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 <script type="module" src="/src/article.js"></script>
 ${[articleSchema,breadcrumb].map(s=>`<script type="application/ld+json">${JSON.stringify(s).replace(/</g,'\\u003c')}</script>`).join('\n')}
-</head><body class="cat-page svc-page article-page">${header}<main id="article-main" class="svc">${body}</main>${footer}</body></html>\n`;
+</head><body class="cat-page svc-page article-page">${header}<main id="article-main" class="svc">${typography(body,a.language)}</main>${footer}</body></html>\n`;
 }

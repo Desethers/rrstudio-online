@@ -336,3 +336,8 @@
   .ie-cover-stage .ie-caption { padding-inline: 0; }
 }
 .article-languages a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Line breaks: even headings and short labels, no lone last word in running text. */
+.article-page main :is(h1,h2,h3,figcaption,.ie-micro,.ie-mini-question) { text-wrap: balance; }
+.article-page main :is(p,li,dd):not(.ie-micro,.ie-mini-question) { text-wrap: pretty; }
+.article-page main .ie-chapters > span { white-space: nowrap; }
