@@ -6,10 +6,9 @@ export default {
   "description": "Découvrez comment intégrer ChatGPT et ChatGPT Work dans votre galerie d’art : inventaire, collectionneurs, automatisation et récapitulatif quotidien.",
   "excerpt": "De la conversation à l’action : connecter ses outils, interroger son inventaire et déléguer le travail quotidien de sa galerie.",
   "intro": [
-    "Vous utilisez déjà ChatGPT pour rédiger vos e-mails, reformuler vos communiqués d’exposition, poser des questions de comptabilité ou trouver les bons mots pour fixer des limites à un artiste. Vous y avez découvert un interlocuteur capable d’endosser tour à tour le rôle de juriste, de chercheur en esthétique de l’art, de comptable ou de confident.",
-    "Mais au-delà de vous conseiller, ChatGPT peut aussi travailler pour vous. Vous pouvez lui confier une mission complète : consulter vos e-mails, rechercher des œuvres dans votre inventaire, produire un document et préparer son envoi.",
-    "Il peut également exécuter des tâches programmées sans votre intervention : vous transmettre chaque matin un récapitulatif de vos e-mails, identifier les collectionneurs à relancer ou suivre l’actualité des artistes que vous représentez.",
-    "Connecté à vos outils, ChatGPT devient ainsi un véritable assistant dans la gestion quotidienne de votre galerie."
+    "Vous utilisez déjà ChatGPT pour rédiger vos e-mails, reformuler vos communiqués d’exposition ou trouver les bons mots pour fixer des limites à un artiste. Vous y avez découvert un juriste, un comptable, un chercheur en esthétique de l’art, parfois même un confident.",
+    "Mais ChatGPT peut aussi travailler pour vous : consulter votre inventaire, préparer une sélection d’œuvres, produire des documents ou vous transmettre chaque matin un briefing de vos e-mails.",
+    "Connecté à vos outils, il devient un assistant capable d’exécuter des tâches et d’automatiser une partie de la gestion quotidienne de votre galerie."
   ],
   "author": {
     "name": "R.R Studio",

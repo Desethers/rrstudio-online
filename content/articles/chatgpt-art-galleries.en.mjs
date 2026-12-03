@@ -8,10 +8,9 @@ export default {
   published: '2026-12-02', updated: '2026-12-02',
   translations: {fr:'/fr/chatgpt-galerie-art/',en:'/chatgpt-art-galleries/'},
   intro: [
-    'You may already use ChatGPT to write emails, rework exhibition press releases, ask accounting questions or find the right words to set boundaries with an artist. You have found someone to think things through with, whether you need a legal perspective, help with art research, a look at the numbers or a sounding board.',
-    'But ChatGPT can do more than advise you. You can give it a complete task: review your emails, find works in your inventory, create a document and prepare it to send.',
-    'It can also run scheduled tasks: prepare a summary of your emails each morning, identify collectors to follow up with or track news about the artists you represent.',
-    'Connected to your tools, ChatGPT can become a practical assistant for the day-to-day work of your gallery.'
+    'You already use ChatGPT to write emails, rework exhibition press releases or find the right words to set boundaries with an artist. In it you have found a lawyer, an accountant, a researcher in aesthetics, sometimes even a confidant.',
+    'But ChatGPT can also work for you: consult your inventory, prepare a selection of works, produce documents or send you a briefing on your emails each morning.',
+    'Connected to your tools, it becomes an assistant that can carry out tasks and automate part of the day-to-day running of your gallery.'
   ],
   sections: [
     {type:'ModularSection',id:'connections',title:'Connect ChatGPT to your gallery’s tools',visual:'connections',label:'A connected workspace',paragraphs:[

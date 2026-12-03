@@ -341,3 +341,34 @@
 .article-page main :is(h1,h2,h3,figcaption,.ie-micro,.ie-mini-question) { text-wrap: balance; }
 .article-page main :is(p,li,dd):not(.ie-micro,.ie-mini-question) { text-wrap: pretty; }
 .article-page main .ie-chapters > span { white-space: nowrap; }
+
+/* Morning brief: both cards share the same label/value rows and the same height. */
+.article-page .ie-modules--brief > :is(.ie-module--schedule,.ie-module--email) { display: flex; flex-direction: column; padding: 20px; }
+.article-page .ie-module--schedule .ie-clock { font-size: 44px; margin: 14px 0 12px; }
+.article-page .ie-modules--brief > :is(.ie-module--schedule,.ie-module--email) h3 { font-size: 19px; line-height: 1.25; margin: 0 0 16px; }
+.article-page .ie-modules--brief > .ie-module--email h3 { margin-top: 16px; }
+.article-page .ie-module--email h3 > span { display: inline-block; }
+.article-page .ie-modules--brief .ie-mini-mailhead { font-size: 12px; }
+.article-page .ie-modules--brief .ie-mini-mailhead > span { font-size: 11px; }
+.article-page .ie-modules--brief .ie-brief-items { flex: 1; gap: 0; margin: 0; }
+.article-page .ie-modules--brief .ie-brief-items > div { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 12px; align-items: baseline; align-content: center; padding: 10px 0; font-size: 12px; line-height: 1.45; }
+.article-page .ie-modules--brief .ie-brief-items :is(dt,dd) { margin: 0; font-size: 12px; line-height: 1.45; }
+.article-page .ie-module--schedule .ie-brief-items > div { grid-template-columns: 64px minmax(0,1fr); align-items: center; }
+.article-page .ie-brief-sources { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.article-page .ie-brief-sources .ie-logo { width: 16px; height: 16px; }
+.article-page .ie-brief-sources > span { margin: 0; }
+.article-page .ie-module--schedule .ie-run-status { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; }
+@media (min-width: 641px) {
+  .article-page .ie-modules--brief > .ie-module--recurring { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 20px; padding: 20px; }
+  .article-page .ie-module--recurring > :is(.ie-module-eyebrow,h3) { grid-column: 1 / -1; }
+  .article-page .ie-module--recurring h3 { margin: 10px 0 16px; }
+  .article-page .ie-module--recurring .ie-recurring-item { gap: 12px; padding: 16px 0 0; }
+  .article-page .ie-module--recurring .ie-recurring-item div > span { margin-top: 2px; }
+}
+@media (max-width: 640px) {
+  .article-page .ie-modules--brief > .ie-module--recurring { padding: 20px; }
+  .article-page .ie-module--recurring h3 { margin: 10px 0 16px; }
+  .article-page .ie-module--recurring .ie-recurring-item { padding: 12px 0; }
+  .article-page .ie-module--recurring .ie-recurring-item:last-child { padding-bottom: 0; }
+  .article-page .ie-module--recurring .ie-recurring-item div > span { margin-top: 2px; }
+}
