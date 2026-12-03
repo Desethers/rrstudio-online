@@ -23,7 +23,7 @@ const COMPONENTS = [
   { name: "task", id: "collector-pdf", title: "Collector PDF", note: "Task card · Sales material", w: 900, h: 600 },
   { name: "task", id: "collector-emails", title: "Prepare your collector emails", note: "Task card · Sales material", w: 900, h: 600 },
   { name: "task", id: "viewing-room", title: "Private viewing room", note: "Task card · Sales material", w: 900, h: 600 },
-  { name: "task", id: "seo-check", title: "Check artist page visibility", note: "Task card · Visibility", w: 900, h: 600 },
+  { name: "task", id: "seo-check", title: "Improve my Google visibility", note: "Task card · Visibility", w: 900, h: 600 },
   { name: "task", id: "ai-search", title: "Prepare your gallery for AI search", note: "Task card · Visibility", w: 900, h: 600 },
 ];
 

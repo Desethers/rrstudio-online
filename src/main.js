@@ -159,6 +159,12 @@ const TASK_COPY = {
       description:
         "Update fair artworks, publish fair page, check prices and prepare a collector email.",
     },
+    "private-viewing-room": {
+      label: "Sales material",
+      title: "Private viewing room",
+      description:
+        "Prepare and publish a private online artwork selection for a collector.",
+    },
     "seo-check": {
       label: "Visibility",
       title: "Improve my Google visibility",
@@ -259,6 +265,12 @@ const TASK_COPY = {
       title: "Préparer ma galerie pour une foire",
       description:
         "Mettre à jour les œuvres de la foire, publier la page, vérifier les prix et préparer un e-mail aux collectionneurs.",
+    },
+    "private-viewing-room": {
+      label: "Supports de vente",
+      title: "Viewing room privée",
+      description:
+        "Préparation et mise en ligne d’une sélection privée d’œuvres pour un collectionneur.",
     },
     "seo-check": {
       label: "Visibilité",
@@ -530,6 +542,11 @@ const TASK_BRIEFS = {
 };
 
 /* Ids, categories and prices are shared; only the wording differs per locale. */
+/* Task category pages link back with ?add=<task id>#tasks: that task starts in the estimate. */
+const addedFromPage = new URLSearchParams(window.location.search).get("add");
+
+/* `linked` tasks are sold on the category pages only. Their card joins the grid
+ * when the visitor arrives from that task, so it can still be removed. */
 const tasks = [
   { id: "publish-exhibition", category: "website", price: 250 },
   { id: "clean-records", category: "database", price: 380 },
@@ -540,7 +557,16 @@ const tasks = [
   { id: "import-artworks", category: "database", price: 490 },
   { id: "fix-website-issue", category: "website", price: 190 },
   { id: "website-migration", category: "website", price: 890 },
-].map((task) => ({ ...task, ...TASK_COPY[LANG][task.id] }));
+  { id: "opening-website", category: "website", price: 290, linked: true },
+  { id: "artist-page", category: "website", price: 90, linked: true },
+  { id: "connect-inventory", category: "website", price: 490, linked: true },
+  { id: "update-artworks", category: "website", price: 90, linked: true },
+  { id: "organise-database", category: "database", price: 150, linked: true },
+  { id: "pdf-to-records", category: "database", price: 290, linked: true },
+  { id: "artlogic-check", category: "database", price: 120, linked: true },
+  { id: "collector-pdf", category: "sales-material", price: 80, linked: true },
+  { id: "private-viewing-room", category: "sales-material", price: 120, linked: true },
+].filter((task) => !task.linked || task.id === addedFromPage).map((task) => ({ ...task, ...TASK_COPY[LANG][task.id] }));
 
 const grid = document.querySelector("#task-grid");
 const summary = document.querySelector("#request-summary");
@@ -1553,8 +1579,6 @@ modal.addEventListener("click", (event) => {
   if (event.target === modal) modal.close();
 });
 
-/* Task category pages link back with ?add=<task id>#tasks: that task starts in the estimate. */
-const addedFromPage = new URLSearchParams(window.location.search).get("add");
 if (tasks.some((task) => task.id === addedFromPage)) selected.add(addedFromPage);
 
 renderTasks();
