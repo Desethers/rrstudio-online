@@ -9663,6 +9663,7 @@ h2,
 @media (min-width: 761px) {
   .hero {
     min-height: calc(100svh - 64px);
+    padding-top: 112px;
   }
 }
 .hero__layout {
