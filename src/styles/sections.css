@@ -9659,6 +9659,12 @@ h2,
   min-height: 0;
   text-align: center;
 }
+/* Keep the next section below the first desktop viewport. The header is 64px. */
+@media (min-width: 761px) {
+  .hero {
+    min-height: calc(100svh - 64px);
+  }
+}
 .hero__layout {
   display: flex;
   flex-direction: column;
