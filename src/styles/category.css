@@ -388,3 +388,15 @@
 .contact-form .access-note {
   flex: none;
 }
+
+.contact-form .access-tools[hidden] { display: none; }
+.contact-quote {
+  background: var(--surface-soft);
+  border-radius: 16px;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.contact-quote p { white-space: pre-line; margin: 0 0 12px; }
+.cat-section > p + p:has(.sample-link) { margin-top: 12px; }
+.contact-quote a, .cat-section .sample-link { text-decoration: underline; text-underline-offset: 3px; }

@@ -10,7 +10,7 @@ export default {
     ['Tasks', 'Delegate a complete task and keep the final approval.']
   ],
   author: {name:'R.R Studio',role:'Design and technology for the art world',url:'/#studio',type:'Organization'},
-  published: '2026-12-02', updated: '2026-12-03', checked: '2026-12-02',
+  published: '2026-12-02', updated: '2026-12-13', checked: '2026-12-02',
   translations: {fr:'/fr/chatgpt-galerie-art/',en:'/chatgpt-art-galleries/'},
   intro: [
     'You already use ChatGPT to write emails, rework exhibition press releases or find the right words to set boundaries with an artist. In it you have found a lawyer, an accountant, a researcher in aesthetics, sometimes even a confidant.',
@@ -20,6 +20,7 @@ export default {
   sections: [
     {type:'ModularSection',id:'connections',title:'Connect ChatGPT to your gallery’s tools',visual:'connections',label:'A connected workspace',paragraphs:[
       'ChatGPT can connect to applications such as Gmail and Google Drive to work with your emails and documents directly.',
+      'Imagine a collector asks in Gmail whether work RR-024 is available. The inventory says it is reserved, but an older PDF lists it as available. Ask for a draft that flags the discrepancy for your team. Check the original record before replying to the collector.',
       'You can ask it to find a conversation with a collector, consult an exhibition archive or bring together information from several files.',
       '[Custom integrations](/what-we-do/) can also connect it to your CRM, artwork inventory or gallery management software such as Artlogic, depending on the technical capabilities of each tool.',
       'You no longer have to copy and paste every piece of information into ChatGPT.'
@@ -67,7 +68,7 @@ export default {
       'You do not necessarily need new software to bring artificial intelligence into your work.',
       'R.R Studio helps galleries and art advisors set up ChatGPT, connect their applications and automate everyday tasks.',
       'Remotely or at your gallery, we start with the way you work to build a setup that fits your needs.'
-    ],cta:{text:'Let’s talk about how you work.',href:'/contact/'}}
+    ],cta:{text:'Let’s talk about how you work.',href:'/contact/?interest=workshop'}}
   ],
   sources: french.sources,
   related: [

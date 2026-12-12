@@ -1,3 +1,5 @@
+import { estimate, estimateText } from "../src/catalogue.js";
+
 // POST /api/contact: sends a contact / "Let's talk" request to the studio by email
 // through Resend (https://resend.com), as a plain, designed email with the visitor's
 // address as reply-to. Runs as a Vercel serverless function.
@@ -151,6 +153,19 @@ export default async function handler(req, res) {
           ? body.source
           : "dialog",
   };
+
+  // Rebuild the offer and minimum total from public service IDs, never client prices.
+  if (data.source === "contact" && body.taskIds !== undefined) {
+    const ids = body.taskIds;
+    if (!Array.isArray(ids) || ids.length > 50 || ids.some(id => typeof id !== "string")) {
+      return res.status(400).json({ ok: false, error: "invalid_tasks" });
+    }
+    const quote = estimate(ids, lang);
+    if (quote.items.length !== ids.length) {
+      return res.status(400).json({ ok: false, error: "invalid_tasks" });
+    }
+    if (ids.length) data.message = [estimateText(quote, lang), data.message].filter(Boolean).join("\n\n");
+  }
 
   if (!EMAIL.test(data.email)) return res.status(400).json({ ok: false, error: "invalid_email" });
   // The footer and Gallery AI Starter forms only ask for an email address; the other forms need more.

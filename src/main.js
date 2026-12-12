@@ -1,3 +1,5 @@
+import { catalogue, cost, taskId, estimate } from "./catalogue.js";
+import { readSelection, saveSelection } from "./selection.js";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/components.css";
@@ -12,15 +14,8 @@ import {
   Send,
   BadgeCheck,
   BadgeEuro,
-  Clock,
   createIcons,
-  Database,
-  Files,
-  MapPin,
-  Monitor,
   Plug,
-  Search,
-  Wrench,
 } from "lucide";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
@@ -71,227 +66,7 @@ if (/^\/(fr\/)?tasks\/?$/.test(location.pathname)) {
 }
 
 /* Prices read "€120" in English and "120 €" in French. */
-const price = (amount) => {
-  const n = amount.toLocaleString(LANG === "fr" ? "fr-FR" : "en-GB");
-  return LANG === "fr" ? `${n}\u00a0€` : `€${n}`;
-};
-
-const TASK_COPY = {
-  en: {
-    "publish-exhibition": {
-      label: "Website",
-      title: "Publish an exhibition",
-      description:
-        "Text, images and dates turned into a published exhibition page.",
-    },
-    "opening-website": {
-      label: "Website",
-      title: "Fix your website on mobile",
-      description:
-        "Fix broken layouts, awkward image crops and display issues on your gallery website.",
-    },
-    "artist-page": {
-      label: "Website",
-      title: "Add an artist page",
-      description:
-        "Biography, works, images and basic metadata added to the gallery website.",
-    },
-    "connect-inventory": {
-      label: "Website",
-      title: "Connect your website to your inventory",
-      description:
-        "Keep selected artwork information updated on your website without entering it twice.",
-    },
-    "update-artworks": {
-      label: "Website",
-      title: "Update 10 artworks",
-      description:
-        "Update images, captions, availability or other artwork information.",
-    },
-    "fix-website-issue": {
-      label: "Website",
-      title: "Fix a website issue",
-      description:
-        "Something looks wrong or stopped working? I investigate and fix one defined issue.",
-    },
-    "organise-database": {
-      label: "Inventory",
-      title: "Organise your inventory",
-      description: "Set clear categories and fields in your existing inventory; no record-by-record edits.",
-    },
-    "pdf-to-records": {
-      label: "Inventory",
-      title: "Turn PDFs into artwork records",
-      description:
-        "Turn artwork lists, catalogues and PDFs into clean, structured records, ready for your inventory.",
-    },
-    "import-artworks": {
-      label: "Inventory",
-      title: "Import 50 artworks",
-      description: "Import up to 50 structured artwork rows from a spreadsheet into your existing inventory.",
-    },
-    "clean-records": {
-      label: "Inventory",
-      title: "Clean 50 artwork records",
-      description: "Correct inconsistent fields in up to 50 existing artwork records.",
-    },
-    "artlogic-check": {
-      label: "Inventory",
-      title: "Check your Artlogic inventory",
-      description:
-        "Review one Artlogic export for duplicates and missing fields; receive a fix list, not data changes.",
-    },
-    "collector-pdf": {
-      label: "Sales material",
-      title: "Collector PDF",
-      description:
-        "A gallery-ready PDF of selected works, ready to send to a collector.",
-    },
-    "collector-emails": {
-      label: "Sales material",
-      title: "Prepare your collector emails",
-      description:
-        "Turn your artwork information into ready-to-use email templates for collector inquiries and follow-ups.",
-    },
-    "viewing-room": {
-      label: "Sales material",
-      title: "Prepare my gallery for an art fair",
-      description:
-        "Update fair artworks, publish fair page, check prices and prepare a collector email.",
-    },
-    "private-viewing-room": {
-      label: "Sales material",
-      title: "Private viewing room",
-      description:
-        "Prepare and publish a private online artwork selection for a collector.",
-    },
-    "seo-check": {
-      label: "Visibility",
-      title: "Improve your Google visibility",
-      description:
-        "Improve your website’s SEO so collectors can find you. No ranking is guaranteed.",
-    },
-    "ai-search": {
-      label: "Visibility",
-      title: "Prepare your gallery for AI search",
-      description:
-        "Help AI search tools better discover and understand your gallery, artists and exhibitions.",
-    },
-    "website-migration": {
-      label: "Website Migration",
-      title: "Move beyond WordPress.",
-      description:
-        "Move your gallery website to a faster, more flexible platform. Manage artists, exhibitions and artworks from one simple CMS. No coding required.",
-    },
-  },
-  fr: {
-    "publish-exhibition": {
-      label: "Site web",
-      title: "Publier une exposition",
-      description:
-        "Textes, images et dates transformés en page d’exposition publiée.",
-    },
-    "opening-website": {
-      label: "Site web",
-      title: "Corriger votre site sur mobile",
-      description:
-        "Corriger les problèmes de mise en page, les recadrages d’images inadaptés et les défauts d’affichage sur le site de votre galerie.",
-    },
-    "artist-page": {
-      label: "Site web",
-      title: "Ajouter une page artiste",
-      description:
-        "Biographie, œuvres, images et informations de base ajoutées au site de la galerie.",
-    },
-    "connect-inventory": {
-      label: "Site web",
-      title: "Relier votre site web à votre inventaire",
-      description:
-        "Garder certaines informations de vos œuvres à jour sur votre site, sans double saisie.",
-    },
-    "update-artworks": {
-      label: "Site web",
-      title: "Mettre à jour 10 œuvres",
-      description:
-        "Images, légendes, disponibilités ou autres informations d’œuvres mises à jour.",
-    },
-    "fix-website-issue": {
-      label: "Site web",
-      title: "Corriger un problème sur le site",
-      description:
-        "Quelque chose s’affiche mal ou ne fonctionne plus ? Je cherche et je corrige un problème défini.",
-    },
-    "organise-database": {
-      label: "Inventaire",
-      title: "Organiser votre inventaire",
-      description: "Clarifier les catégories et les champs de votre inventaire, sans retoucher chaque fiche.",
-    },
-    "pdf-to-records": {
-      label: "Inventaire",
-      title: "Transformer vos PDF en fiches d’œuvres",
-      description:
-        "Transformer listes d’œuvres, catalogues et PDF en fiches structurées, prêtes pour votre inventaire.",
-    },
-    "import-artworks": {
-      label: "Inventaire",
-      title: "Importer 50 œuvres",
-      description: "Importer jusqu’à 50 lignes structurées depuis un tableur dans votre inventaire existant.",
-    },
-    "clean-records": {
-      label: "Inventaire",
-      title: "Nettoyer 50 fiches d’œuvres",
-      description: "Corriger les champs incohérents de 50 fiches d’œuvres existantes au maximum.",
-    },
-    "artlogic-check": {
-      label: "Inventaire",
-      title: "Vérifier votre inventaire Artlogic",
-      description:
-        "Repérer les doublons et champs manquants dans un export Artlogic ; recevoir une liste de corrections, sans modifier les données.",
-    },
-    "collector-pdf": {
-      label: "Supports de vente",
-      title: "PDF collectionneur",
-      description:
-        "Un PDF des œuvres sélectionnées, aux couleurs de la galerie et prêt à envoyer.",
-    },
-    "collector-emails": {
-      label: "Supports de vente",
-      title: "Préparer vos e-mails aux collectionneurs",
-      description:
-        "Transformer les informations sur vos œuvres en modèles d’e-mails prêts à utiliser pour les demandes et les relances.",
-    },
-    "viewing-room": {
-      label: "Supports de vente",
-      title: "Préparer ma galerie pour une foire",
-      description:
-        "Mettre à jour les œuvres de la foire, publier la page, vérifier les prix et préparer un e-mail aux collectionneurs.",
-    },
-    "private-viewing-room": {
-      label: "Supports de vente",
-      title: "Viewing room privée",
-      description:
-        "Préparation et mise en ligne d’une sélection privée d’œuvres pour un collectionneur.",
-    },
-    "seo-check": {
-      label: "Visibilité",
-      title: "Améliorer votre visibilité sur Google",
-      description:
-        "Améliorer le SEO de votre site pour que les collectionneurs vous trouvent. Sans promesse de classement.",
-    },
-    "ai-search": {
-      label: "Visibilité",
-      title: "Préparer votre galerie à la recherche par IA",
-      description:
-        "Aider les outils de recherche par IA à mieux découvrir et comprendre votre galerie, vos artistes et vos expositions.",
-    },
-    "website-migration": {
-      label: "Migration de site",
-      title: "Laisser WordPress derrière vous.",
-      description:
-        "Passez votre site de galerie sur une plateforme plus rapide et plus souple. Gérez artistes, expositions et œuvres depuis un seul CMS simple. Aucun code requis.",
-    },
-  },
-};
+const price = (amount) => cost({ price: amount }, LANG);
 
 const UI = {
   en: {
@@ -299,31 +74,20 @@ const UI = {
     added: "Added",
     remove: "Remove task",
     preview: (title) => `Preview ${title}`,
-    from: (amount) => `From ${amount}`,
     taskCount: (n) => `${n} task${n === 1 ? "" : "s"}`,
     estimated: (total) => `${price(total)} estimated`,
-    moreTasks: (n) => `+${n} more task${n === 1 ? "" : "s"}`,
     exampleTask: "Example task",
     dateLocale: "en-GB",
-    mailSubject: "R.R Studio task request",
-    mailBody: (lines, total) =>
-      `Hello R.R Studio,\n\nI would like to request:\n${lines}\n\nEstimated total: ${price(total)}`,
   },
   fr: {
     add: "Ajouter",
     added: "Ajoutée",
     remove: "Retirer",
     preview: (title) => `Aperçu : ${title}`,
-    from: (amount) => `À partir de ${amount}`,
     taskCount: (n) => `${n} tâche${n === 1 ? "" : "s"}`,
     estimated: (total) => `${price(total)} estimés`,
-    moreTasks: (n) =>
-      `+${n} autre${n === 1 ? "" : "s"} tâche${n === 1 ? "" : "s"}`,
     exampleTask: "Tâche exemple",
     dateLocale: "fr-FR",
-    mailSubject: "Demande de tâche R.R Studio",
-    mailBody: (lines, total) =>
-      `Bonjour R.R Studio,\n\nJe souhaiterais demander :\n${lines}\n\nTotal estimé : ${price(total)}`,
   },
 };
 
@@ -450,6 +214,11 @@ const pv = PREVIEW[LANG];
  * file or a short change report, rather than a published gallery page. */
 const TASK_BRIEFS = {
   en: {
+    "art-fair": {
+      file: "ART FAIR",
+      heading: "Ready for the fair",
+      items: ["Update artwork records and check prices.", "Publish the fair page.", "Prepare the collector email."],
+    },
     "connect-inventory": {
       file: "INVENTORY → WEBSITE",
       heading: "Connected artwork information",
@@ -495,6 +264,11 @@ const TASK_BRIEFS = {
     },
   },
   fr: {
+    "art-fair": {
+      file: "FOIRE",
+      heading: "Préparation de la foire",
+      items: ["Actualiser les fiches et vérifier les prix.", "Publier la page de la foire.", "Préparer l’e-mail aux collectionneurs."],
+    },
     "connect-inventory": {
       file: "INVENTAIRE → SITE WEB",
       heading: "Connexion à l’inventaire",
@@ -542,37 +316,22 @@ const TASK_BRIEFS = {
 };
 
 /* Ids, categories and prices are shared; only the wording differs per locale. */
-/* Task category pages link back with ?add=<task id>#tasks: that task starts in the estimate. */
-const addedFromPage = new URLSearchParams(window.location.search).get("add");
-
-/* `linked` tasks are sold on the category pages only. Their card joins the grid
- * when the visitor arrives from that task, so it can still be removed. */
-const tasks = [
-  { id: "publish-exhibition", category: "website", price: 250 },
-  { id: "clean-records", category: "database", price: 380 },
-  { id: "seo-check", category: "visibility", price: 350 },
-  { id: "ai-search", category: "visibility", price: 390 },
-  { id: "viewing-room", category: "sales-material", price: 490 },
-  { id: "collector-emails", category: "sales-material", price: 290 },
-  { id: "import-artworks", category: "database", price: 490 },
-  { id: "fix-website-issue", category: "website", price: 190 },
-  { id: "website-migration", category: "website", price: 890 },
-  { id: "opening-website", category: "website", price: 290, linked: true },
-  { id: "artist-page", category: "website", price: 90, linked: true },
-  { id: "connect-inventory", category: "website", price: 490, linked: true },
-  { id: "update-artworks", category: "website", price: 90, linked: true },
-  { id: "organise-database", category: "database", price: 150, linked: true },
-  { id: "pdf-to-records", category: "database", price: 290, linked: true },
-  { id: "artlogic-check", category: "database", price: 120, linked: true },
-  { id: "collector-pdf", category: "sales-material", price: 80, linked: true },
-  { id: "private-viewing-room", category: "sales-material", price: 120, linked: true },
-].filter((task) => !task.linked || task.id === addedFromPage).map((task) => ({ ...task, ...TASK_COPY[LANG][task.id] }));
+const tasks = catalogue(LANG);
+const entry = new URL(location.href);
+const requested = taskId(entry.searchParams.get("add"));
+const addedFromPage = tasks.find(task => task.id === requested)?.id;
+const selected = new Set(readSelection());
+if (addedFromPage) {
+  selected.add(addedFromPage);
+  entry.searchParams.delete("add");
+  history.replaceState(history.state, "", entry);
+}
 
 const grid = document.querySelector("#task-grid");
 const summary = document.querySelector("#request-summary");
 const modal = document.querySelector("#task-modal");
 const invoiceDate = document.querySelector("#invoice-date");
-const selected = new Set();
+
 let activeFilter = "all";
 let previewedTask = null;
 /* Every layout expands a clicked card in place (grid or carousel) instead
@@ -618,7 +377,7 @@ const TASK_GLYPHS = {
       <span class="tg tg--cm"><img src="/images/collector-pdf-artwork.jpg" alt="" /></span>
       <span class="tg tg--cmeta"><span><strong>${pv.collectorArtwork}</strong><small>${pv.collectorMedium}</small></span><u>${pv.inquire}</u></span>
     </div>`,
-  "viewing-room": `<div class="task-glyph" aria-hidden="true">
+  "art-fair": `<div class="task-glyph" aria-hidden="true">
       <span class="tg tg--vh"><small>${pv.galleryName}</small><strong>${pv.selectedWorks}</strong><small>${pv.privateSelection}</small></span>
       <span class="tg tg--va"></span>
       <span class="tg tg--vn">01 — 12</span>
@@ -700,7 +459,7 @@ function wideTaskCard(task) {
   return `
     <article class="task-card task-card--wide has-glyph" data-preview-id="${task.id}" data-wide>
       <div class="task-card__body">
-        <p class="task-category">${task.label}</p><h3>${task.title}</h3><p class="task-price">${task.from ? t.from(price(task.price)) : price(task.price)}</p><p class="task-description">${task.description}</p><p class="task-note">${task.note}</p>
+        <p class="task-category">${task.label}</p><h3>${task.title}</h3><p class="task-price">${cost(task, LANG)}</p><p class="task-description">${task.description}</p><p class="task-note">${task.note}</p>
         <button class="task-add ${isSelected ? "is-selected" : ""}" type="button" data-task-id="${task.id}" aria-pressed="${isSelected}">${isSelected ? t.added : t.add}</button>
       </div>
       ${MIGRATION_GLYPH}
@@ -709,10 +468,13 @@ function wideTaskCard(task) {
 
 function renderTasks() {
   expandedTaskId = null;
-  const visibleTasks =
-    activeFilter === "all"
-      ? tasks
-      : tasks.filter((task) => task.category === activeFilter);
+  // Show the featured set on arrival. Filters open the entire corresponding category.
+  const visibleTasks = tasks.filter(task => activeFilter === "all"
+    ? !task.linked || selected.has(task.id) || task.id === addedFromPage
+    : task.category === activeFilter);
+  if (addedFromPage) {
+    visibleTasks.sort((a, b) => Number(b.id === addedFromPage) - Number(a.id === addedFromPage));
+  }
   const apart = carouselQuery.matches;
   taskFeature.innerHTML = apart
     ? visibleTasks.filter((task) => task.wide).map(wideTaskCard).join("")
@@ -723,7 +485,7 @@ function renderTasks() {
       (task) => task.wide ? wideTaskCard(task) : `
     <article class="task-card${TASK_GLYPHS[task.id] ? " has-glyph" : ""}" data-preview-id="${task.id}" tabindex="0" role="button" aria-expanded="false" aria-label="${t.preview(task.title)}">
       <div class="task-card__body">
-        <p class="task-category">${task.label}</p><h3>${task.title}</h3><p class="task-price">${price(task.price)}</p><p class="task-description">${task.description}</p>
+        <p class="task-category">${task.label}</p><h3>${task.title}</h3><p class="task-price">${cost(task, LANG)}</p><p class="task-description">${task.description}</p>
         <button class="task-add ${selected.has(task.id) ? "is-selected" : ""}" type="button" data-task-id="${task.id}" aria-pressed="${selected.has(task.id)}">${selected.has(task.id) ? t.added : t.add}</button>
       </div>
       <div class="task-card__media" aria-hidden="true"></div>
@@ -734,42 +496,46 @@ function renderTasks() {
 }
 
 function updateSummary() {
-  const selectedTasks = tasks.filter((task) => selected.has(task.id));
-  const total = selectedTasks.reduce((sum, task) => sum + task.price, 0);
+  const { items: selectedTasks, total, from } = estimate([...selected], LANG);
+  const ids = selectedTasks.map(task => task.id);
+  saveSelection(ids);
+  const formattedTotal = cost({ price: total, from }, LANG);
   const wasVisible = !summary.hidden;
   const requestItems = document.querySelector("#request-items");
   document.querySelector("#task-count").textContent = t.taskCount(
     selectedTasks.length,
   );
-  document.querySelector("#task-total").textContent = t.estimated(total);
-  document.querySelector("#request-total").textContent = price(total);
+  document.querySelector("#task-total").textContent = from ? (LANG === "fr" ? "Estimation minimum" : "Minimum estimate") : t.estimated(total);
+  document.querySelector("#request-total").textContent = formattedTotal;
   requestItems.replaceChildren();
-  selectedTasks.slice(0, 2).forEach((task) => {
+  selectedTasks.forEach((task) => {
     const item = document.createElement("div");
     item.className = "request-summary__item";
     const title = document.createElement("span");
     const amount = document.createElement("strong");
     title.textContent = task.title;
-    amount.textContent = price(task.price);
-    item.append(title, amount);
+    amount.textContent = cost(task, LANG);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.dataset.remove = task.id;
+    remove.setAttribute("aria-label", `${t.remove} · ${task.title}`);
+    remove.textContent = "×";
+    item.append(title, amount, remove);
     requestItems.append(item);
   });
-  if (selectedTasks.length > 2) {
-    const more = document.createElement("div");
-    more.className = "request-summary__item request-summary__item--more";
-    const label = document.createElement("span");
-    label.textContent = t.moreTasks(selectedTasks.length - 2);
-    more.append(label, document.createElement("span"));
-    requestItems.append(more);
+  const query = new URLSearchParams({ interest: "tasks", tasks: ids.join(",") });
+  document.querySelector("#request-tasks").href = `${LANG === "fr" ? "/fr" : ""}/contact/?${query}`;
+  document.querySelector("#clear-tasks").hidden = ids.length < 2;
+  for (const button of document.querySelectorAll(".task-fan [data-task-id]")) {
+    const active = selected.has(button.dataset.taskId);
+    button.classList.toggle("is-selected", active);
+    button.setAttribute("aria-pressed", String(active));
+    button.textContent = active ? t.added : t.add;
   }
-  const lines = selectedTasks
-    .map((task) => `- ${task.title} (${price(task.price)})`)
-    .join("\n");
-  document.querySelector("#request-tasks").href =
-    `mailto:studio@rrstudio.online?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(t.mailBody(lines, total))}`;
   if (!selectedTasks.length) {
     summary.classList.remove("is-visible", "is-updated");
     summary.hidden = true;
+    summary.classList.remove("is-collapsed");
   } else {
     summary.hidden = false;
     if (!wasVisible) {
@@ -782,23 +548,23 @@ function updateSummary() {
       });
     }
   }
-  updateInvoice(selectedTasks, total);
+  updateInvoice(selectedTasks, formattedTotal);
 }
 
 function updateInvoice(selectedTasks, total) {
   const invoiceItems = document.querySelector("#invoice-items");
   if (!invoiceItems) return;
   const displayedTasks = selectedTasks.length ? selectedTasks : [tasks[0]];
-  const displayedTotal = selectedTasks.length ? total : tasks[0].price;
+  const displayedTotal = selectedTasks.length ? total : cost(tasks[0], LANG);
   invoiceItems.innerHTML = displayedTasks
     .map(
       (task) =>
-        `<div class="invoice-row invoice-row--item"><div><strong>${task.title}</strong><small>${selectedTasks.length ? task.label : t.exampleTask}</small></div><span>1</span><span>${price(task.price)}</span><strong>${price(task.price)}</strong></div>`,
+        `<div class="invoice-row invoice-row--item"><div><strong>${task.title}</strong><small>${selectedTasks.length ? task.label : t.exampleTask}</small></div><span>1</span><span>${cost(task, LANG)}</span><strong>${cost(task, LANG)}</strong></div>`,
     )
     .join("");
   document.querySelector("#invoice-subtotal").textContent =
-    price(displayedTotal);
-  document.querySelector("#invoice-total").textContent = price(displayedTotal);
+    displayedTotal;
+  document.querySelector("#invoice-total").textContent = displayedTotal;
 }
 
 const websitePreviewImages = {
@@ -1020,7 +786,7 @@ function openPreview(task) {
   previewedTask = task;
   document.querySelector("#modal-category").textContent = task.label;
   document.querySelector("#modal-task-title").textContent = task.title;
-  document.querySelector("#modal-price").textContent = price(task.price);
+  document.querySelector("#modal-price").textContent = cost(task, LANG);
   document.querySelector("#modal-description").textContent = task.description;
   const previewEl = document.querySelector("#modal-preview");
   previewEl.innerHTML = previewMarkup(task);
@@ -1167,7 +933,7 @@ const MORPH_MAP = {
   "collector-pdf": {
     slots: { ch: ".preview-collector__head", cm: ".preview-collector__media", cmeta: ".preview-collector__meta" },
   },
-  "viewing-room": {
+  "art-fair": {
     slots: { vh: ".preview-pdf > div", va: ".preview-pdf__art", vn: ".preview-pdf > span" },
   },
   "seo-check": {
@@ -1508,17 +1274,6 @@ document.querySelector(".task-filters").addEventListener("click", (event) => {
     .forEach((item) => item.classList.toggle("is-active", item === filter));
   renderTasks();
 });
-document.querySelector(".category-strip").addEventListener("click", (event) => {
-  const link = event.target.closest(".category-link");
-  if (!link) return;
-  activeFilter = link.dataset.category;
-  document
-    .querySelectorAll(".filter")
-    .forEach((item) =>
-      item.classList.toggle("is-active", item.dataset.filter === activeFilter),
-    );
-  renderTasks();
-});
 taskFeature.addEventListener("click", (event) => {
   const button = event.target.closest(".task-add");
   if (!button) return;
@@ -1579,12 +1334,28 @@ modal.addEventListener("click", (event) => {
   if (event.target === modal) modal.close();
 });
 
-if (tasks.some((task) => task.id === addedFromPage)) selected.add(addedFromPage);
 
+
+summary.addEventListener("click", event => {
+  const remove = event.target.closest("[data-remove]");
+  if (remove) selected.delete(remove.dataset.remove);
+  else if (event.target.closest("#clear-tasks")) selected.clear();
+  else return;
+  renderTasks();
+  updateSummary();
+});
+
+window.addEventListener("pageshow", event => {
+  if (!event.persisted) return;
+  selected.clear();
+  for (const id of readSelection()) selected.add(id);
+  renderTasks();
+  updateSummary();
+});
 renderTasks();
 updateSummary();
 createIcons({
-  icons: { BrainCircuit, Send, BadgeCheck, BadgeEuro, Clock, Database, Files, MapPin, Monitor, Plug, Search, Wrench },
+  icons: { BrainCircuit, Send, BadgeCheck, BadgeEuro, Plug },
 });
 
 // Drag the estimate ticket down to collapse it to a peeking strip, or up to reopen it.
@@ -2043,124 +1814,6 @@ document.querySelectorAll(".product-visual--crm").forEach((visual) => {
   card.addEventListener("focusout", rest);
 });
 
-/* Hero sub-copy: the category pill is a dropdown that lists the task section's
- * other filters. Picking one re-uses the task filter buttons (same handler). */
-const heroPick = document.querySelector("#hero-pick");
-if (heroPick) {
-  const button = heroPick.querySelector(".hero-pick__btn");
-  const label = heroPick.querySelector(".hero-pick__label");
-  const menu = heroPick.querySelector(".hero-pick__menu");
-  const filters = [...document.querySelectorAll(".task-filters .filter")];
-  const labelOf = (filter) => filter.textContent.trim();
-  let current = filters.find((f) => f.dataset.filter === "website") || filters[0];
-
-  const setOpen = (open) => {
-    if (open) {
-      menu.hidden = false;
-      void menu.offsetWidth;
-    }
-    heroPick.classList.toggle("is-open", open);
-    button.setAttribute("aria-expanded", String(open));
-    if (!open) {
-      clearTimeout(setOpen.timer);
-      setOpen.timer = setTimeout(() => {
-        if (!heroPick.classList.contains("is-open")) menu.hidden = true;
-      }, 220);
-    }
-  };
-  const renderMenu = () => {
-    label.textContent = labelOf(current);
-    menu.innerHTML = "";
-    filters
-      .filter((f) => f !== current && f.dataset.filter !== "all")
-      .forEach((f) => {
-        const item = document.createElement("span");
-        item.style.display = "block";
-        item.setAttribute("role", "option");
-        const choice = document.createElement("button");
-        choice.type = "button";
-        choice.textContent = labelOf(f);
-        choice.addEventListener("click", () => {
-          current = f;
-          f.click();
-          renderMenu();
-          setOpen(false);
-          button.focus();
-        });
-        item.append(choice);
-        menu.append(item);
-      });
-  };
-  renderMenu();
-  menu.hidden = true;
-  button.addEventListener("click", () => setOpen(!heroPick.classList.contains("is-open")));
-  document.addEventListener("click", (event) => {
-    if (!heroPick.contains(event.target)) setOpen(false);
-  });
-  heroPick.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      setOpen(false);
-      button.focus();
-    }
-  });
-}
-
-/* Hero sub-copy: the closing audience sits in a small label that rolls through
- * the audiences the studio serves. The box springs to each word's width. */
-const heroTag = document.querySelector("#hero-tag");
-if (heroTag && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const TAG_WORDS = {
-    en: ["your gallery", "art dealers", "art advisors", "art foundations"],
-    fr: ["votre galerie", "marchands d’art", "fondations d’art", "art advisors"],
-  };
-  const tagWords = TAG_WORDS[LANG];
-  const tagPrefix = document.querySelector('#hero-tag-prefix');
-  const tagMask = heroTag.querySelector(".hero-tag__mask");
-  const tagWord = heroTag.querySelector(".hero-tag__word");
-  const tagMeasure = heroTag.querySelector(".hero-tag__measure");
-  const tagWidth = (text) => {
-    tagMeasure.textContent = text;
-    return tagMeasure.getBoundingClientRect().width;
-  };
-  let tagIndex = 0;
-  const pinTag = () => {
-    tagMask.style.transition = "none";
-    tagMask.style.width = `${tagWidth(tagWords[tagIndex])}px`;
-    void tagMask.offsetWidth;
-    tagMask.style.transition = "";
-  };
-  const rollTag = () => {
-    tagIndex = (tagIndex + 1) % tagWords.length;
-    const next = tagWords[tagIndex];
-    tagMask.style.width = `${tagWidth(next)}px`;
-    /* Web Animations rather than class toggles: the new word always ends fully visible. */
-    const leave = tagWord.animate(
-      [
-        { opacity: 1, transform: "none" },
-        { opacity: 0, transform: "translateY(-70%)" },
-      ],
-      { duration: 220, easing: "ease", fill: "forwards" },
-    );
-    leave.onfinish = () => {
-      tagWord.textContent = next;
-      if (tagPrefix) tagPrefix.textContent = tagIndex === 0 ? 'à' : 'aux';
-      leave.cancel();
-      tagWord.animate(
-        [
-          { opacity: 0, transform: "translateY(70%)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 260, easing: "ease" },
-      );
-    };
-  };
-  (document.fonts?.ready || Promise.resolve()).then(() => {
-    pinTag();
-    setInterval(rollTag, 2600);
-    window.addEventListener("resize", pinTag);
-  });
-}
-
 /* Hero title: the two lines are anchored on the invoice gap, so the longer right
  * halves would push the composition off-centre. Shift the whole stage so the widest
  * left and right extents sit symmetrically around the page centre. */
@@ -2438,8 +2091,8 @@ document.querySelector('.filter[data-component-default]')?.click();
   fan.setAttribute('aria-label', LANG === 'fr' ? 'Exemples de tâches' : 'Example tasks');
   const foldedCardStyles = new WeakMap();
   const cards = [...taskGrid.querySelectorAll('.task-card:not(.task-card--wide)')];
-  [0, 6, 4, 2].forEach((index, position) => {
-    const card = cards[index]?.cloneNode(true);
+  ["publish-exhibition", "import-artworks", "art-fair", "seo-check"].forEach((id, position) => {
+    const card = cards.find(node => node.dataset.previewId === id)?.cloneNode(true);
     if (!card) return;
     card.style.setProperty('--fan-index', position);
     const jitter = (range) => (Math.random() * 2 - 1) * range;
@@ -2756,12 +2409,10 @@ document.querySelector('.filter[data-component-default]')?.click();
     }
     catalogueTransition = tl;
   };
-  setExpanded(false);
+  const arrivingAtTasks = location.hash === "#tasks" || /^\/(fr\/)?tasks\/?$/.test(location.pathname);
+  setExpanded(arrivingAtTasks || Boolean(addedFromPage));
   toggle.addEventListener('click', () => setExpanded(catalogue.hidden, true, true));
   filters.addEventListener('click', () => setExpanded(true));
-  document.querySelector('.category-strip')?.addEventListener('click', event => {
-    if (event.target.closest('.category-link')) setExpanded(true);
-  });
   document.addEventListener('click', event => {
     if (event.target.closest('a[href="#tasks"], a[href="/#tasks"], a[href="/fr/#tasks"]')) setExpanded(true);
   });

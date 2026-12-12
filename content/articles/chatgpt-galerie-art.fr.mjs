@@ -24,7 +24,7 @@ export default {
     "type": "Organization"
   },
   "published": "2026-12-02",
-  "updated": "2026-12-03",
+  "updated": "2026-12-13",
   "checked": "2026-12-02",
   "sections": [
     {
@@ -37,7 +37,7 @@ export default {
         "ChatGPT peut se connecter à des applications comme Gmail et Google Drive pour travailler directement avec vos e-mails et vos documents.",
         "Vous pouvez lui demander de retrouver une conversation avec un collectionneur, de consulter les archives d’une exposition ou de croiser les informations contenues dans plusieurs fichiers.",
         "Des [intégrations sur mesure](/fr/what-we-do/) permettent également de le connecter à votre outil de suivi des collectionneurs, à votre inventaire ou à un logiciel de gestion de galerie comme Artlogic, selon les possibilités techniques de chaque outil.",
-        "Vous n’avez plus besoin de copier et coller systématiquement vos informations dans ChatGPT."
+        "Un exemple fictif. Une collectionneuse demande dans Gmail si l’œuvre RR-024 est disponible. L’inventaire indique une réservation mais un ancien PDF la présente comme disponible. Demandez un brouillon qui signale ce désaccord à votre équipe. Vérifiez le statut dans la fiche d’origine avant de répondre à la collectionneuse."
       ],
       "note": "Disponibilité selon le compte. Inventaire, outil de suivi des collectionneurs et Artlogic : intégrations sur mesure, sous réserve de compatibilité.",
       "source": [
@@ -164,7 +164,7 @@ export default {
       ],
       "cta": {
         "text": "Parlons de votre manière de travailler.",
-        "href": "/fr/contact/"
+        "href": "/fr/contact/?interest=workshop"
       }
     }
   ],

@@ -14921,7 +14921,7 @@ main > .faq { padding-top: 120px; padding-bottom: 120px; }
 
 /* Open card "Prepare my gallery for an art fair": title on two lines. */
 @media (min-width: 761px) {
-  .task-fan .task-card.is-fan-expanded[data-preview-id="viewing-room"] h3 { font-size: 19px; }
+  .task-fan .task-card.is-fan-expanded[data-preview-id="art-fair"] h3 { font-size: 19px; }
 }
 
 /* Open card: the button follows the description with the same gap as price → description. */
@@ -15502,4 +15502,71 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
 @media (min-width: 641px) and (max-width: 900px) {
   .svc-desk__nav { gap: 16px; padding-right: 28px; }
   .svc-desk__nav span:nth-of-type(n+5) { display: none; }
+}
+
+/* A long estimate can be reviewed and edited without hiding the next step. */
+.request-summary__items { max-height: min(28dvh, 220px); overflow-y: auto; }
+.request-summary__item span { flex: 1; white-space: normal; }
+.request-summary__item button, #clear-tasks {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink);
+  padding: 2px;
+}
+.request-summary__item button { min-width: 28px; min-height: 28px; font-size: 18px; }
+#clear-tasks { position: absolute; top: 8px; right: 16px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.request-summary.is-collapsed #clear-tasks { visibility: hidden; }
+.request-summary__item button:hover, #clear-tasks:hover { color: #923d26; }
+
+.hero .hero__copy--connected { max-width: 670px; color: #565654; text-wrap: balance; }
+.hero-prices, .price-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  font-size: 15px;
+  letter-spacing: -.025em;
+}
+.hero-prices { margin-top: 20px; }
+.hero-prices a, .price-links a { color: #535351; }
+.hero-prices [data-price] { color: var(--ink); margin-left: .25em; }
+.hero-prices a:hover, .price-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero-project {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #424240;
+  padding: 0 26px;
+  min-height: 50px;
+  font-size: 15px;
+  letter-spacing: -.025em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: background .2s ease;
+}
+.hero-project:hover { background: var(--surface-soft); }
+.hero .hero-prices { margin-top: 0; }
+.hero .hero__copy.hero__copy--connected { padding: 0; line-height: 1.45; }
+@media (min-width: 641px) {
+  .hero .hero__copy.hero__copy--connected { margin-top: 10px; }
+  .hero .hero__actions { margin-top: 8px; }
+  .hero-stage:has(+ .hero__copy--connected) { margin-bottom: 26px; }
+}
+@media (min-width: 641px) and (max-height: 800px) {
+  .hero:has(.hero-prices) { padding-top: clamp(24px, 8vh, 64px); }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .tasks--foldable { overflow-x: clip; }
+}
+.price-links { margin: 24px auto; }
+.price-links span { font-size: .85em; }
+@media (max-width: 640px) {
+  .hero-prices, .price-links { gap: 10px 14px; font-size: 13px; }
+  .hero-stage:has(+ .hero__copy--connected) { min-height: 0; margin-bottom: 0; }
+  .hero .hero__actions { margin-top: 10px; }
+  .hero-project { font-size: 13px; min-height: 40px; }
+  .hero .hero__actions a { padding-inline: 14px; }
+  .price-links { max-width: 300px; }
 }

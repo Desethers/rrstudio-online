@@ -1,3 +1,5 @@
+import { estimate, estimateText } from "./catalogue.js";
+import { saveSelection } from "./selection.js";
 // Contact page: the category page styles, plus the contact form. The request is posted
 // to ACCESS_ENDPOINT (see endpoint.js); until it is set, the form opens a prefilled email.
 import "./category.js";
@@ -16,6 +18,39 @@ if (form) {
   const wanted = new URLSearchParams(window.location.search).get("interest");
   const preset = wanted && form.querySelector(`input[name="interest"][data-key="${CSS.escape(wanted)}"]`);
   if (preset) preset.checked = true;
+
+  const ids = new URLSearchParams(location.search).get("tasks")?.split(",") || [];
+  const quote = estimate(ids, lang);
+  const hasQuote = quote.items.length > 0;
+  if (hasQuote) {
+    const fr = lang === "fr";
+    const text = estimateText(quote, lang);
+    const summary = document.createElement("div");
+    summary.className = "contact-quote";
+    const list = document.createElement("p");
+    list.textContent = text;
+    const edit = document.createElement("a");
+    edit.href = fr ? "/fr/#tasks" : "/#tasks";
+    edit.textContent = fr ? "Modifier ma sélection" : "Edit selection";
+    summary.append(list, edit);
+    const interests = form.querySelector(".access-tools");
+    interests.hidden = true;
+    interests.before(summary);
+    form.querySelector('[data-key="tasks"]').checked = true;
+    form.message.required = false;
+    form.message.placeholder = fr ? "Précisions ou échéance (facultatif)" : "Details or deadline (optional)";
+    const mail = document.querySelector('.cat-note a[href^="mailto:"]');
+    const subject = fr ? "Demande de devis" : "Estimate request";
+    mail.href = `mailto:studio@rrstudio.online?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    for (const alternate of document.querySelectorAll("a[hreflang]")) {
+      alternate.href = alternate.pathname + location.search;
+    }
+    document.querySelector("h1").textContent = fr ? "Votre demande de devis" : "Your estimate request";
+    document.querySelector(".cat-lead").textContent = fr
+      ? "Vérifiez votre sélection et laissez vos coordonnées. Je vous confirme le périmètre et le prix avant de commencer."
+      : "Review your selection and leave your contact details. I’ll confirm the scope and price before starting.";
+    saveSelection(quote.items.map(task => task.id));
+  }
 
   const showError = (message, field) => {
     error.textContent = message;
@@ -45,12 +80,12 @@ if (form) {
     if (!data.name) return showError(copy.errName, form.name);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return showError(copy.errEmail, form.email);
     if (!data.gallery) return showError(copy.errGallery, form.gallery);
-    if (!data.message) return showError(copy.errMessage, form.message);
+    if (!hasQuote && !data.message) return showError(copy.errMessage, form.message);
 
     const subject = `${copy.subject} — ${data.gallery}`;
     if (!ACCESS_ENDPOINT) {
       const [interestLabel, nameLabel, emailLabel, galleryLabel, websiteLabel] = copy.labels;
-      const body = `${copy.greeting}\n\n${data.message}\n\n${nameLabel}: ${data.name}\n${emailLabel}: ${data.email}\n${galleryLabel}: ${data.gallery}\n${websiteLabel}: ${data.website || "—"}\n${interestLabel}: ${data.interest.join(", ") || "—"}`;
+      const body = `${copy.greeting}\n\n${hasQuote ? estimateText(quote, lang) + "\n" : ""}${data.message}\n\n${nameLabel}: ${data.name}\n${emailLabel}: ${data.email}\n${galleryLabel}: ${data.gallery}\n${websiteLabel}: ${data.website || "—"}\n${interestLabel}: ${data.interest.join(", ") || "—"}`;
       window.location.href = `mailto:studio@rrstudio.online?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     } else {
       submit.disabled = true;
@@ -60,6 +95,7 @@ if (form) {
           headers: { Accept: "application/json", "Content-Type": "application/json" },
           body: JSON.stringify({
             ...data,
+            taskIds: quote.items.map(task => task.id),
             interest: data.interest.join(", "),
             _subject: subject,
             _replyto: data.email,
@@ -73,6 +109,10 @@ if (form) {
         submit.disabled = false;
         return showError(copy.failed);
       }
+    }
+    if (hasQuote) {
+      saveSelection([]);
+      history.replaceState(history.state, "", location.pathname);
     }
     form.hidden = true;
     done.hidden = false;

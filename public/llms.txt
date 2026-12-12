@@ -1,62 +1,33 @@
 # R.R Studio
 
-> An independent design and technology studio for contemporary art galleries: small tools that work inside the gallery's own accounts, and done-for-you digital work at a fixed price per task. No retainers, no hourly billing.
-
-R.R Studio (an extension of Vitreen Software) makes technology work for contemporary art galleries, from solo gallerists to established teams. It offers two things: tools that bring artwork information into the gallery's everyday workflow (Gmail, WhatsApp and the systems it already uses), and fixed-price tasks on the gallery's website, artwork inventory, sales material and online visibility.
+> Independent Paris studio providing website, inventory and collector support for art galleries and art advisors. Services are available in French and English.
 
 Contact: studio@rrstudio.online
-Location: Paris, France
-Website: https://www.rrstudio.online (French: https://www.rrstudio.online/fr/)
 
-## Services for galleries (dedicated pages)
+## Services, scope and current euro prices
 
-- SEO services for art galleries — https://www.rrstudio.online/art-gallery-seo/ — for a gallery that wants to rank higher on Google or be cited by AI assistants such as ChatGPT. R.R Studio reviews and fixes the gallery's existing website: artist and exhibition pages reachable through links and the sitemap, distinct titles and descriptions, lighter images, redirects, schema.org structured data. Fixed scope agreed before work starts, from €350. No ranking or AI-answer inclusion is guaranteed.
-- Référencement (SEO) pour galeries d’art, the same service in French — https://www.rrstudio.online/fr/referencement-galerie-art/
-- Website design & support for art galleries — https://www.rrstudio.online/art-gallery-websites/
-- Création de site internet pour galerie d’art, the same service in French — https://www.rrstudio.online/fr/creation-site-galerie-art/
-- Artwork inventory cleanup & migration — https://www.rrstudio.online/art-inventory-migration/
-- Nettoyage et migration d’inventaire d’œuvres d’art, the same service in French — https://www.rrstudio.online/fr/migration-inventaire-art/
-- Websites & digital support for art advisors — https://www.rrstudio.online/art-advisor-websites/
+- [Gallery website tasks and search visibility](https://www.rrstudio.online/tasks/website/)
+- [Site web et visibilité](https://www.rrstudio.online/fr/taches/site-web/)
+- [Artwork inventory services, including Artlogic export checks](https://www.rrstudio.online/tasks/inventory/)
+- [Vérification Artlogic et prestations d’inventaire](https://www.rrstudio.online/fr/taches/inventaire/)
+- [Collector PDFs, email templates, viewing rooms and art fairs](https://www.rrstudio.online/tasks/sales-material/)
+- [Supports de vente et préparation de foires](https://www.rrstudio.online/fr/taches/supports-de-vente/)
 
-## Tools
+## Working with the studio
 
-- Chat — sends works and PDF selections to collectors, right from WhatsApp.
-- Mail — finds the work a collector asks about and adds it to the gallery's Gmail reply.
-- Assistant — a morning brief that tells the gallery who is waiting for a reply.
-- Inventory — keeps every work, its images and its availability in one record.
+- [Fixed-price tasks, gallery tools and custom projects](https://www.rrstudio.online/what-we-do/)
+- [Prestations, outils et projets sur mesure](https://www.rrstudio.online/fr/what-we-do/)
+- [Website design for galleries](https://www.rrstudio.online/art-gallery-websites/)
+- [Création de sites de galeries](https://www.rrstudio.online/fr/creation-site-galerie-art/)
+- [SEO and AI search for art galleries](https://www.rrstudio.online/art-gallery-seo/)
+- [Référencement et recherche IA](https://www.rrstudio.online/fr/referencement-galerie-art/)
+- [Artwork inventory migration](https://www.rrstudio.online/art-inventory-migration/)
+- [Migration d’inventaire](https://www.rrstudio.online/fr/migration-inventaire-art/)
+- [Digital support for art advisors](https://www.rrstudio.online/art-advisor-websites/)
+- [Studio Partner and gallery tools](https://www.rrstudio.online/)
+- [Studio Partner et outils pour galeries](https://www.rrstudio.online/fr/)
 
-Tools are not self-serve. Every gallery works differently, so each tool starts with a short call: the gallery sends a request from the "Let's talk" link on the tool's card (gallery name, email, and where its works live today), R.R Studio replies by email to plan the call, and the setup is decided together after it.
+## Practical guides
 
-## Tasks: how it works
-
-1. Choose one or more tasks on the site; the estimate shows the fixed price upfront. Send the request and what's needed (text, images, links, exports or access details) by email.
-2. R.R Studio confirms scope, completes the task and human-checks every detail.
-3. R.R Studio delivers the finished work by email for review. Payment happens after approval; if the agreed outcome isn't delivered, the task is refunded.
-
-No subscription, no retainer. Works with a gallery's existing tools (current website, Artlogic, spreadsheets, shared files).
-
-## Tasks and pricing (fixed price per task, EUR)
-
-### Website
-- Publish an exhibition — €250 — text, images and dates turned into a published exhibition page.
-- Prepare for an opening — €220 — homepage, exhibition and artist pages refreshed and ready before opening.
-- Add an artist page — €90 — biography, works, images and basic metadata added to the gallery website.
-- Update 10 artworks — €90 — update images, captions, availability or other artwork information.
-- Fix a website issue — €190 — investigate and fix one defined issue.
-
-### Inventory
-- Organise your inventory — €150 — clean categories, fields and structure.
-- Import 50 artworks — €490 — clean and import a spreadsheet or export.
-- Clean 50 artwork records — €380 — fix inconsistent artwork information.
-- Clean up your Artlogic inventory — €120 — remove duplicates, complete missing records and make the inventory reliable again.
-
-### Sales material
-- Collector PDF — €80 — a clean, gallery-ready PDF prepared from selected artworks.
-- Private viewing room — €120 — prepare and publish a private online artwork selection for a collector.
-
-### Visibility
-- Improve your Google visibility — €350 — improve your website’s SEO so collectors can find you. No ranking is guaranteed.
-
-## Who it's for
-
-Contemporary art galleries that want their digital work done, and better everyday tools, without hiring in-house or paying an agency retainer. R.R Studio works alongside a gallery's existing website and systems rather than replacing them.
+- [ChatGPT for art galleries](https://www.rrstudio.online/chatgpt-art-galleries/)
+- [ChatGPT pour les galeries d’art](https://www.rrstudio.online/fr/chatgpt-galerie-art/)
