@@ -75,6 +75,38 @@
     {
       "source": "/chatgpt-art-galleries",
       "destination": "/chatgpt-art-galleries/index.html"
+    },
+    {
+      "source": "/fr/guides",
+      "destination": "/fr/guides/index.html"
+    },
+    {
+      "source": "/fr/guides/prix-site-galerie-art",
+      "destination": "/fr/guides/prix-site-galerie-art/index.html"
+    },
+    {
+      "source": "/fr/guides/alternatives-artlogic",
+      "destination": "/fr/guides/alternatives-artlogic/index.html"
+    },
+    {
+      "source": "/fr/guides/automatiser-reponses-collectionneurs",
+      "destination": "/fr/guides/automatiser-reponses-collectionneurs/index.html"
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides/index.html"
+    },
+    {
+      "source": "/guides/art-gallery-website-cost",
+      "destination": "/guides/art-gallery-website-cost/index.html"
+    },
+    {
+      "source": "/guides/artlogic-alternatives",
+      "destination": "/guides/artlogic-alternatives/index.html"
+    },
+    {
+      "source": "/guides/gallery-email-automation",
+      "destination": "/guides/gallery-email-automation/index.html"
     }
   ],
   "redirects": [

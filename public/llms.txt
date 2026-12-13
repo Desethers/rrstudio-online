@@ -31,3 +31,11 @@ Contact: studio@rrstudio.online
 
 - [ChatGPT for art galleries](https://www.rrstudio.online/chatgpt-art-galleries/)
 - [ChatGPT pour les galeries d’art](https://www.rrstudio.online/fr/chatgpt-galerie-art/)
+- [Guides for art galleries](https://www.rrstudio.online/guides/)
+- [Guides pour galeries d’art](https://www.rrstudio.online/fr/guides/)
+- [How much does an art gallery website cost?](https://www.rrstudio.online/guides/art-gallery-website-cost/)
+- [Combien coûte un site de galerie d’art ?](https://www.rrstudio.online/fr/guides/prix-site-galerie-art/)
+- [Which Artlogic alternative fits your gallery?](https://www.rrstudio.online/guides/artlogic-alternatives/)
+- [Quelle alternative à Artlogic pour votre galerie ?](https://www.rrstudio.online/fr/guides/alternatives-artlogic/)
+- [How can a gallery automate collector replies?](https://www.rrstudio.online/guides/gallery-email-automation/)
+- [Comment automatiser une réponse à un collectionneur ?](https://www.rrstudio.online/fr/guides/automatiser-reponses-collectionneurs/)

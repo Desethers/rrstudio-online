@@ -14490,7 +14490,7 @@ main > .faq { padding-top: 120px; padding-bottom: 120px; }
 @media (prefers-reduced-motion: reduce) { .svc-live i { animation: none; } }
 /* Row labels and descriptions share the same first line. */
 .svc-row h3, .svc-row h2, .svc-row p { margin: 0; line-height: 1.5; }
-.svc-row .svc-note { margin-top: 14px; }
+.svc-row .svc-note, .svc-row p + p { margin-top: 14px; }
 /* More room between the service page sections and between its blocks. */
 .svc-group { margin-top: 200px; }
 .svc-title { margin-bottom: 80px; }
@@ -15401,11 +15401,10 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
 @media (max-width: 640px) {
   .faq { padding-left: 22px; padding-right: 22px; }
 }
-/* Tasks — phones show the carousel only for now */
+/* Keep the carousel and its category filters on phones. */
 @media (max-width: 640px) {
   .tasks .task-fan,
-  .tasks .task-catalogue-toggle,
-  .tasks .task-filters { display: none !important; }
+  .tasks .task-catalogue-toggle { display: none !important; }
   .tasks .task-catalogue[hidden] { display: block !important; }
 }
 /* Studio card — no shadow on phones / touch (tap leaves :hover stuck) */
@@ -15520,7 +15519,7 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
 .request-summary__item button:hover, #clear-tasks:hover { color: #923d26; }
 
 .hero .hero__copy--connected { max-width: 670px; color: #565654; text-wrap: balance; }
-.hero-prices, .price-links {
+.hero-prices {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15530,9 +15529,9 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
   letter-spacing: -.025em;
 }
 .hero-prices { margin-top: 20px; }
-.hero-prices a, .price-links a { color: #535351; }
+.hero-prices a { color: #535351; }
 .hero-prices [data-price] { color: var(--ink); margin-left: .25em; }
-.hero-prices a:hover, .price-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero-prices a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hero-project {
   display: inline-flex;
   align-items: center;
@@ -15560,13 +15559,10 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
 @media (min-width: 641px) and (max-width: 960px) {
   .tasks--foldable { overflow-x: clip; }
 }
-.price-links { margin: 24px auto; }
-.price-links span { font-size: .85em; }
 @media (max-width: 640px) {
-  .hero-prices, .price-links { gap: 10px 14px; font-size: 13px; }
+  .hero-prices { gap: 10px 14px; font-size: 13px; }
   .hero-stage:has(+ .hero__copy--connected) { min-height: 0; margin-bottom: 0; }
   .hero .hero__actions { margin-top: 10px; }
   .hero-project { font-size: 13px; min-height: 40px; }
   .hero .hero__actions a { padding-inline: 14px; }
-  .price-links { max-width: 300px; }
 }

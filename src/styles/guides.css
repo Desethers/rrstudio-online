@@ -1,0 +1,99 @@
+.guide {
+  max-width: 748px;
+  margin: 0 auto;
+  padding: 88px 24px 120px;
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -.012em;
+  color: #484845;
+}
+.guide-index { max-width: 1060px; }
+.guide .svc-crumb { flex-wrap: wrap; color: #686864; }
+.guide h1, .guide h2 {
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.guide h1 { font-size: clamp(36px, 4vw, 52px); }
+.guide h2 { font-size: clamp(24px, 2.5vw, 30px); }
+.guide-intro { max-width: 635px; margin-top: 24px; font-size: 20px; line-height: 1.52; }
+.guide-author { margin-top: 24px; color: #656563; font-size: 14px; }
+.guide-library {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px 32px;
+  margin-top: 64px;
+}
+.guide-library img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 15 / 8;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.guide-library a:first-child img { object-position: 50% 20%; }
+.guide-library span { display: block; margin: 20px 0 8px; color: #686864; font-size: 14px; }
+.guide-library p { margin-top: 12px; font-size: 16px; line-height: 1.55; }
+.guide-library a:hover h2, .guide .svc-crumb a:hover, .guide-author a:hover,
+.guide-section p a, .guide-rows a { text-decoration: underline; text-underline-offset: .17em; text-decoration-thickness: 1px; }
+.guide-section { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
+.guide-section p, .guide-section ul { margin-top: 18px; }
+.guide-section ul { padding-left: 1.25em; }
+.guide-section li + li { margin-top: 12px; }
+.guide-section li::marker { color: #92928f; }
+.guide-rows { margin: 24px 0; }
+.guide-rows > div {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.guide-rows dt { color: var(--ink); font-weight: 500; }
+.guide-rows dd { margin: 0; }
+.guide-prompt, .guide-estimate {
+  margin: 28px 0 0;
+  padding: 24px 28px;
+  min-width: 0;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 0;
+  color: var(--ink);
+  font-size: 16px;
+}
+.guide-prompt p { white-space: pre-line; margin: 0 0 22px; }
+.guide-prompt .svc-pill { background: white; border: 0; cursor: pointer; margin-right: 12px; }
+.guide .svc-pill[hidden] { display: none; }
+.guide-estimate button { margin-top: 20px; background: var(--ink); color: white; cursor: pointer; }
+.guide-estimate button:disabled { opacity: .48; cursor: default; }
+.guide-prompt span { font-size: 14px; }
+.guide-estimate label, .guide-estimate > div {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+}
+.guide-estimate label { cursor: pointer; border-bottom: 1px solid #dededb; }
+.guide-estimate input { margin: 0; width: 18px; height: 18px; flex: none; accent-color: var(--ink); }
+.guide-estimate label span:last-child, .guide-estimate output {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.guide-estimate > div { padding: 20px 0 0; font-weight: 500; }
+.guide-estimate output { font-size: 26px; letter-spacing: -.04em; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+.guide .svc-pill { white-space: normal; text-align: center; }
+.guide-actions a:first-child { background: var(--ink); color: white; }
+@media (max-width: 640px) {
+  .guide { padding: 48px 20px 80px; font-size: 16px; }
+  .guide-intro { font-size: 18px; }
+  .guide-library { grid-template-columns: 1fr; gap: 40px; margin-top: 42px; }
+  .guide-section { margin-top: 38px; padding-top: 28px; }
+  .guide-rows > div { grid-template-columns: 1fr; gap: 6px; }
+  .guide-prompt, .guide-estimate { padding: 16px; font-size: 15px; }
+  .guide-estimate label { gap: 10px; }
+}

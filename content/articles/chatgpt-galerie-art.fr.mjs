@@ -177,6 +177,7 @@ export default {
     "privacy": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
   },
   "related": [
+    ["Préparer une réponse à un collectionneur", "/fr/guides/automatiser-reponses-collectionneurs/"],
     [
       "Nettoyer et migrer son inventaire",
       "/fr/migration-inventaire-art/"

@@ -318,11 +318,12 @@ const TASK_BRIEFS = {
 /* Ids, categories and prices are shared; only the wording differs per locale. */
 const tasks = catalogue(LANG);
 const entry = new URL(location.href);
-const requested = taskId(entry.searchParams.get("add"));
-const addedFromPage = tasks.find(task => task.id === requested)?.id;
+const requested = entry.searchParams.getAll("add").map(taskId)
+  .filter(id => tasks.some(task => task.id === id));
+const [addedFromPage] = requested;
 const selected = new Set(readSelection());
 if (addedFromPage) {
-  selected.add(addedFromPage);
+  for (const id of requested) selected.add(id);
   entry.searchParams.delete("add");
   history.replaceState(history.state, "", entry);
 }

@@ -72,6 +72,7 @@ export default {
   ],
   sources: french.sources,
   related: [
+    ["Drafting a reply to a collector", "/guides/gallery-email-automation/"],
     ['Artwork inventory cleanup and migration','/art-inventory-migration/'],
     ['Practical tools for gallery work','/#products'],
     ['Our approach','/approach/']
