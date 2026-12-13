@@ -1,0 +1,85 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { hosted, products, productUrl } from "../content/software/catalogue.mjs";
+import { productLink } from "../scripts/lib/software-template.mjs";
+import contact from "../api/contact.js";
+
+const read = path => readFileSync(new URL(".." + path, import.meta.url), "utf8");
+const origin = "https://www.rrstudio.online";
+const sitemap = [...read("/public/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)]
+  .map(match => new URL(match[1]).pathname);
+
+test("Every public page links to the directory and individual products in the correct language", () => {
+  for (const route of sitemap) {
+    const html = read(route + "index.html");
+    const lang = route.startsWith("/fr/") ? "fr" : "en";
+    const directory = lang === "fr" ? '/fr/#products">Logiciels' : '/#products">Software';
+    const header = html.split("</header>")[0];
+    assert.equal(header.split(directory).length - 1, 2, route);
+    const footer = html.slice(html.lastIndexOf("<footer"));
+    for (const product of products) {
+      assert.ok(footer.includes(productLink(product, lang, "footer")), route + product.id);
+    }
+    assert.doesNotMatch(html, />Chat<|Chat sends|Chat, l’un des outils/);
+  }
+});
+
+for (const lang of ["en", "fr"]) {
+  test(`${lang} software destinations, previews and enquiry paths are independent`, () => {
+    const home = read(lang === "fr" ? "/fr/index.html" : "/index.html");
+    assert.equal(new Set(products.map(product => productUrl(product, lang))).size, products.length);
+    for (const product of products) {
+      assert.ok(home.includes(productLink(product, lang, "portfolio")));
+      assert.ok(home.includes(`data-scene="${product.id}"`));
+      assert.ok(home.includes(`name="tools" value="${product.name}"`));
+      const path = productUrl(product, lang);
+      if (product.destinations) {
+        const url = new URL(productUrl(product, lang, "portfolio"));
+        assert.equal(url.host, "goodart.works");
+        assert.equal(url.searchParams.get("utm_campaign"), product.id);
+        continue;
+      }
+      assert.ok(sitemap.includes(path));
+      const html = read(path + "index.html");
+      assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
+      for (const locale of ["en","fr"]) {
+        assert.ok(html.includes(`hreflang="${locale}" href="${origin}${productUrl(product, locale)}"`));
+      }
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+      assert.equal(schema.name, product.name);
+      assert.equal(schema["@type"], "SoftwareApplication");
+      assert.equal(schema.url, origin + path);
+      for (const intent of ["price", "demo"]) {
+        const contactPath = lang === "fr" ? "/fr/contact/" : "/contact/";
+        assert.ok(html.includes(`href="${contactPath}?product=${product.id}&amp;intent=${intent}"`));
+      }
+    }
+  });
+}
+
+test("Software requests reach the studio tagged by product and intent, separate from quotes", async t => {
+  const saved = process.env.RESEND_API_KEY;
+  process.env.RESEND_API_KEY = "local-test";
+  t.after(() => {
+    if (saved === undefined) delete process.env.RESEND_API_KEY;
+    else process.env.RESEND_API_KEY = saved;
+  });
+  const send = t.mock.method(globalThis, "fetch", async () => ({ ok: true }));
+  const submit = (product, intent, taskIds = []) => contact({
+    method: "POST",
+    body: { product, intent, taskIds, source: "contact page", email: "test@example.com", gallery: "Test", _subject: "wrong" },
+  }, { setHeader() {}, status(code) { return { json: () => code }; } });
+  assert.equal(await submit("unknown", "demo"), 400);
+  assert.equal(await submit("crm", "other"), 400);
+  assert.equal(await submit("mail", "price", ["artlogic-check"]), 400);
+  assert.equal(send.mock.calls.length, 0);
+  for (const {id, name} of hosted) {
+    for (const intent of ["demo", "price"]) {
+      assert.equal(await submit(id, intent), 200);
+      const message = JSON.parse(send.mock.calls.at(-1).arguments[1].body);
+      assert.equal(message.subject, `[${id}/${intent}] ${name} — Test`);
+      assert.ok(message.text.includes(name + " · " + intent));
+    }
+  }
+});

@@ -15566,3 +15566,16 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
   .hero-project { font-size: 13px; min-height: 40px; }
   .hero .hero__actions a { padding-inline: 14px; }
 }
+
+.tasks .section-heading__copy a,
+.approach-comparison__card > a { text-decoration: underline; text-underline-offset: 4px; }
+.approach-comparison__card > a { grid-column: 1 / -1; margin-top: 24px; font-size: 15px; }
+.hero .hero__actions { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .hero:has(.hero__copy--connected) { height: auto; padding-bottom: 28px; }
+  .hero .hero__actions { gap: 8px; }
+  .hero .hero__actions a { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu { transition: none; }
+}

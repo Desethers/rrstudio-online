@@ -183,8 +183,8 @@ export default {
       "/fr/migration-inventaire-art/"
     ],
     [
-      "Les outils du studio pour les galeries",
-      "/fr/#products"
+      "Suivre les demandes avec Assistant",
+      "/fr/logiciels/assistant/"
     ],
     [
       "Notre manière de travailler",

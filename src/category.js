@@ -8,3 +8,5 @@ import "./styles/sections.css";
 import "./styles/category.css";
 import "./footer-form.js";
 import "./mobile-menu.js";
+
+import "./software-events.js";

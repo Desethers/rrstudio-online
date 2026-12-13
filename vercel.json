@@ -107,6 +107,38 @@
     {
       "source": "/guides/gallery-email-automation",
       "destination": "/guides/gallery-email-automation/index.html"
+    },
+    {
+      "source": "/fr/logiciels/assistant",
+      "destination": "/fr/logiciels/assistant/index.html"
+    },
+    {
+      "source": "/fr/logiciels/crm",
+      "destination": "/fr/logiciels/crm/index.html"
+    },
+    {
+      "source": "/fr/logiciels/inventory",
+      "destination": "/fr/logiciels/inventory/index.html"
+    },
+    {
+      "source": "/fr/logiciels/mail",
+      "destination": "/fr/logiciels/mail/index.html"
+    },
+    {
+      "source": "/software/assistant",
+      "destination": "/software/assistant/index.html"
+    },
+    {
+      "source": "/software/crm",
+      "destination": "/software/crm/index.html"
+    },
+    {
+      "source": "/software/inventory",
+      "destination": "/software/inventory/index.html"
+    },
+    {
+      "source": "/software/mail",
+      "destination": "/software/mail/index.html"
     }
   ],
   "redirects": [

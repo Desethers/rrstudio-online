@@ -142,7 +142,7 @@ export default {
 Enquiry: “After visiting yesterday, could you confirm availability and price for Reflet, RR-024?”
 8 December PDF: RR-024, Reflet, available.
 10 December record: RR-024, Reflet, on hold. Public price awaiting confirmation.`,
-    link: ["/contact/?interest=tools", "Discuss a Gmail setup"],
+    link: ["/software/mail/", "Add artwork details to Gmail with Mail"],
     secondary: ["/chatgpt-art-galleries/", "More ways to use ChatGPT in a gallery"],
   },
 };

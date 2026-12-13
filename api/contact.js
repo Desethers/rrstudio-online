@@ -1,4 +1,5 @@
 import { estimate, estimateText } from "../src/catalogue.js";
+import { hosted } from "../content/software/catalogue.mjs";
 
 // POST /api/contact: sends a contact / "Let's talk" request to the studio by email
 // through Resend (https://resend.com), as a plain, designed email with the visitor's
@@ -154,6 +155,16 @@ export default async function handler(req, res) {
           : "dialog",
   };
 
+  // Keep the software enquiry identifiable in the studio inbox in either language.
+  if (data.source === "contact" && body.product !== undefined) {
+    const product = hosted.find(entry => entry.id === body.product);
+    if (!product || !["demo", "price"].includes(body.intent) || body.taskIds?.length) {
+      return res.status(400).json({ ok: false, error: "invalid_product" });
+    }
+    data.interest = product.name + " · " + body.intent;
+    data.subject = `[${product.id}/${body.intent}] ${product.name} — ${data.gallery}`;
+  }
+
   // Rebuild the offer and minimum total from public service IDs, never client prices.
   if (data.source === "contact" && body.taskIds !== undefined) {
     const ids = body.taskIds;
@@ -174,7 +185,7 @@ export default async function handler(req, res) {
     if (!data.message && !data.interest) return res.status(400).json({ ok: false, error: "missing_content" });
   }
 
-  data.subject =
+  data.subject ||=
     line(body._subject, 150) ||
     (data.source === "partner"
       ? `Studio Partner — ${data.email}`

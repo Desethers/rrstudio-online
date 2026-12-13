@@ -5,6 +5,8 @@ import { saveSelection } from "./selection.js";
 import "./category.js";
 import "./styles/category.css";
 import { ACCESS_ENDPOINT } from "./endpoint.js";
+import { hosted } from "../content/software/catalogue.mjs";
+import { softwareEvent } from "./software-events.js";
 
 const form = document.querySelector("#contact-form");
 if (form) {
@@ -15,15 +17,39 @@ if (form) {
   const copy = JSON.parse(form.dataset.msgs);
 
   // "/contact/?interest=workshop" opens the form with that interest already ticked.
-  const wanted = new URLSearchParams(window.location.search).get("interest");
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get("interest");
   const preset = wanted && form.querySelector(`input[name="interest"][data-key="${CSS.escape(wanted)}"]`);
   if (preset) preset.checked = true;
 
-  const ids = new URLSearchParams(location.search).get("tasks")?.split(",") || [];
+  const ids = params.get("tasks")?.split(",") || [];
   const quote = estimate(ids, lang);
   const hasQuote = quote.items.length > 0;
+  const product = !hasQuote && hosted.find(item => item.id === params.get("product"));
+  const intent = params.get("intent") === "price" ? "price" : "demo";
+  const fr = lang === "fr";
+  const request = intent === "price" ? (fr ? "Tarif" : "Pricing") : (fr ? "Démo" : "Demo");
+  if (product) {
+    const price = intent === "price";
+    const title = product.name + " · " + request;
+    document.querySelector("h1").textContent = title;
+    document.title = title + " — R.R Studio";
+    document.querySelector(".cat-lead").textContent = price
+      ? (fr ? "Laissez vos coordonnées pour recevoir le tarif de ce logiciel." : "Leave your details to get pricing for this product.")
+      : (fr ? "Je vous écrirai pour convenir d’une démonstration de " + product.name + "." : "I’ll email you to arrange a demo of " + product.name + ".");
+    form.querySelector(".access-tools").hidden = true;
+    form.message.required = false;
+    form.message.closest("label").querySelector("span").textContent = fr ? "Votre besoin (facultatif)" : "Your needs (optional)";
+    form.message.placeholder = fr ? "Décrivez votre configuration actuelle" : "Tell us about your current setup";
+    submit.textContent = price ? (fr ? "Recevoir le tarif" : "Request pricing") : (fr ? "Demander une démo" : "Request a demo");
+    form.querySelector(".access-note").textContent = fr ? "Réponse par e-mail." : "I’ll reply by email.";
+    done.querySelector(".cat-lead").textContent = fr ? "Votre demande pour " + product.name + " a bien été envoyée." : "Your request for " + product.name + " has been sent.";
+    document.querySelector('.cat-note a[href^="mailto:"]').href = "mailto:studio@rrstudio.online?subject=" + encodeURIComponent(title);
+    for (const alternate of document.querySelectorAll("a[hreflang]")) {
+      alternate.href = alternate.pathname + "?product=" + product.id + "&intent=" + intent;
+    }
+  }
   if (hasQuote) {
-    const fr = lang === "fr";
     const text = estimateText(quote, lang);
     const summary = document.createElement("div");
     summary.className = "contact-quote";
@@ -70,7 +96,7 @@ if (form) {
     event.preventDefault();
     clearError();
     const data = {
-      interest: [...form.querySelectorAll('input[name="interest"]:checked')].map((box) => box.value),
+      interest: product ? [product.name, request] : [...form.querySelectorAll('input[name="interest"]:checked')].map((box) => box.value),
       name: form.name.value.trim(),
       email: form.email.value.trim(),
       gallery: form.gallery.value.trim(),
@@ -80,9 +106,9 @@ if (form) {
     if (!data.name) return showError(copy.errName, form.name);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return showError(copy.errEmail, form.email);
     if (!data.gallery) return showError(copy.errGallery, form.gallery);
-    if (!hasQuote && !data.message) return showError(copy.errMessage, form.message);
+    if (!hasQuote && !product && !data.message) return showError(copy.errMessage, form.message);
 
-    const subject = `${copy.subject} — ${data.gallery}`;
+    const subject = product ? `[${product.id}/${intent}] ${product.name} — ${data.gallery}` : `${copy.subject} — ${data.gallery}`;
     if (!ACCESS_ENDPOINT) {
       const [interestLabel, nameLabel, emailLabel, galleryLabel, websiteLabel] = copy.labels;
       const body = `${copy.greeting}\n\n${hasQuote ? estimateText(quote, lang) + "\n" : ""}${data.message}\n\n${nameLabel}: ${data.name}\n${emailLabel}: ${data.email}\n${galleryLabel}: ${data.gallery}\n${websiteLabel}: ${data.website || "—"}\n${interestLabel}: ${data.interest.join(", ") || "—"}`;
@@ -95,6 +121,7 @@ if (form) {
           headers: { Accept: "application/json", "Content-Type": "application/json" },
           body: JSON.stringify({
             ...data,
+            ...(product && { product: product.id, intent }),
             taskIds: quote.items.map(task => task.id),
             interest: data.interest.join(", "),
             _subject: subject,
@@ -105,6 +132,7 @@ if (form) {
           }),
         });
         if (!response.ok) throw new Error(response.status);
+        if (product) softwareEvent("inquiry_sent", product.id, { intent });
       } catch {
         submit.disabled = false;
         return showError(copy.failed);

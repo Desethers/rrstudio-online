@@ -4,7 +4,7 @@ import "./styles/showcase.css";
 const COMPONENTS = [
   { name: "hero", title: "Hero", note: "Title, invoice, sub-copy, buttons", w: 1440, h: 640 },
   { name: "studio", title: "Studio card", note: "Expandable intro card", w: 1440, h: 640 },
-  { name: "tools", title: "Tools", note: "Gmail, WhatsApp and CRM cards", w: 1440, h: 960 },
+  { name: "tools", title: "Software", note: "Independent products and interactive previews", w: 1440, h: 960 },
   { name: "workshop", title: "Workshop", note: "AI workshop card", w: 1440, h: 640 },
   { name: "quote", title: "Quote", note: "Client quote", w: 1440, h: 520 },
   { name: "faq", title: "FAQ", note: "Questions and answers", w: 1440, h: 720 },

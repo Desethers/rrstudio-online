@@ -8,9 +8,36 @@ import {guideRoutes} from '../content/guides/routes.mjs';
 import frGuides from '../content/guides/fr.mjs';
 import enGuides from '../content/guides/en.mjs';
 import {renderGuide, comparisonCsv, updated} from './lib/guide-template.mjs';
+import {products, hosted, productUrl} from '../content/software/catalogue.mjs';
+import {portfolio, softwareFooter, renderSoftware} from './lib/software-template.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = [french, english];
+const sitemapPath = path.join(root, 'public/sitemap.xml');
+let sitemap = await readFile(sitemapPath, 'utf8');
+sitemap = sitemap.replace(/\s*<!-- (?:Insights|ChatGPT article|Guides|Generated):start -->[\s\S]*?<!-- (?:Insights|ChatGPT article|Guides|Generated):end -->/g,'');
+
+// Keep the handwritten pages and generated pages on the same product catalogue.
+function fill(html, name, content, indent) {
+  const marker = new RegExp(`<!-- ${name} -->[\\s\\S]*?<!-- /${name} -->`);
+  if (!marker.test(html)) throw new Error('Missing template marker: ' + name);
+  return html.replace(marker, () => `<!-- ${name} -->\n${indent}${content}\n${indent}<!-- /${name} -->`);
+}
+
+for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
+  const route = new URL(url).pathname;
+  const lang = route.startsWith('/fr/') ? 'fr' : 'en';
+  const file = path.join(root, route, 'index.html');
+  const before = await readFile(file, 'utf8');
+  let html = fill(before, 'software-links', softwareFooter(lang), '            ');
+  if (route === '/' || route === '/fr/') {
+    html = fill(html, 'portfolio', portfolio(lang), '      ');
+    const options = products.map(({name}) =>
+      `<label class="access-tool"><input type="checkbox" name="tools" value="${name}" /><span>${name}</span></label>`);
+    html = fill(html, 'software-options', options.join('\n          '), '          ');
+  }
+  if (before !== html) await writeFile(file, html);
+}
 
 async function writePage(route, html) {
   const dir = path.join(root, route);
@@ -36,6 +63,11 @@ for (const article of [french, english]) {
   }
 
   await writePage(article.path, renderArticle(article, chrome(article.translations)));
+  for (const product of hosted) {
+    const translations = {en: productUrl(product, 'en'), fr: productUrl(product, 'fr')};
+    await writePage(translations[lang], renderSoftware({product, lang, ...chrome(translations)}));
+    pages.push({path: translations[lang], updated: '2026-12-13'});
+  }
   for (const [key, routes] of Object.entries(guideRoutes)) {
     await writePage(routes[lang], renderGuide({lang, key, guides, chatgpt: article, ...chrome(routes)}));
     pages.push({path: routes[lang], updated});
@@ -43,11 +75,8 @@ for (const article of [french, english]) {
   await writeFile(path.join(root, `public/samples/gallery-software-${lang}.csv`), comparisonCsv(guides.inventory, lang));
 }
 
-const sitemapPath=path.join(root,'public/sitemap.xml');
-let sitemap=await readFile(sitemapPath,'utf8');
-sitemap=sitemap.replace(/\s*<!-- (?:Insights|ChatGPT article|Guides):start -->[\s\S]*?<!-- (?:Insights|ChatGPT article|Guides):end -->/g,'');
 const entries=pages.map(a=>`  <url><loc>https://www.rrstudio.online${a.path}</loc><lastmod>${a.updated}</lastmod></url>`);
-sitemap=sitemap.replace('</urlset>',`  <!-- Guides:start -->\n${entries.join('\n')}\n  <!-- Guides:end -->\n</urlset>`);
+sitemap=sitemap.replace('</urlset>',`  <!-- Generated:start -->\n${entries.join('\n')}\n  <!-- Generated:end -->\n</urlset>`);
 await writeFile(sitemapPath,sitemap);
 const configPath=path.join(root,'vercel.json'),config=JSON.parse(await readFile(configPath,'utf8'));
 config.rewrites=(config.rewrites||[]).filter(r=>!r.source.startsWith('/insights'));
@@ -62,4 +91,4 @@ await writeFile(configPath,JSON.stringify(config,null,2)+'\n');
 // Local Vite serves these redirects too.
 const redirect=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://www.rrstudio.online${french.path}"><meta http-equiv="refresh" content="0;url=${french.path}"><title>ChatGPT et les galeries d’art.</title><script>location.replace(${JSON.stringify(french.path)}+location.search+location.hash)</script></head><body><a href="${french.path}">ChatGPT et les galeries d’art.</a></body></html>`;
 for(const p of ['insights/index.html','insights/chatgpt-galerie-art/index.html'])await writeFile(path.join(root,p),redirect);
-console.log('Generated bilingual articles, guide indexes and comparison sheets.');
+console.log('Generated bilingual software pages, articles, guides and comparison sheets.');

@@ -1,6 +1,21 @@
 # R.R Studio
 
-> Independent Paris studio providing website, inventory and collector support for art galleries and art advisors. Services are available in French and English.
+> Independent software studio in Paris for the art world. R.R Studio publishes individual software products and provides custom websites, integrations and gallery services in French and English.
+
+## Independent software
+
+Each product has its own commercial terms. Ask the studio for pricing on the individual software pages. Good Artworks manages pricing and demos on its own domain.
+
+- [Assistant — daily collector follow-ups](https://www.rrstudio.online/software/assistant/)
+- [Assistant — demandes à traiter](https://www.rrstudio.online/fr/logiciels/assistant/)
+- [CRM — collector history](https://www.rrstudio.online/software/crm/)
+- [CRM — historique des relations](https://www.rrstudio.online/fr/logiciels/crm/)
+- [Good Artworks — artwork sharing in conversations](https://goodart.works/product/sales-conversations)
+- [Good Artworks — conversations de vente](https://goodart.works/fr/product/sales-conversations)
+- [Inventory — artwork records and availability](https://www.rrstudio.online/software/inventory/)
+- [Inventory — fiches et disponibilités](https://www.rrstudio.online/fr/logiciels/inventory/)
+- [Mail — artwork details in Gmail](https://www.rrstudio.online/software/mail/)
+- [Mail — fiches d’œuvres dans Gmail](https://www.rrstudio.online/fr/logiciels/mail/)
 
 Contact: studio@rrstudio.online
 
@@ -15,8 +30,8 @@ Contact: studio@rrstudio.online
 
 ## Working with the studio
 
-- [Fixed-price tasks, gallery tools and custom projects](https://www.rrstudio.online/what-we-do/)
-- [Prestations, outils et projets sur mesure](https://www.rrstudio.online/fr/what-we-do/)
+- [Fixed-price work, custom projects and ongoing support](https://www.rrstudio.online/what-we-do/)
+- [Prestations, projets sur mesure et suivi](https://www.rrstudio.online/fr/what-we-do/)
 - [Website design for galleries](https://www.rrstudio.online/art-gallery-websites/)
 - [Création de sites de galeries](https://www.rrstudio.online/fr/creation-site-galerie-art/)
 - [SEO and AI search for art galleries](https://www.rrstudio.online/art-gallery-seo/)

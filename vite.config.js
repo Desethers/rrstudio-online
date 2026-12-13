@@ -1,8 +1,12 @@
 import { defineConfig } from "vite";
 import path from "path";
 import { guideRoutes } from "./content/guides/routes.mjs";
+import { hosted, productUrl } from "./content/software/catalogue.mjs";
 
-const guideInputs = Object.values(guideRoutes).flatMap(routes => Object.values(routes)).map(route => [
+const generatedInputs = [
+  ...Object.values(guideRoutes).flatMap(routes => Object.values(routes)),
+  ...hosted.flatMap(product => ["en", "fr"].map(lang => productUrl(product, lang))),
+].map(route => [
   route.slice(1, -1).replaceAll("/", "-"), path.resolve(import.meta.dirname, route.slice(1), "index.html"),
 ]);
 
@@ -17,7 +21,7 @@ export default defineConfig({
       // Both locales must be build inputs: Vite rewrites the hashed asset tags
       // in every input HTML, so /fr can't drift onto a stale bundle.
       input: {
-        ...Object.fromEntries(guideInputs),
+        ...Object.fromEntries(generatedInputs),
         main: path.resolve(import.meta.dirname, "index.html"),
         fr: path.resolve(import.meta.dirname, "fr/index.html"),
         components: path.resolve(import.meta.dirname, "components/index.html"),

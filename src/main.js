@@ -5,7 +5,7 @@ import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/sections.css";
 import "./styles/component-mode.css";
-import "./styles/product-scenes.css";
+import "./software-preview.js";
 import { ACCESS_ENDPOINT } from "./endpoint.js";
 import "./footer-form.js";
 import "./mobile-menu.js";
@@ -1701,63 +1701,6 @@ document.querySelectorAll(".gm-notifs").forEach((stack) => {
   section.querySelectorAll("[data-reveal]").forEach(split);
 })();
 
-/* Tools carousel: prev / next buttons and a pagination pill (one dot per reachable
- * scroll position), centred under the cards. */
-(() => {
-  const track = document.querySelector(".product-cards");
-  const nav = document.querySelector(".product-cards__nav");
-  if (!track || !nav) return;
-  const [prev, next] = nav.querySelectorAll(".product-cards__btn");
-  const dotsEl = nav.querySelector(".product-cards__dots");
-  const pageLabel = nav.dataset.pageLabel || "Page";
-  const step = () => {
-    const [card, nextCard] = track.querySelectorAll(".product-card");
-    if (card && nextCard) return nextCard.offsetLeft - card.offsetLeft;
-    return card ? card.offsetWidth : track.clientWidth;
-  };
-  const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
-  const positions = () => {
-    const n = Math.max(1, Math.ceil(maxScroll() / step() - 0.05) + 1);
-    return Array.from({ length: n }, (_, i) => Math.min(i * step(), maxScroll()));
-  };
-  const buildDots = () => {
-    const pos = positions();
-    if (dotsEl.children.length === pos.length) return;
-    dotsEl.innerHTML = "";
-    pos.forEach((_, i) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "product-cards__dot";
-      dot.dataset.page = String(i);
-      dot.setAttribute("aria-label", `${pageLabel} ${i + 1}`);
-      dotsEl.append(dot);
-    });
-  };
-  const sync = () => {
-    buildDots();
-    const pos = positions();
-    let active = 0;
-    pos.forEach((p, i) => {
-      if (Math.abs(track.scrollLeft - p) < Math.abs(track.scrollLeft - pos[active])) active = i;
-    });
-    [...dotsEl.children].forEach((d, i) => d.classList.toggle("is-active", i === active));
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= maxScroll() - 2;
-  };
-  nav.addEventListener("click", (event) => {
-    const btn = event.target.closest(".product-cards__btn");
-    const dot = event.target.closest(".product-cards__dot");
-    if (btn) {
-      track.scrollBy({ left: Number(btn.dataset.dir) * step(), behavior: "smooth" });
-    } else if (dot) {
-      track.scrollTo({ left: positions()[Number(dot.dataset.page)], behavior: "smooth" });
-    }
-  });
-  track.addEventListener("scroll", sync, { passive: true });
-  addEventListener("resize", sync);
-  sync();
-})();
-
 /* Artwork record visual: scale its fixed-width stage to the card. */
 document.querySelectorAll(".aw-mock").forEach((mock) => {
   const set = () => mock.style.setProperty("--aw-s", String(mock.clientWidth / 520));
@@ -1966,10 +1909,7 @@ if (heroInvoice) {
 /* Component mode: the "tasks" component opens on the Website filter. */
 document.querySelector('.filter[data-component-default]')?.click();
 
-/* Let’s talk: every Tools card opens the same short form, with its tool ticked. Tools are
- * never set up straight away: the form asks for a call, and the setup is decided after it.
- * The request is posted to ACCESS_ENDPOINT (see endpoint.js); until it is set, the form
- * falls back to a prefilled email so no request is lost. */
+/* General software enquiries can still cover more than one product. */
 (() => {
   const dialog = document.querySelector("#access-modal");
   if (!dialog) return;
@@ -2011,23 +1951,23 @@ document.querySelector('.filter[data-component-default]')?.click();
     form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
   };
 
-  const open = (tool) => {
+  const open = () => {
     form.reset();
     clearError();
     form.hidden = false;
     done.hidden = true;
     submit.disabled = false;
     form.querySelectorAll('input[name="tools"]').forEach((box) => {
-      box.checked = box.value === tool;
+      box.checked = false;
     });
     dialog.showModal();
     form.querySelector('input[name="gallery"]').focus();
   };
 
-  document.querySelectorAll(".product-card__add[data-tool]").forEach((link) => {
+  document.querySelectorAll("[data-discuss-products]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      open(link.dataset.tool);
+      open();
     });
   });
   dialog.querySelector(".modal-close").addEventListener("click", () => dialog.close());
@@ -2418,10 +2358,3 @@ document.querySelector('.filter[data-component-default]')?.click();
     if (event.target.closest('a[href="#tasks"], a[href="/#tasks"], a[href="/fr/#tasks"]')) setExpanded(true);
   });
 })();
-
-/* Fit the layered product scenes without changing the carousel's card dimensions. */
-document.querySelectorAll('.product-scene').forEach(scene => {
-  const fit = () => scene.style.setProperty('--ps-scale', String(scene.clientWidth / 360));
-  fit();
-  new ResizeObserver(fit).observe(scene);
-});
