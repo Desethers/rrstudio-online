@@ -9565,20 +9565,18 @@ h2,
 
 /* Personal introduction, including the expanded notes. */
 .studio-statement:not(.studio-services) .studio-statement__text {
-  font-size: var(--type-display-26);
-  line-height: 1.2;
+  font-size: 32px;
+  line-height: 1.15;
 }
 .studio-statement:not(.studio-services) .studio-statement__notes p {
-  font-size: var(--type-display-20);
+  font-size: 28px;
   line-height: 1.45;
 }
 @media (max-width: 640px) {
-  .studio-statement:not(.studio-services) .studio-statement__text {
-    font-size: 18px;
-    line-height: 1.34;
-  }
+  .studio-statement:not(.studio-services) .studio-statement__text,
   .studio-statement:not(.studio-services) .studio-statement__notes p {
-    font-size: 16px;
+    font-size: 19px;
+    line-height: 1.34;
   }
 }
 
@@ -9863,7 +9861,6 @@ h2,
   display: none;
 }
 
-
 /* Rolling audience label in the hero sub-copy. */
 .hero-tag {
   background: #fff;
@@ -10024,7 +10021,6 @@ h2,
   box-shadow: 0 0 0 2px rgba(17, 17, 16, 0.06);
 }
 
-
 /* Centre the title composition (see centreHero in main.js) and tighten the sub-copy. */
 .hero-stage {
   --shift: 0px;
@@ -10040,7 +10036,6 @@ h2,
 .hero .hero__copy {
   margin-top: 28px;
 }
-
 
 /* Sub-copy: airier lines, and the WhatsApp label sits on its own centred row. */
 .hero .hero__copy,
@@ -11081,7 +11076,7 @@ h2,
 .studio-card.is-expanded {
   max-width: 1216px;
 }
-/* The text keeps one column width (824px) centred in the card, so growing the sides never reflows it. */
+/* Keep the reading column centred at the same width when the card expands. */
 .studio-statement:not(.studio-services) .studio-card > .eyebrow,
 .studio-statement:not(.studio-services) .studio-card .studio-statement__text,
 .studio-statement:not(.studio-services) .studio-card .studio-statement__notes {
@@ -11529,8 +11524,6 @@ h2,
 .intro-opening i {
   box-shadow: none;
 }
-
-
 
 /* Gmail card: a stack of incoming Gmail notifications (from Vitreen), centred and straight; the
  * front one moves to the back every few seconds. The cards stay opaque (only their content fades
@@ -13186,7 +13179,6 @@ h2,
 .hero__copy--connected .hero-tag { vertical-align: baseline; }
 .hero__copy--connected .hero-copy__closing { display: inline-block; margin-top: .35em; }
 
-
 /* The word tools and each familiar app share one inline rolling slot. */
 .hero-tool-wheel {
   display: inline-block;
@@ -13337,7 +13329,7 @@ h2,
   transform: translateX(calc(-50% + (var(--fan-index) - 1.5) * 185px)) translateY(calc((var(--fan-index) - 1.5) * (var(--fan-index) - 1.5) * 3px)) rotate(calc((var(--fan-index) - 1.5) * 2deg));
   z-index: calc(var(--fan-index) + 1);
 }
-.task-fan .task-card h3 { font-size: 20px; }
+.task-fan .task-card h3 { font-size: var(--task-fan-title-size); }
 .task-fan .task-card .task-price { font-size: 19px; }
 .task-fan .task-card .task-description { font-size: 12px; line-height: 1.5; }
 .task-fan .task-card .task-category { font-size: 11px; }
@@ -13369,7 +13361,6 @@ h2,
     padding: 18px;
     transform: translateX(calc(-50% + (var(--fan-index) - 1.5) * 34px)) translateY(calc((var(--fan-index) - 1.5) * (var(--fan-index) - 1.5) * 6px)) rotate(calc((var(--fan-index) - 1.5) * 5deg));
   }
-  .task-fan .task-card h3 { font-size: 17px; }
   .task-fan .task-card .task-description { font-size: 12px; }
 }
 .task-fan .task-card .task-glyph {
@@ -13596,13 +13587,6 @@ h2,
   scale: none;
 }
 
-/* Studio Partner reuses the former Starter card's layout and typography. */
-.workshop .studio-partner-cta {
-  justify-self: start;
-  background: var(--background);
-  color: var(--ink);
-}
-
 /* Use the same hero title scale and vertical rhythm in both languages. */
 @media (min-width: 641px) {
   html[lang="fr"] .hero h1 { font-size: calc(var(--fs) * 1px); }
@@ -13808,73 +13792,6 @@ main > .studio-statement.personal {
   main > .studio-statement.personal { --studio-inset: 40px; }
 }
 
-/* Studio Partner: editorial pitch alongside the four parts of the partnership. */
-.workshop .workshop-card.studio-partner {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 36px clamp(36px, 5vw, 80px);
-  padding: clamp(28px, 4vw, 48px);
-  border-radius: 28px;
-  background: #111110;
-}
-.studio-partner .workshop-card__main { min-width: 0; }
-.studio-partner .workshop-card__main .eyebrow {
-  margin: 0 0 28px;
-  color: #8f8f8b;
-  font-size: 14px;
-  text-transform: uppercase;
-}
-.workshop .studio-partner .workshop-card__main h2 {
-  max-width: 24ch;
-  margin: 0;
-  font-size: clamp(27px, 2.5vw, 36px);
-  font-weight: 500;
-  line-height: 1.32;
-  letter-spacing: -.025em;
-  text-wrap: pretty;
-}
-.workshop .studio-partner .workshop-card__main > p.workshop-card__lead {
-  max-width: 40ch;
-  margin: 22px 0 0;
-  color: #aaa9a6;
-  font-size: 20px;
-  line-height: 1.6;
-}
-.studio-partner__support { margin-top: 42px; }
-.workshop .studio-partner .studio-partner__support h3 {
-  margin: 0;
-  max-width: none;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -.015em;
-}
-.studio-partner__support p { margin: 14px 0 0; color: #92928e; font-size: 18px; line-height: 1.5; }
-.workshop .studio-partner .studio-partner-cta { display: inline-flex; gap: 8px; margin-top: 28px; }
-.studio-partner__features { min-width: 0; padding-top: 57px; }
-.studio-partner__features ul { display: grid; gap: 30px; margin: 0; padding: 0; list-style: none; }
-.studio-partner__features li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 18px; align-items: start; }
-.studio-partner__features svg { width: 23px; height: 23px; margin-top: 8px; color: #c2c2be; }
-.workshop .studio-partner .studio-partner__features h3 { max-width: none; margin: 0; font-size: 22px; font-weight: 400; line-height: 1.4; letter-spacing: -.015em; }
-.studio-partner__features p { margin: 8px 0 0; color: #92928e; font-size: 17px; line-height: 1.5; }
-.studio-partner__terms { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 22px; border-top: 1px solid #ffffff14; scroll-margin-top: 28px; }
-.studio-partner__terms p { margin: 0; color: #858580; font-size: 12px; line-height: 1.6; }
-@media (max-width: 760px) {
-  .workshop .workshop-card.studio-partner { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 30px 24px; border-radius: 22px; }
-  .studio-partner .workshop-card__main .eyebrow { margin-bottom: 20px; font-size: 12px; }
-  .workshop .studio-partner .workshop-card__main h2 { font-size: 28px; line-height: 1.3; text-wrap: pretty; }
-  .workshop .studio-partner .workshop-card__main > p.workshop-card__lead { margin-top: 18px; font-size: 17px; line-height: 1.5; }
-  .studio-partner__support { margin-top: 28px; }
-  .workshop .studio-partner .studio-partner__support h3 { font-size: 18px; }
-  .studio-partner__support p { font-size: 16px; margin-top: 10px; }
-  .studio-partner__features { padding-top: 26px; border-top: 1px solid #ffffff14; }
-  .studio-partner__features ul { gap: 24px; }
-  .workshop .studio-partner .studio-partner__features h3 { font-size: 20px; }
-  .studio-partner__features p { font-size: 15px; margin-top: 5px; }
-  .studio-partner__features svg { margin-top: 3px; }
-  .studio-partner__terms { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-}
-
 /* Quote: centred, with the photo, name and title as one centred line under it. */
 .quote blockquote { margin-inline: auto; text-align: center; }
 .quote blockquote p { text-align: center; text-wrap: balance; }
@@ -13890,11 +13807,25 @@ main > .studio-statement.personal {
 
 .personal .studio-card { padding-block: var(--studio-inset); }
 
+/* Centred section eyebrows, same gap to the title as the studio card. */
+.studio-process > .eyebrow,
+.portfolio > .eyebrow,
+.faq > .eyebrow {
+  margin: 0 0 14px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .studio-process > .eyebrow,
+  .portfolio > .eyebrow,
+  .faq > .eyebrow { margin-bottom: 10px; }
+}
+
 /* Gallery needs — software, services and custom development. */
 .studio-process {
-  width: min(1200px, 94vw);
-  max-width: 100%;
+  /* Same width and gutters as .portfolio below, so both blocks line up. */
+  max-width: 1290px;
   margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 70px);
 }
 .studio-options {
   display: grid;
@@ -13906,8 +13837,8 @@ main > .studio-statement.personal {
   display: grid;
   grid-row: span 4;
   grid-template-rows: subgrid;
-  padding: clamp(18px, 2.4vw, 32px);
-  border: 1px solid var(--border);
+  padding: clamp(32px, 3.5vw, 48px) clamp(18px, 2.5vw, 36px);
+  background: var(--color-card);
   border-radius: 18px;
   text-align: left;
 }
@@ -13925,15 +13856,26 @@ main > .studio-statement.personal {
 }
 .studio-options a {
   width: 100%;
+  border-radius: 30px;
+}
+/* The button sits above the card-wide link area, so it can have a hover of its own. */
+.studio-options a > span {
+  position: relative;
+  z-index: 1;
+  display: block;
   padding: 12px 19px;
   background: var(--ink);
   color: white;
-  border-radius: 30px;
+  border-radius: inherit;
   text-align: center;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -.02em;
   line-height: 1.3;
+  transition: background-color .25s ease;
+}
+@media (hover: hover) {
+  .studio-options a > span:hover { background: #2b2b29; }
 }
 .studio-options a::after {
   content: "";
@@ -13941,103 +13883,37 @@ main > .studio-statement.personal {
   inset: 0;
   border-radius: 18px;
 }
-.studio-options a:hover { opacity: .7; }
+@media (max-width: 760px) {
+  .studio-process { padding-inline: 0; }
+}
 @media (max-width: 800px) {
-  .studio-process { max-width: min(520px, 100%); }
   #studio-process-title { margin-bottom: 32px; }
   .studio-options { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .studio-options article { grid-row: auto; grid-template-rows: auto; padding: 24px; }
+  .studio-options article { grid-row: auto; grid-template-rows: auto; padding: 34px 24px; }
   .studio-options h3 { margin-bottom: 10px; }
   .studio-options p { margin-bottom: 22px; }
 }
 
 .studio-partner__form { margin-top: 32px; width: 100%; max-width: none; }
-.studio-partner__form .big-footer__field { width: 100%; max-width: none; }
+/* Compact at rest; opens to the full width on click and stays open once filled in. */
+.studio-partner__form .big-footer__field {
+  width: min(310px, 100%);
+  max-width: none;
+  transition: width .4s cubic-bezier(.22, 1, .36, 1), box-shadow .25s ease;
+}
+.studio-partner__form .big-footer__field:focus-within,
+.studio-partner__form .big-footer__field:active,
+.studio-partner__form .big-footer__field:has(input:not(:placeholder-shown)) { width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .studio-partner__form .big-footer__field { transition: none; }
+}
 .studio-partner__form .big-footer__stay { color: #c2c2be; }
 .studio-partner__form .big-footer__status { font-size: 12px; line-height: 1.5; }
-
-.studio-partner .workshop-card__main .eyebrow { text-transform: none; }
-
-/* A compact contact card within Studio Partner. */
-.studio-partner__support {
-  margin-top: 28px;
-  padding: 24px;
-  border: 1px solid #ffffff14;
-  border-radius: 20px;
-  background: #ffffff05;
-}
-.workshop .studio-partner .studio-partner__support h3 { font-size: 18px; line-height: 1.35; }
-.studio-partner__support > p { margin-top: 10px; font-size: 15px; line-height: 1.5; }
-.studio-partner__support .studio-partner__form { margin-top: 20px; }
 .studio-partner__form .big-footer__stay { margin-bottom: 10px; font-size: 13px; }
-.studio-partner__form .big-footer__field { padding: 4px 4px 4px 14px; gap: 10px; }
+.studio-partner__form .big-footer__field { padding: 5px 5px 5px 16px; gap: 10px; }
 .studio-partner__form .big-footer__field input { padding: 8px 0; font-size: 14px; }
-.studio-partner__form .big-footer__field button { width: 32px; height: 32px; }
-@media (max-width: 640px) {
-  .studio-partner__support { padding: 20px; }
-}
+.studio-partner__form .big-footer__field button { width: 38px; height: 38px; }
 
-@media (min-width: 761px) {
-  .workshop .workshop-card.studio-partner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-    column-gap: clamp(64px, 8vw, 112px);
-  }
-  .studio-partner__features { display: flex; padding-bottom: 24px; }
-  .studio-partner__features ul {
-    width: 100%;
-    align-content: space-between;
-    gap: 30px;
-  }
-}
-
-/* Studio Partner: light outer card, dark contact inset. */
-.workshop .workshop-card.studio-partner {
-  background: var(--background);
-  color: var(--ink);
-  border: 1px solid var(--border);
-}
-.studio-partner .workshop-card__main .eyebrow { color: var(--muted); }
-.workshop .studio-partner .workshop-card__main > h2,
-.workshop .studio-partner .studio-partner__features h3 { color: var(--ink); }
-.workshop .studio-partner .workshop-card__main > p.workshop-card__lead,
-.studio-partner__features p { color: var(--muted); }
-.studio-partner__features svg { color: var(--ink); }
-.studio-partner__support { background: #111110; border-color: #111110; color: #fff; }
-.workshop .studio-partner .studio-partner__support h3 { color: #fff; }
-.studio-partner__support > p { color: #92928e; }
-@media (max-width: 760px) {
-  .studio-partner__features { border-top-color: var(--border); }
-}
-
-/* An open editorial layout with rules between the services. */
-.workshop .workshop-card.studio-partner { border: 0; }
-.studio-partner__support { border: 0; }
-.studio-partner__features ul { gap: 0; }
-.studio-partner__features li { padding: 24px 0; }
-.studio-partner__features li:first-child { padding-top: 0; }
-.studio-partner__features li + li { border-top: 1px solid var(--border); }
-.workshop .studio-partner .studio-partner__features h3 {
-  font-size: 18px;
-  font-weight: var(--font-weight-400);
-  letter-spacing: -.02em;
-}
-.studio-partner__features p { font-size: 16px; font-weight: var(--font-weight-300); }
-@media (min-width: 761px) {
-  .studio-partner__features { padding-bottom: 0; }
-  .studio-partner__features ul { align-content: normal; grid-template-rows: repeat(4, 1fr); }
-}
-@media (max-width: 760px) {
-  .studio-partner__features { border-top: 0; }
-}
-
-/* Compact service rows: useful copy takes the place of stretched whitespace. */
-.studio-partner__features li { padding: 18px 0; }
-.studio-partner__features p { margin-top: 6px; max-width: 43ch; line-height: 1.5; }
-@media (min-width: 761px) {
-  .studio-partner__features { align-self: center; padding-top: 0; }
-  .studio-partner__features ul { grid-template-rows: none; align-content: start; }
-}
 
 /* Smoother fan hover: one long ease for every property, the hovered card straightens as it
  * lifts, and its neighbours step back slightly so the change reads as one movement. */
@@ -14835,7 +14711,7 @@ main > .studio-statement.personal {
     transform-origin: center;
     transform: translateX(calc(-50% + (var(--fan-index) - 3) * 7px)) translateY(calc(var(--fan-index) * 10px)) rotate(calc((var(--fan-index) - 3) * -1deg));
   }
-  .task-fan .task-card:not(.is-fan-expanded) h3 { font-size: 18px; line-height: 1.25; }
+  .task-fan .task-card:not(.is-fan-expanded) h3 { line-height: 1.25; }
   .task-fan .task-card:not(.is-fan-expanded) .task-description { font-size: 14px; line-height: 1.45; }
   .task-fan .task-card:not(.is-fan-expanded) .task-price { font-size: 20px; }
   .task-fan .task-card:not(.is-fan-expanded) .task-glyph { transform: translateX(-50%) scale(.65); bottom: 18px; }
@@ -14934,10 +14810,6 @@ main > .studio-statement.personal {
 .task-fan .task-card.is-fan-expanded .task-add:hover { border-color: var(--ink); }
 
 /* Studio Partner: the feature list sits on the card's bottom edge, level with the bottom of the dark inset. */
-@media (min-width: 761px) {
-  .studio-partner__features { align-self: end; }
-  .studio-partner__features li:last-child { padding-bottom: 0; }
-}
 
 /* Desktop footer fills the screen: content at the top, language and copyright on the bottom edge. */
 @media (min-width: 901px) {
@@ -15582,4 +15454,143 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu { transition: none; }
+}
+
+/* Studio Partner: one black card, as wide as the software block: the pitch, an example conversation, then the services. */
+main > .workshop {
+  max-width: 1290px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 70px);
+}
+.partner-card {
+  padding: 14px 56px 34px;
+  border-radius: 28px;
+  background: #111110;
+  color: #fff;
+  text-align: left;
+}
+.partner-card__top { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; }
+.partner-card__main { align-self: center; padding-block: 26px; }
+.partner-card .eyebrow { margin: 0 0 26px; text-align: left; }
+.partner-card h2 {
+  max-width: 24ch;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(27px, 2.5vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.partner-card__lead {
+  max-width: 40ch;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+/* The email field opens no wider than the text above it. */
+.partner-card .studio-partner__form { max-width: 428px; }
+/* WhatsApp bubbles from Figma (Good Artworks, 1688:1040 and 1688:1052), drawn at 1.17x so the text reads at 14px. */
+.partner-chat { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 26px 0 14px; }
+.partner-chat p {
+  position: relative;
+  max-width: 88%;
+  margin: 0;
+  padding: 8px 14px 3px;
+  border-radius: 9px;
+  box-shadow: 0 0 2px #0006;
+  color: #000;
+  font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -.35px;
+  text-wrap: pretty;
+}
+.partner-chat .partner-chat__in { align-self: flex-start; margin-left: 7px; background: #fafafa; }
+.partner-chat .partner-chat__out { align-self: flex-end; background: #d9fdd3; }
+/* The tail is the corner of the original bubble file, never stretched. */
+.partner-chat__in::before {
+  content: "";
+  position: absolute;
+  right: calc(100% - 9px);
+  bottom: -.4px;
+  width: 16px;
+  height: 17px;
+  background: url("/mockups/whatsapp/good-artworks/incoming-bubble.svg") right bottom / 319px 58.8px no-repeat;
+  transform: scaleX(-1);
+}
+.partner-chat time {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 2px;
+  color: #667781;
+  font-size: 11.7px;
+  line-height: 12px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.partner-chat__out time { letter-spacing: .5px; }
+.partner-chat__out time::after {
+  content: "";
+  width: 13.4px;
+  height: 10.3px;
+  margin-left: 2px;
+  background: url("/mockups/whatsapp/good-artworks/reply-read.svg") center / contain no-repeat;
+}
+.partner-chat .partner-chat__photo { width: 200px; padding: 4px 4px 3px; }
+.partner-chat__photo img { position: relative; display: block; width: 100%; height: auto; border-radius: 6px; }
+.partner-chat__photo span { display: block; padding: 5px 10px 0; }
+.partner-card__services {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin: 28px 0 0;
+  padding: 26px 0 0;
+  border-top: 1px solid #ffffff1f;
+  list-style: none;
+}
+.partner-card__services h3 { margin: 0; color: #fff; font-size: 18px; font-weight: 400; line-height: 1.35; letter-spacing: -.02em; }
+.partner-card__services p { margin: 3px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+/* Greyed evenly so the pitch and the conversation above stay in front. */
+.partner-card__marks { display: flex; align-items: center; gap: 8px; height: 48px; margin-bottom: 12px; opacity: .75; filter: grayscale(1); }
+.partner-card__marks > img,
+.partner-card__marks > span:not(.partner-card__site) { width: 40px; height: 40px; padding: 9.5px; border-radius: 11px; background: #fff; color: var(--ink); object-fit: contain; }
+.partner-card__marks svg { display: block; width: 100%; height: 100%; }
+.partner-card__site { position: relative; display: block; width: 88px; margin-left: 13px; }
+.partner-card__site img { display: block; width: 100%; height: 48px; border-radius: 6px; object-fit: cover; }
+.partner-card__site > span {
+  position: absolute;
+  top: -4px;
+  left: -13px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 15px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 8px -1px #11111059;
+  color: var(--ink);
+  font-size: 4.9px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.partner-card__site b { margin-right: auto; font-weight: 400; letter-spacing: .18em; }
+@media (max-width: 940px) {
+  .partner-card__top { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .partner-chat { width: 100%; max-width: 440px; padding-top: 8px; }
+}
+@media (max-width: 760px) {
+  main > .workshop { padding-inline: 0; }
+  .partner-card { padding: 8px 26px 26px; border-radius: 22px; }
+  .partner-card .eyebrow { margin-bottom: 20px; }
+  .partner-card__lead { margin-top: 16px; font-size: 17px; }
+  .partner-card__services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; margin-top: 14px; padding-top: 24px; }
+  .partner-card__marks { margin-bottom: 10px; }
+  .partner-card__services h3 { font-size: 16px; letter-spacing: -.03em; }
+  .partner-card__services p { font-size: 14px; }
 }

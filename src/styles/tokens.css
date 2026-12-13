@@ -37,6 +37,7 @@
   /* Vitreen's documented type scale — DesignTokens.stories.tsx. */
   --type-display-26: 26px;
   --type-display-20: 20px;
+  --task-fan-title-size: var(--type-display-20);
   --type-body-15: 15px;
   --type-body-14: 14px;
   --type-body-13: 13px;
@@ -56,11 +57,18 @@
   --line: var(--border);
 
   /* Visible space between major sections, shared across page layouts. */
-  --section-gap: clamp(88px, 12vw, 160px);
+  --section-gap: clamp(128px, 18vw, 240px);
   --section-half-gap: calc(var(--section-gap) / 2);
 
   /* Hero — Figma node 108:15. */
   --hero-title: rgba(0, 0, 0, 0.9);
   --hero-copy: rgba(0, 0, 0, 0.8);
   --hero-meta: #a2a2a2;
+}
+
+@media (max-width: 760px) {
+  :root { --task-fan-title-size: 17px; }
+}
+@media (max-width: 640px) {
+  :root { --task-fan-title-size: 18px; }
 }
