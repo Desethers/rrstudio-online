@@ -4,14 +4,13 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/sections.css";
+import "./styles/studio-scenes.css";
 import "./styles/component-mode.css";
 import "./software-preview.js";
 import { ACCESS_ENDPOINT } from "./endpoint.js";
 import "./footer-form.js";
 import "./mobile-menu.js";
 import {
-  BrainCircuit,
-  Send,
   BadgeCheck,
   BadgeEuro,
   createIcons,
@@ -1356,7 +1355,7 @@ window.addEventListener("pageshow", event => {
 renderTasks();
 updateSummary();
 createIcons({
-  icons: { BrainCircuit, Send, BadgeCheck, BadgeEuro, Plug },
+  icons: { BadgeCheck, BadgeEuro, Plug },
 });
 
 // Drag the estimate ticket down to collapse it to a peeking strip, or up to reopen it.

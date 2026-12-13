@@ -28,10 +28,19 @@ test("Every public page links to the directory and individual products in the co
 for (const lang of ["en", "fr"]) {
   test(`${lang} software destinations, previews and enquiry paths are independent`, () => {
     const home = read(lang === "fr" ? "/fr/index.html" : "/index.html");
+    const portfolio = home.split('id="products"')[1].split("</section>")[0];
+    assert.equal(portfolio.match(/role="tab"/g).length, products.length);
+    assert.equal(portfolio.match(/aria-selected="true"/g).length, 1);
     assert.equal(new Set(products.map(product => productUrl(product, lang))).size, products.length);
     for (const product of products) {
-      assert.ok(home.includes(productLink(product, lang, "portfolio")));
-      assert.ok(home.includes(`data-scene="${product.id}"`));
+      assert.ok(portfolio.includes(`aria-controls="panel-${product.id}"`));
+      const panel = portfolio.split(`<article id="panel-${product.id}"`)[1].split("</article>")[0];
+      assert.ok(panel.includes(productLink(product, lang, "portfolio")));
+      assert.ok(panel.includes(`data-scene="${product.id}"`));
+      if (product.logo) {
+        assert.ok(panel.includes(`src="${product.logo}" alt="${product.name}"`));
+        assert.ok(read("/public" + product.logo).includes("<svg"));
+      }
       assert.ok(home.includes(`name="tools" value="${product.name}"`));
       const path = productUrl(product, lang);
       if (product.destinations) {

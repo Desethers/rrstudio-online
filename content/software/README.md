@@ -16,7 +16,8 @@ Les liens de contact conservent le produit et l’intention. L’API vérifie le
 
 Le navigateur émet l’événement `rr:software` sur `window`. Le champ `detail` contient `product`, `lang` et `action`. Les actions possibles sont les suivantes.
 
-- `impression` quand au moins la moitié d’une entrée du répertoire est visible, une fois par page, avec `position` et `placement`.
+- `impression` quand au moins la moitié de l’onglet du logiciel est visible, une fois par page, avec `position` et `placement`.
+- `panel_view` quand au moins la moitié de la présentation du logiciel est visible, une fois par page.
 - `select` au clic sur un lien identifié, avec `placement`. Les liens externes emploient également des paramètres UTM.
 - `view` à l’ouverture d’une page de logiciel hébergée par le studio.
 - `preview` lors d’une interaction avec l’exemple, avec `choice`.

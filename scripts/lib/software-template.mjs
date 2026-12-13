@@ -46,17 +46,24 @@ export function softwareFooter(lang) {
 
 export function portfolio(lang) {
   const fr = lang === "fr";
-  const rows = products.map(product => `<li><a ${productLink(product, lang, "portfolio")}>
-            ${icon(product)}<span><strong>${e(product.name)}</strong><span>${e(product[lang])}</span></span>
-          </a></li>`);
-  const previews = products.map(product => `<div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>`);
+  const initial = products.find(product => product.id === "mail") ?? products[0];
+  const tabs = products.map(product => `<button type="button" role="tab" id="tab-${product.id}"
+            aria-controls="panel-${product.id}" aria-selected="${product === initial}" tabindex="${product === initial ? 0 : -1}"
+            data-product="${product.id}">${icon(product)}${e(product.name)}</button>`);
+  const panels = products.map(product => `<article id="panel-${product.id}" class="portfolio-panel">
+          <div class="portfolio-copy">
+            <h3>${product.logo ? `<img class="portfolio-logo" src="${e(product.logo)}" alt="${e(product.name)}">` : e(product.name)}</h3>
+            <p>${e(product[lang])}</p>
+            <a ${productLink(product, lang, "portfolio")}>${fr ? "Découvrir" : "Explore"} ${e(product.name)}</a>
+          </div>
+          <div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>
+        </article>`);
   return `<section class="portfolio" id="products" aria-labelledby="software-promo-title">
-        <p class="eyebrow">${fr ? "Logiciels" : "Software"}</p>
-        <h2 id="software-promo-title">${fr ? "De petits outils conçus avec soin." : "Small tools, carefully made."}</h2>
-        <div class="portfolio-layout">
-          <ul class="portfolio-links">${rows.join("\n          ")}</ul>
-          <div class="portfolio-previews" aria-hidden="true">${previews.join("\n          ")}</div>
+        <h2 id="software-promo-title">${fr ? "Des logiciels indépendants pour les galeries d’art." : "Independent software for art galleries."}</h2>
+        <div class="portfolio-tabs" role="tablist" aria-labelledby="software-promo-title" hidden>
+          ${tabs.join("\n          ")}
         </div>
+        ${panels.join("\n        ")}
         <a class="portfolio-talk" data-discuss-products href="${home(lang)}contact/?interest=tools">${fr ? "Parler de vos besoins avec le studio" : "Discuss your needs with the studio"}</a>
       </section>`;
 }

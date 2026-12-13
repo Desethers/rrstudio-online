@@ -5,6 +5,7 @@ export const products = [
   { id: "crm", name: "CRM", icon: "contact", access: "demo",
     en: "See which works you’ve shown a collector.", fr: "Retrouvez les œuvres présentées à un collectionneur." },
   { id: "good-artworks", name: "Good Artworks", icon: "messages-square", access: "external",
+    logo: "/logos/good-artworks.svg",
     en: "Share artwork details in a WhatsApp conversation.", fr: "Partagez une fiche d’œuvre dans WhatsApp.",
     destinations: {
       en: "https://goodart.works/product/sales-conversations",
