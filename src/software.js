@@ -24,12 +24,6 @@ const demos = {
     select(".ps-gos__work em").textContent = ["Evening Field", "High Tide", "Blue Hour"][index];
     select(".ps-gos__img img").src = image(["01", "08", "05"][index]);
   },
-  mail(index) {
-    const [caption, dimensions] = results[index].split(" · ");
-    select(".ps-compose-artwork img").src = image(["05", "08", "01"][index]);
-    select(".ps-compose-caption em").textContent = caption;
-    select(".ps-compose-medium").lastChild.textContent = dimensions;
-  },
 };
 
 function show(index) {

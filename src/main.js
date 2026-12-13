@@ -1678,7 +1678,7 @@ document.querySelectorAll(".gm-notifs").forEach((stack) => {
         parts.forEach((part) => {
           if (!part) return;
           if (/^\s+$/.test(part)) {
-            container.append(" ");
+            container.append(part);
             return;
           }
           const span = document.createElement("span");
@@ -1844,58 +1844,28 @@ if (heroInvoice) {
   document.addEventListener("click", close);
 }
 
-/* Studio card: shows the opening line and the first paragraph; the button (or a click on the card)
- * grows the card in place to reveal the second paragraph, and folds it back. */
+/* Reveal the second paragraph of the studio presentation. */
 (() => {
   const card = document.querySelector(".studio-statement:not(.studio-services) .studio-card");
   if (!card) return;
   const button = card.querySelector(".studio-card__more");
   const label = button.querySelector(".studio-card__label");
-  const notes = card.querySelector(".studio-statement__notes");
-  const extra = notes.querySelectorAll("p")[1];
-  if (!extra) return;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const texts = LANG === "fr" ? ["Lire la suite", "Réduire"] : ["Read more", "Show less"];
-  let animation = null;
+  let animation;
 
   const toggle = () => {
-    const opening = !card.classList.contains("is-expanded");
+    const before = card.getBoundingClientRect().height;
     animation?.cancel();
-    if (!reduce && matchMedia("(max-width: 640px)").matches) {
-      /* Mobile: the first paragraph also gains its tail, so animate the whole card's height. */
-      const before = card.getBoundingClientRect().height;
-      card.classList.toggle("is-expanded", opening);
-      button.setAttribute("aria-expanded", String(opening));
-      label.textContent = texts[opening ? 1 : 0];
-      const after = card.getBoundingClientRect().height;
-      card.style.overflow = "hidden";
-      animation = card.animate([{ height: `${before}px` }, { height: `${after}px` }], {
-        duration: 520,
-        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-      });
-      animation.onfinish = () => {
-        card.style.overflow = "";
-        animation = null;
-      };
-      return;
-    }
-    card.classList.toggle("is-expanded", opening);
+    const opening = card.classList.toggle("is-expanded");
     button.setAttribute("aria-expanded", String(opening));
     label.textContent = texts[opening ? 1 : 0];
-    if (reduce) return;
-    const gap = parseFloat(getComputedStyle(notes).rowGap) || 0;
-    const height = extra.getBoundingClientRect().height;
-    const closed = { height: "0px", opacity: 0, marginTop: `${-gap}px` };
-    const full = { height: `${height}px`, opacity: 1, marginTop: "0px" };
-    extra.style.overflow = "hidden";
-    animation = extra.animate(opening ? [closed, full] : [full, closed], {
-      duration: 520,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-    });
-    animation.onfinish = () => {
-      extra.style.overflow = "";
-      animation = null;
-    };
+    if (reduce.matches) return;
+    const after = card.getBoundingClientRect().height;
+    animation = card.animate(
+      [{ height: before + "px", overflow: "hidden" }, { height: after + "px", overflow: "hidden" }],
+      { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
   };
 
   card.addEventListener("click", (event) => {

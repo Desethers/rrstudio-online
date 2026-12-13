@@ -50,8 +50,10 @@
 }
 .cat-section {
   border-top: 1px solid var(--line);
-  padding: 36px 0;
+  padding-block: var(--section-half-gap);
 }
+.cat-hero:has(+ .cat-section:not(.contact-form-wrap)) { padding-bottom: var(--section-half-gap); }
+.cat-section + .cat-cta { margin-top: var(--section-half-gap); }
 .cat-section h2,
 .cat-cta h2 {
   font-size: 22px;
@@ -322,7 +324,7 @@
 }
 .contact-form-wrap {
   border-top: 0;
-  padding-top: 8px;
+  padding-block: 8px 36px;
 }
 .contact-form {
   display: flex;

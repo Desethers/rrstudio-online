@@ -1,4 +1,5 @@
 import { catalogue, cost, estimate } from "../../src/catalogue.js";
+import { liquidArtwork, productUrl } from "../software/catalogue.mjs";
 
 const services = catalogue("en");
 const price = id => cost(services.find(task => task.id === id), "en");
@@ -142,7 +143,7 @@ export default {
 Enquiry: “After visiting yesterday, could you confirm availability and price for Reflet, RR-024?”
 8 December PDF: RR-024, Reflet, available.
 10 December record: RR-024, Reflet, on hold. Public price awaiting confirmation.`,
-    link: ["/software/mail/", "Add artwork details to Gmail with Mail"],
+    link: [productUrl(liquidArtwork, "en"), "Add artwork details to Gmail with Liquid Artwork"],
     secondary: ["/chatgpt-art-galleries/", "More ways to use ChatGPT in a gallery"],
   },
 };

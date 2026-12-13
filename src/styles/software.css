@@ -1,5 +1,5 @@
 /* One directory, one preview. The links remain usable without scripting. */
-.portfolio, .software-page {
+.software-page {
   max-width: 1140px;
   margin: 0 auto;
   padding: 100px 36px;
@@ -8,10 +8,13 @@
 }
 .portfolio {
   max-width: 1290px;
-  padding: clamp(54px, 5vw, 80px) clamp(24px, 4vw, 70px) 100px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 70px);
+  color: var(--ink);
+  letter-spacing: -.025em;
   text-align: center;
 }
-.portfolio h2, .software-page h1 {
+.software-page h1 {
   margin: 18px 0 0;
   font-size: clamp(36px, 4vw, 56px);
   font-weight: 400;
@@ -25,11 +28,6 @@
   gap: clamp(36px, 6vw, 86px);
   align-items: center;
   text-align: left;
-}
-.portfolio #software-promo-title {
-  margin: 0 0 34px;
-  font-size: clamp(33px, 3.55vw, 58px);
-  letter-spacing: -.054em;
 }
 .portfolio-tabs:not([hidden]) {
   display: flex;
@@ -54,8 +52,8 @@
   color: #686865;
 }
 .portfolio-tabs svg { width: 18px; height: 18px; }
-.portfolio-tabs button:hover { background: #f6f6f4; }
-.portfolio-tabs button[aria-selected="true"] { background: #181817; color: white; }
+.portfolio-tabs button:hover { background: var(--surface-warm); }
+.portfolio-tabs button[aria-selected="true"] { background: #f6f6f4; }
 .portfolio-panel:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -70,7 +68,6 @@
 #panel-crm { background: #e8e4ee; }
 #panel-good-artworks { background: #e1ece1; }
 #panel-inventory { background: #f5e1d8; }
-#panel-mail { background: #e1eaf4; }
 .portfolio-panel .software-example {
   background: transparent;
   padding: 0;
@@ -82,6 +79,31 @@
   border-radius: clamp(8px, 1vw, 18px);
   box-shadow: 0 12px 40px -16px #23201e30, 0 1px 5px #221f1c09;
 }
+.portfolio-panel .software-example--channels {
+  gap: 12px;
+  pointer-events: auto;
+}
+.software-channel { width: 100%; }
+.software-channel:not([hidden]) { display: grid; justify-items: center; }
+.channel-picker:not([hidden]) { display: flex; gap: 4px; }
+.channel-picker {
+  padding: 3px;
+  background: #ffffffb3;
+  border: 1px solid #16271918;
+  border-radius: 24px;
+}
+.channel-picker button {
+  padding: 8px 13px;
+  background: transparent;
+  color: #333a34;
+  border: 0;
+  border-radius: 20px;
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.channel-picker button[aria-pressed="true"] { background: var(--ink); color: white; }
+.channel-picker button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 .portfolio-copy h3 {
   margin: 0;
   font-size: clamp(42px, 4.5vw, 76px);
@@ -92,7 +114,11 @@
 .portfolio-logo {
   display: inline-block;
   width: min(100%, 6.5em);
+  height: auto;
   vertical-align: middle;
+}
+#panel-inventory .portfolio-logo {
+  width: min(100%, clamp(124px, 3.25em, 220px));
 }
 .portfolio-copy p {
   margin: 19px 0 30px;
@@ -145,7 +171,123 @@
 .software-example .ps-gr__image img { width: 100%; height: 100%; object-fit: cover; }
 .software-example .ps-gr__thumbs img { width: 36px; height: 36px; object-fit: cover; }
 .software-example .ps-gos__img img { width: 100%; height: 100%; object-fit: contain; }
-.software-example .product-scene--whatsapp { background: #f5f4ee; }
+.software-example .product-scene--whatsapp {
+  display: grid;
+  place-items: center;
+  background: #f5f4ee;
+}
+.good-artworks-chat {
+  container-type: inline-size;
+  width: 85%;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+  text-align: left;
+}
+.good-artworks-chat .ga-message {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  font-size: 3.62cqw;
+  line-height: 1.22;
+  letter-spacing: -.075cqw;
+  color: #111b21;
+  background-repeat: no-repeat;
+}
+.ga-message p { margin: 0; }
+.ga-message time {
+  display: block;
+  font-size: 3cqw;
+  line-height: 1;
+  color: #667781;
+  text-align: right;
+  white-space: nowrap;
+}
+.good-artworks-chat .ga-message--incoming {
+  align-self: flex-start;
+  width: 82.23%;
+  padding: 2.4cqw 3.35cqw 1.3cqw 4.9cqw;
+  isolation: isolate;
+}
+.ga-message--incoming::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("/mockups/whatsapp/good-artworks/incoming-bubble.svg") center / 100% 100% no-repeat;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 1px 1px rgb(11 20 26 / 10%));
+}
+.good-artworks-chat .ga-message--reply {
+  align-self: flex-end;
+  width: 76.8%;
+  margin: 3.3cqw 1.8cqw 0 0;
+  padding: 2.4cqw 3.4cqw 1.3cqw 3.6cqw;
+  background-image: url("/mockups/whatsapp/good-artworks/reply-bubble.svg"),
+    url("/mockups/whatsapp/good-artworks/reply-shadow.svg");
+  background-size: 100% 100%;
+}
+.ga-message--reply time,
+.ga-message--artwork time { padding-right: 4.2cqw; }
+.ga-message time::after {
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.ga-message--reply time::after,
+.ga-message--artwork time::after {
+  content: "";
+  position: absolute;
+  right: 3.4cqw;
+  bottom: 1.3cqw;
+  width: 3.45cqw;
+  height: 2.65cqw;
+  background-image: url("/mockups/whatsapp/good-artworks/reply-read.svg");
+}
+.good-artworks-chat .ga-message--artwork {
+  align-self: flex-end;
+  width: 78.61%;
+  margin-top: .9cqw;
+  padding: 0 1.8cqw 2.5cqw 0;
+  background-image: url("/mockups/whatsapp/good-artworks/artwork-bubble.svg"),
+    url("/mockups/whatsapp/good-artworks/artwork-shadow.svg");
+  background-size: 100% 100%, 95% 100%;
+}
+.ga-message--artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 255 / 168;
+  object-fit: cover;
+}
+.ga-message--artwork figcaption { padding: 3cqw 2.4cqw 0; }
+.ga-message--artwork time {
+  position: absolute;
+  right: 3.4cqw;
+  bottom: 2.5cqw;
+}
+.ga-message--artwork time::after {
+  right: 0;
+  bottom: .1cqw;
+  background-image: url("/mockups/whatsapp/good-artworks/artwork-read.svg");
+}
+.ga-forwarded {
+  display: flex;
+  align-items: center;
+  gap: .75cqw;
+  height: 6.63cqw;
+  padding-inline: 2.3cqw;
+  font-size: 2.71cqw;
+  font-style: italic;
+  color: #667781;
+}
+.ga-forwarded::before {
+  content: "";
+  width: 2.85cqw;
+  height: 2.81cqw;
+  background: url("/mockups/whatsapp/good-artworks/forwarded.svg") center / contain no-repeat;
+}
 .software-example .ps-compose-window { height: 400px; }
 .software-example .ps-compose-artwork > img { display: block; width: 100%; height: 166px; object-fit: contain; }
 .software-example .ps-compose-body { padding-top: 18px; }
@@ -169,7 +311,9 @@
 .history-entry p { margin-top: 4px; font-size: 13px; }
 
 /* Software pages */
-.software-name { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 500; }
+.software-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.software-name img { width: min(52vw, 196px); height: auto; }
+[data-software="inventory"] .software-name img { width: 108px; }
 .software-name span { font-size: 15px; color: #696965; font-weight: 400; }
 .software-page h1 { margin-top: 30px; }
 .software-lead { margin: 26px 0 34px; font-size: 20px; color: #61615e; line-height: 1.52; }
@@ -203,7 +347,7 @@
   display: grid;
   grid-template-columns: 1fr 1.45fr;
   max-width: 892px;
-  margin: 116px auto 80px;
+  margin: var(--section-gap) auto 80px;
   border-bottom: 1px solid var(--border);
 }
 .software-details > * { border-top: 1px solid var(--border); padding-block: 36px; }
@@ -214,8 +358,7 @@
 @media (max-width: 760px) {
   .software-page { padding: 56px 22px 72px; }
   .software-intro { grid-template-columns: 1fr; gap: 40px; }
-  .portfolio { padding: 56px 0 72px; }
-  .portfolio #software-promo-title { margin-bottom: 24px; font-size: clamp(24px, 7.5vw, 33px); }
+  .portfolio { padding-inline: 0; }
   .portfolio-tabs:not([hidden]) { gap: 2px; }
   .portfolio-tabs button { padding: 12px clamp(4px, 1.5vw, 10px); font-size: clamp(11px, 3.3vw, 14px); }
   .portfolio-tabs svg { display: none; }
@@ -233,12 +376,10 @@
   .portfolio-talk { margin-top: 24px; }
   .software-lead { font-size: 18px; }
   .software-page .button, .software-page .svc-pill { padding: 12px 15px; font-size: 14px; }
-  .software-details { margin: 68px auto 44px; grid-template-columns: 1fr; }
+  .software-details { margin-bottom: 44px; grid-template-columns: 1fr; }
   .software-details h2 { padding: 30px 0 12px; }
   .software-details > :not(h2) { border-top: none; padding: 0 0 30px; }
   .software-demo .software-example { padding: 18px 12px; }
   .demo-picker button { padding: 9px 10px; }
 }
-.software-example .wac-forward img { display: block; width: 255px; height: 128px; object-fit: cover; }
-.software-example .wac-conv { padding-top: 13px; }
 .software-page .svc-pill { color: var(--ink); }

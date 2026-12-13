@@ -121,10 +121,6 @@
       "destination": "/fr/logiciels/inventory/index.html"
     },
     {
-      "source": "/fr/logiciels/mail",
-      "destination": "/fr/logiciels/mail/index.html"
-    },
-    {
       "source": "/software/assistant",
       "destination": "/software/assistant/index.html"
     },
@@ -135,10 +131,6 @@
     {
       "source": "/software/inventory",
       "destination": "/software/inventory/index.html"
-    },
-    {
-      "source": "/software/mail",
-      "destination": "/software/mail/index.html"
     }
   ],
   "redirects": [
@@ -160,6 +152,36 @@
     {
       "source": "/insights/chatgpt-galerie-art/",
       "destination": "/fr/chatgpt-galerie-art/",
+      "permanent": true
+    },
+    {
+      "source": "/software/mail",
+      "destination": "https://goodart.works/product/sales-conversations",
+      "permanent": true
+    },
+    {
+      "source": "/software/mail/",
+      "destination": "https://goodart.works/product/sales-conversations",
+      "permanent": true
+    },
+    {
+      "source": "/software/mail/index.html",
+      "destination": "https://goodart.works/product/sales-conversations",
+      "permanent": true
+    },
+    {
+      "source": "/fr/logiciels/mail",
+      "destination": "https://goodart.works/fr/product/sales-conversations",
+      "permanent": true
+    },
+    {
+      "source": "/fr/logiciels/mail/",
+      "destination": "https://goodart.works/fr/product/sales-conversations",
+      "permanent": true
+    },
+    {
+      "source": "/fr/logiciels/mail/index.html",
+      "destination": "https://goodart.works/fr/product/sales-conversations",
       "permanent": true
     }
   ]

@@ -24,7 +24,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 60px 32px;
-  margin-top: 64px;
+  margin-top: var(--section-gap);
 }
 .guide-library img {
   width: 100%;
@@ -39,7 +39,7 @@
 .guide-library p { margin-top: 12px; font-size: 16px; line-height: 1.55; }
 .guide-library a:hover h2, .guide .svc-crumb a:hover, .guide-author a:hover,
 .guide-section p a, .guide-rows a { text-decoration: underline; text-underline-offset: .17em; text-decoration-thickness: 1px; }
-.guide-section { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
+.guide-section { margin-top: var(--section-half-gap); padding-top: var(--section-half-gap); border-top: 1px solid var(--line); }
 .guide-section p, .guide-section ul { margin-top: 18px; }
 .guide-section ul { padding-left: 1.25em; }
 .guide-section li + li { margin-top: 12px; }
@@ -91,8 +91,7 @@
 @media (max-width: 640px) {
   .guide { padding: 48px 20px 80px; font-size: 16px; }
   .guide-intro { font-size: 18px; }
-  .guide-library { grid-template-columns: 1fr; gap: 40px; margin-top: 42px; }
-  .guide-section { margin-top: 38px; padding-top: 28px; }
+  .guide-library { grid-template-columns: 1fr; gap: 40px; }
   .guide-rows > div { grid-template-columns: 1fr; gap: 6px; }
   .guide-prompt, .guide-estimate { padding: 16px; font-size: 15px; }
   .guide-estimate label { gap: 10px; }

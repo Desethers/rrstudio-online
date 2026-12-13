@@ -57,15 +57,15 @@
 
 .approach-comparison-section {
   max-width: 1084px;
-  margin: 0 auto 96px;
-  padding: 64px 22px 0;
+  margin: 0 auto var(--section-gap);
+  padding: var(--section-half-gap) 22px 0;
   border-top: 1px solid var(--border);
   scroll-margin-top: 40px;
 }
 .approach-comparison-section__heading .eyebrow { margin-bottom: 14px; }
 .approach-comparison-section__heading h2 { max-width: 28ch; margin: 0; font-size: clamp(28px, 3.2vw, 40px); font-weight: var(--font-weight-400); letter-spacing: -.025em; line-height: 1.15; text-wrap: balance; }
 @media (max-width: 640px) {
-  .approach-comparison-section { padding: 40px 12px 0; margin-bottom: 72px; }
+  .approach-comparison-section { padding-inline: 12px; }
   .approach-comparison__card h3 { padding-top: 40px; }
   .approach-comparison { grid-template-columns: minmax(0, 1fr); }
   .approach-comparison__card { padding: 24px; }

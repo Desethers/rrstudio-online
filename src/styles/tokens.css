@@ -55,6 +55,10 @@
   --ink: var(--foreground);
   --line: var(--border);
 
+  /* Visible space between major sections, shared across page layouts. */
+  --section-gap: clamp(88px, 12vw, 160px);
+  --section-half-gap: calc(var(--section-gap) / 2);
+
   /* Hero — Figma node 108:15. */
   --hero-title: rgba(0, 0, 0, 0.9);
   --hero-copy: rgba(0, 0, 0, 0.8);

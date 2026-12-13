@@ -324,6 +324,49 @@
           </div>
         </div>
       </section>
+      <section class="studio-statement personal" id="studio" aria-label="About R.R Studio">
+        <div class="studio-card">
+        <p class="eyebrow">Studio</p>
+        <p class="studio-statement__text" id="studio-lead" data-reveal>R.R Studio is an independent design and technology studio for galleries, art dealers and art advisors.</p>
+        <div class="studio-statement__notes" id="studio-notes">
+          <p data-reveal>I’m <span class="intro-name"><img src="/images/raphael.jpg" alt="" width="40" height="40" />Raphael</span> and I believe technology can <span class="intro-chip">serve <span class="nw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>⁠galleries</span></span> of every size<span class="intro-tail">, giving a solo gallerist the tools of a mega‑gallery and helping <span class="intro-chip">established <span class="nw"><span class="intro-stack" aria-hidden="true"><img src="/images/team-1.jpg" alt="" width="40" height="40" /><img src="/images/team-2.jpg" alt="" width="40" height="40" /><img src="/images/team-3.jpg" alt="" width="40" height="40" /></span>⁠teams</span></span> work more simply.</span></p>
+          <p data-reveal>I <span class="intro-chip">build <span class="nw"><span class="intro-opening" aria-hidden="true"><img src="/mockups/opening-glyph.jpg" alt="" width="77" height="42" /><i><b>GALERIE</b><u>Exhibitions &nbsp;Artists &nbsp;Fairs</u></i></span>⁠websites</span></span> and tailored tools for galleries and artists, and provide hands‑on support, from web fixes <span class="intro-chip">to <span class="nw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>⁠workflow</span> improvements</span>.</p>
+        </div>
+          <button class="studio-card__more" type="button" aria-expanded="false" aria-controls="studio-notes"><span class="studio-card__label">Read more</span><svg class="i-expand" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><svg class="i-collapse" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+        </div>
+      </section>
+      <section class="studio-process" aria-labelledby="studio-process-title">
+        <h2 id="studio-process-title">What does your gallery need?</h2>
+        <div class="studio-options">
+          <article>
+            <h3>Specialist software</h3>
+            <p>Use our software to find past conversations with collectors, track sales or simplify the day-to-day running of your gallery.</p>
+            <div class="studio-options__example">
+              <img src="/mockups/artworks/t1.jpg" alt="" loading="lazy" />
+              <div><b>Follow up with Marie Beaumont</b><small>Offer sent for Bleu du soir</small></div>
+            </div>
+            <a href="#products">Explore our software</a>
+          </article>
+          <article>
+            <h3>A task to delegate</h3>
+            <p>Publish an exhibition, import artwork records, organise a database or update your website.</p>
+            <div class="studio-options__example">
+              <img src="/mockups/paintings/boating-manet.jpg" alt="" loading="lazy" />
+              <div><b>Publish Au fil de l’eau</b><small>12 artworks to put online</small></div>
+            </div>
+            <a href="#tasks">Services and prices</a>
+          </article>
+          <article>
+            <h3>Tools to adapt</h3>
+            <p>Connect your inventory to your website, automate a recurring task or build a feature tailored to the way you work.</p>
+            <div class="studio-options__example">
+              <img src="/mockups/gmail/painting-01.jpg" alt="" loading="lazy" />
+              <div><b>Sync artwork statuses</b><small>Inventory and gallery website</small></div>
+            </div>
+            <a href="/contact/">Talk to the studio</a>
+          </article>
+        </div>
+      </section>
       <!-- portfolio -->
       <section class="portfolio" id="products" aria-labelledby="software-promo-title">
         <h2 id="software-promo-title">Independent software for art galleries.</h2>
@@ -335,20 +378,17 @@
             aria-controls="panel-crm" aria-selected="false" tabindex="-1"
             data-product="crm"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/><path d="M7 21v-2a2 2 0 012-2h6a2 2 0 012 2v2"/><path d="M8 2v2"/><circle cx="12" cy="10" r="3"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>CRM</button>
           <button type="button" role="tab" id="tab-good-artworks"
-            aria-controls="panel-good-artworks" aria-selected="false" tabindex="-1"
-            data-product="good-artworks"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>Good Artworks</button>
+            aria-controls="panel-good-artworks" aria-selected="true" tabindex="0"
+            data-product="good-artworks"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>Mailing/Chat</button>
           <button type="button" role="tab" id="tab-inventory"
             aria-controls="panel-inventory" aria-selected="false" tabindex="-1"
             data-product="inventory"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10"/><path d="M5 6h14"/><rect width="18" height="12" x="3" y="10" rx="2"/></svg>Inventory</button>
-          <button type="button" role="tab" id="tab-mail"
-            aria-controls="panel-mail" aria-selected="true" tabindex="0"
-            data-product="mail"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Mail</button>
         </div>
         <article id="panel-assistant" class="portfolio-panel">
           <div class="portfolio-copy">
-            <h3>Assistant</h3>
+            <h3><img class="portfolio-logo" src="/logos/the-daywork.svg" alt="The Daywork"></h3>
             <p>See who’s waiting for a reply today.</p>
-            <a href="/software/assistant/" data-product="assistant" data-placement="portfolio">Explore Assistant</a>
+            <a href="/software/assistant/" data-product="assistant" data-placement="portfolio">Explore The Daywork</a>
           </div>
           <div class="software-example" data-scene="assistant"><div class="product-scene product-scene--assistant" role="img" aria-label="The morning view: who is waiting for a reply, on which channel and about which artwork."><div class="ps-stage" aria-hidden="true">
  <div class="ps-panel ps-gos ps-layer" style="--ps-delay:0s">
@@ -367,9 +407,9 @@
         </article>
         <article id="panel-crm" class="portfolio-panel">
           <div class="portfolio-copy">
-            <h3>CRM</h3>
+            <h3><img class="portfolio-logo" src="/logos/collector-name.svg" alt="Collector Name"></h3>
             <p>See which works you’ve shown a collector.</p>
-            <a href="/software/crm/" data-product="crm" data-placement="portfolio">Explore CRM</a>
+            <a href="/software/crm/" data-product="crm" data-placement="portfolio">Explore Collector Name</a>
           </div>
           <div class="software-example" data-scene="crm"><div class="product-scene" role="img" aria-label="Three exchanges with Marie">
     <div class="ps-stage" aria-hidden="true"><div class="history-profile">
@@ -388,24 +428,65 @@
         </article>
         <article id="panel-good-artworks" class="portfolio-panel">
           <div class="portfolio-copy">
-            <h3><img class="portfolio-logo" src="/logos/good-artworks.svg" alt="Good Artworks"></h3>
-            <p>Share artwork details in a WhatsApp conversation.</p>
-            <a href="https://goodart.works/product/sales-conversations?utm_source=rrstudio&amp;utm_medium=referral&amp;utm_campaign=good-artworks&amp;utm_content=portfolio_en" data-product="good-artworks" data-placement="portfolio">Explore Good Artworks</a>
+            <h3><img class="portfolio-logo" src="/logos/liquid-artwork.svg" alt="Liquid Artwork"></h3>
+            <p>Add artwork details to a Gmail reply or share them in a WhatsApp conversation.</p>
+            <a href="https://goodart.works/product/sales-conversations?utm_source=rrstudio&amp;utm_medium=referral&amp;utm_campaign=good-artworks&amp;utm_content=portfolio_en" data-product="good-artworks" data-placement="portfolio">Explore Liquid Artwork</a>
           </div>
-          <div class="software-example" data-scene="good-artworks"><div class="product-scene product-scene--whatsapp" role="img" aria-label="A WhatsApp conversation: a collector asks about an artwork and receives it, forwarded with its details."><div class="ps-stage" aria-hidden="true">
- <div class="wac-conv">
-  <div class="wac-msg wac-in" style="--wa-at:.6s"><svg class="wac-tail" width="10" height="12" viewBox="0 0 10 12"><path d="M6 0 C6 5.5 4.6 10 0 12 C2.8 12.1 5.6 11.4 7.8 10.2 L6 4 Z"/></svg><div class="wac-body"><p>Hello, is Horizon still available? And at what price?</p><span class="wac-time">11:45</span></div></div>
-  <div class="wac-msg wac-out" style="--wa-at:2.2s"><div class="wac-body"><p>Yes, it’s available. Here are the details.</p><span class="wac-meta"><span class="wac-time">11:46</span><svg class="wac-ticks" width="10.96" height="8.29" viewBox="0 0 10.96 8.29" fill="none" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="0.55,5.3 2.55,7.55 7.2,0.65" stroke="#3a9dff"/><polyline points="4.4,6.55 5.05,7.3 10.45,0.6" stroke="#3497f9"/></svg></span></div></div>
-  <div class="wac-msg wac-forward" style="--wa-at:2.9s"><svg class="wac-tail" width="10" height="12" viewBox="0 0 10 12"><path d="M6 0 C6 5.5 4.6 10 0 12 C2.8 12.1 5.6 11.4 7.8 10.2 L6 4 Z"/></svg><div class="wac-body"><span class="wac-fwd__label"><svg class="wac-fwd__icon" width="9.44" height="9.32" viewBox="0 0 9.44 9.32"><path d="M5.2 0 L9.44 4.05 L5.2 8 L5.2 5.75 C2.9 5.75 1.25 6.6 0 9.32 C0.35 5.7 2.2 3 5.2 2.55 Z"/></svg>Forwarded</span><img src="/mockups/whatsapp/horizon-room.jpg" alt="" /><span class="wac-fwd__cap"><span>Sacha Elron</span><span>Untitled (Horizon), 2024</span><span>Acrylic</span><span>140 × 140 cm</span><span>€8,000</span></span><span class="wac-time">11:46</span><svg class="wac-ticks" width="10.96" height="8.29" viewBox="0 0 10.96 8.29" fill="none" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="0.55,5.3 2.55,7.55 7.2,0.65" stroke="#3a9dff"/><polyline points="4.4,6.55 5.05,7.3 10.45,0.6" stroke="#3497f9"/></svg></div></div>
-  <div class="wac-msg wac-in" style="--wa-at:4.5s"><svg class="wac-tail" width="10" height="12" viewBox="0 0 10 12"><path d="M6 0 C6 5.5 4.6 10 0 12 C2.8 12.1 5.6 11.4 7.8 10.2 L6 4 Z"/></svg><div class="wac-body"><p>Thank you, I’ll think about it this weekend.</p><span class="wac-time">11:52</span></div></div>
+          <div class="software-example software-example--channels" data-scene="good-artworks">
+            <div class="software-channel" id="good-artworks-whatsapp"><div class="product-scene product-scene--whatsapp">
+  <div class="good-artworks-chat" role="group" aria-label="Example WhatsApp conversation">
+    <div class="ga-message ga-message--incoming">
+      <p>Hello, do you have any paintings by Sacha Elron available for under €10,000?</p>
+      <time datetime="11:45">11:45</time>
+    </div>
+    <div class="ga-message ga-message--reply">
+      <p>Hello, yes, several works are available. I’ll send you a selection.</p>
+      <time datetime="11:47">11:47</time>
+    </div>
+    <figure class="ga-message ga-message--artwork">
+      <span class="ga-forwarded">Forwarded</span>
+      <img src="/mockups/whatsapp/good-artworks/evening-field.jpg" alt="" width="1100" height="614" loading="lazy" />
+      <figcaption>
+        Sacha Elron<br>
+        Evening Field, 2023<br>
+        Acrylic<br>
+        180 × 180 cm<br>
+        €10,000
+      </figcaption>
+      <time datetime="11:48">11:48</time>
+    </figure>
+  </div>
+</div></div>
+            <div class="software-channel" id="good-artworks-gmail"><div class="product-scene product-scene--gmail" role="img" aria-label="A Gmail draft with an artwork and its details inserted, ready to send."><div class="ps-stage" aria-hidden="true">
+ <div class="ps-panel ps-compose-window">
+  <div class="ps-compose-body">
+   <p>Hi Marie,<br />here’s the piece you asked about:</p>
+   <div class="ps-compose-artwork">
+    <img src="/mockups/whatsapp/good-artworks/evening-field.jpg" alt="" width="1100" height="614" loading="lazy" />
+    <div class="ps-compose-caption"><div><b>Sacha Elron</b><em>Evening Field, 2023</em></div><span class="ps-compose-inquire">Inquire</span></div>
+    <div class="ps-compose-medium">Acrylic on canvas<br />180 × 180 cm</div>
+   </div>
+  </div>
+  <div class="ps-compose-toolbar">
+   <span class="ps-gmail-send">Send<i>▾</i></span><span class="ps-gmail-format">Aa</span>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 15 6-6M8 17l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2-1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></svg>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M6 6h12v12"/></svg>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M8 9h1m6 0h1"/></svg>
+   <span class="ps-gmail-addon"><img src="/mockups/gmail/gallery-os.svg" alt="" /></span><span class="ps-gmail-more">⋮</span>
+  </div>
  </div>
             </div></div></div>
+            <div class="channel-picker" role="group" aria-label="Choose an example from Liquid Artwork" hidden>
+              <button type="button" aria-controls="good-artworks-whatsapp" aria-pressed="true">WhatsApp</button>
+              <button type="button" aria-controls="good-artworks-gmail" aria-pressed="false">Gmail</button>
+            </div>
+          </div>
         </article>
         <article id="panel-inventory" class="portfolio-panel">
           <div class="portfolio-copy">
-            <h3>Inventory</h3>
+            <h3><img class="portfolio-logo" src="/logos/good-artworks.svg" alt="Good Artworks"></h3>
             <p>Check which works are available, reserved or sold.</p>
-            <a href="/software/inventory/" data-product="inventory" data-placement="portfolio">Explore Inventory</a>
+            <a href="/software/inventory/" data-product="inventory" data-placement="portfolio">Explore Good Artworks</a>
           </div>
           <div class="software-example" data-scene="inventory"><div class="product-scene product-scene--artwork" role="img" aria-label="The artwork record for Evening Field by Sacha Elron: details, dimensions, status and main image."><div class="ps-stage" aria-hidden="true">
  <div class="ps-panel ps-gr ps-layer" style="--ps-delay:0s">
@@ -429,40 +510,14 @@
  </div>
             </div></div></div>
         </article>
-        <article id="panel-mail" class="portfolio-panel">
-          <div class="portfolio-copy">
-            <h3>Mail</h3>
-            <p>Add artwork details to a Gmail reply.</p>
-            <a href="/software/mail/" data-product="mail" data-placement="portfolio">Explore Mail</a>
-          </div>
-          <div class="software-example" data-scene="mail"><div class="product-scene product-scene--gmail" role="img" aria-label="A Gmail draft with an artwork and its details inserted, ready to send."><div class="ps-stage" aria-hidden="true">
- <div class="ps-panel ps-compose-window">
-  <div class="ps-compose-body">
-   <p>Hi Marie,<br />here’s the piece you asked about:</p>
-   <div class="ps-compose-artwork">
-    <img src="/mockups/gmail/painting-05.jpg" alt="" />
-    <div class="ps-compose-caption"><div><b>Sacha Elron</b><em>Evening field, 2023</em></div><span class="ps-compose-inquire">Inquire</span></div>
-    <div class="ps-compose-medium">Acrylic on canvas<br />120 × 120 cm</div>
-   </div>
-  </div>
-  <div class="ps-compose-toolbar">
-   <span class="ps-gmail-send">Send<i>▾</i></span><span class="ps-gmail-format">Aa</span>
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 15 6-6M8 17l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2-1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></svg>
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M6 6h12v12"/></svg>
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M8 9h1m6 0h1"/></svg>
-   <span class="ps-gmail-addon"><img src="/mockups/gmail/gallery-os.svg" alt="" /></span><span class="ps-gmail-more">⋮</span>
-  </div>
- </div>
-            </div></div></div>
-        </article>
         <a class="portfolio-talk" data-discuss-products href="/contact/?interest=tools">Discuss your needs with the studio</a>
       </section>
       <!-- /portfolio -->
       <section class="tasks" id="tasks" aria-labelledby="tasks-title">
         <div class="section-heading" id="services">
           <div class="section-heading__title">
-            <p class="eyebrow">One-off work</p>
-            <h2 id="tasks-title">Services and prices</h2>
+            <p class="eyebrow">Pricing</p>
+            <h2 id="tasks-title">Choose a one-off service</h2>
           </div>
           <p class="section-heading__copy">
             Choose a task to hand over or tell us about your <a href="/contact/?interest=larger">custom project</a>.
@@ -659,104 +714,6 @@
           </div>
         </article>
       </section>
-      <section class="studio-statement" id="studio" aria-label="About R.R Studio">
-        <div class="studio-card">
-        <p class="eyebrow">Studio</p>
-        <p class="studio-statement__text" data-reveal>Based in Paris, R.R Studio makes software and builds custom projects for galleries, dealers and art advisors.</p>
-        <div class="studio-statement__notes">
-          <p data-reveal>I’m <span class="intro-name"><img src="/images/raphael.jpg" alt="" width="40" height="40" />Raphael</span> and I believe technology can <span class="intro-chip">serve <span class="nw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>⁠galleries</span></span> of every size<span class="intro-tail">, giving a solo gallerist the tools of a mega‑gallery and helping <span class="intro-chip">established <span class="nw"><span class="intro-stack" aria-hidden="true"><img src="/images/team-1.jpg" alt="" width="40" height="40" /><img src="/images/team-2.jpg" alt="" width="40" height="40" /><img src="/images/team-3.jpg" alt="" width="40" height="40" /></span>⁠teams</span></span> work more simply.</span></p>
-          <p data-reveal>I <span class="intro-chip">build <span class="nw"><span class="intro-opening" aria-hidden="true"><img src="/mockups/opening-glyph.jpg" alt="" width="77" height="42" /><i><b>GALERIE</b><u>Exhibitions &nbsp;Artists &nbsp;Fairs</u></i></span>⁠websites</span></span> and tailored tools for galleries and artists, and provide hands‑on support, from web fixes <span class="intro-chip">to <span class="nw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>⁠workflow</span> improvements</span>.</p>
-        </div>
-          <button class="studio-card__more" type="button" aria-expanded="false"><span class="studio-card__label">Read more</span><svg class="i-expand" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><svg class="i-collapse" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
-        </div>
-      </section>
-      <section class="studio-process" aria-labelledby="studio-process-title">
-        <h2 id="studio-process-title">What does your gallery need?</h2>
-        <div class="studio-options">
-          <article>
-            <div class="studio-options__cover" aria-hidden="true">
-              <div class="exhibition-preview">
-                <div class="gallery-bar"><b>Galerie Rivage</b>Exhibitions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></div>
-                <img src="/mockups/paintings/boating-manet.jpg" alt="" loading="lazy" />
-                <div class="exhibition-details">
-                  <span>Au fil de l’eau</span>
-                  <small>12 June — 27 July 2026</small>
-                </div>
-              </div>
-              <div class="published"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg> 12 works online</div>
-            </div>
-            <h3>A task to delegate</h3>
-            <p>Publish an exhibition, import artwork records, organise a database or update your website.</p>
-            <a href="#tasks">Services and prices</a>
-          </article>
-          <article>
-            <div class="studio-options__cover" aria-hidden="true">
-              <div class="collector-preview">
-                <div class="scene-row">
-                  <span class="initials">MB</span>
-                  <div><b>Marie Beaumont</b><small>Collector · Paris</small></div>
-                </div>
-                <div class="scene-row offer">
-                  <img src="/mockups/artworks/t1.jpg" alt="" loading="lazy" />
-                  <div>
-                    <b>Bleu du soir, 2024</b>
-                    <small>Sacha Elron</small>
-                    <span>Offer sent 12 June · €4,800</span>
-                  </div>
-                </div>
-                <div class="scene-row reminder">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8m4 11q2 2 4 0"/></svg> Follow up with Marie
-                  <b>15 June · 10 am</b>
-                </div>
-              </div>
-            </div>
-            <h3>Specialist software</h3>
-            <p>Use our software to find past conversations with collectors, track sales or simplify the day-to-day running of your gallery.</p>
-            <a href="#products">Explore our software</a>
-          </article>
-          <article>
-            <div class="studio-options__cover" aria-hidden="true">
-              <div class="sync-preview">
-                <div class="scene-row">
-                  <img src="/mockups/gmail/painting-01.jpg" alt="" loading="lazy" />
-                  <div><b>Evening Field, 2023</b><small>Sacha Elron · SE-023</small></div>
-                </div>
-                <div class="scene-row change">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg> Inventory
-                  <s>Available</s><span>Reserved</span>
-                </div>
-                <div class="scene-row change">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> Website
-                  <s>Available</s><span>Reserved</span>
-                </div>
-                <div class="scene-row synced"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M4.6 9A8 8 0 0 1 20 10M4 14a8 8 0 0 0 15.4 1"/></svg> Synced at 2:32 pm</div>
-              </div>
-            </div>
-            <h3>Tools to adapt</h3>
-            <p>Connect your inventory to your website, automate a recurring task or build a feature tailored to the way you work.</p>
-            <a href="/contact/">Talk to the studio</a>
-          </article>
-        </div>
-      </section>
-      <section class="quote" aria-labelledby="quote-text">
-        <blockquote>
-          <p id="quote-text">
-            &ldquo;The digital space is a natural extension of the gallery&rsquo;s storefront. In
-            the current era, a robust online program and dedicated strategy is essential in the art
-            world.&rdquo;
-          </p>
-          <footer>
-            <img
-              src="https://res.cloudinary.com/dqzqcuqf9/image/upload/c_fill,w_132,h_132,f_auto,q_auto/v1772530245/vip-benefits-images/bztubujvn9fb0hhxyaxh.png"
-              alt="" width="44" height="44" loading="lazy" decoding="async"
-            />
-            <div>
-              <cite>Elena Soboleva</cite>
-              <span>Global Head of Audience Growth &amp; Intelligence, Art Basel</span>
-            </div>
-          </footer>
-        </blockquote>
-      </section>
       <section class="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions.</h2>
         <div class="faq__items">
@@ -790,12 +747,6 @@
             </p>
           </details>
         </div>
-      </section>
-      <section class="footer-cta" aria-labelledby="footer-cta-title">
-        <h2 id="footer-cta-title">Let’s make your tools work for you.</h2>
-        <p>Tell us how your gallery works. We’ll help you find a practical way to make it easier.</p>
-        <a class="button" href="/contact/">Tell us what you need</a>
-        <small>Scope and costs agreed before we begin.</small>
       </section>
     </main>
     <footer class="big-footer big-footer--statement">
@@ -832,11 +783,10 @@
           <div>
             <p class="big-footer__group">Software</p>
             <!-- software-links -->
-            <a href="/software/assistant/" data-product="assistant" data-placement="footer">Assistant</a>
-            <a href="/software/crm/" data-product="crm" data-placement="footer">CRM</a>
-            <a href="https://goodart.works/product/sales-conversations?utm_source=rrstudio&amp;utm_medium=referral&amp;utm_campaign=good-artworks&amp;utm_content=footer_en" data-product="good-artworks" data-placement="footer">Good Artworks</a>
-            <a href="/software/inventory/" data-product="inventory" data-placement="footer">Inventory</a>
-            <a href="/software/mail/" data-product="mail" data-placement="footer">Mail</a>
+            <a href="/software/assistant/" data-product="assistant" data-placement="footer">The Daywork</a>
+            <a href="/software/crm/" data-product="crm" data-placement="footer">Collector Name</a>
+            <a href="https://goodart.works/product/sales-conversations?utm_source=rrstudio&amp;utm_medium=referral&amp;utm_campaign=good-artworks&amp;utm_content=footer_en" data-product="good-artworks" data-placement="footer">Liquid Artwork</a>
+            <a href="/software/inventory/" data-product="inventory" data-placement="footer">Good Artworks</a>
             <!-- /software-links -->
           </div>
           <div>
@@ -907,11 +857,10 @@
         <fieldset class="access-tools">
           <legend>Software you’re interested in</legend>
           <!-- software-options -->
-          <label class="access-tool"><input type="checkbox" name="tools" value="Assistant" /><span>Assistant</span></label>
-          <label class="access-tool"><input type="checkbox" name="tools" value="CRM" /><span>CRM</span></label>
+          <label class="access-tool"><input type="checkbox" name="tools" value="The Daywork" /><span>The Daywork</span></label>
+          <label class="access-tool"><input type="checkbox" name="tools" value="Collector Name" /><span>Collector Name</span></label>
+          <label class="access-tool"><input type="checkbox" name="tools" value="Liquid Artwork" /><span>Liquid Artwork</span></label>
           <label class="access-tool"><input type="checkbox" name="tools" value="Good Artworks" /><span>Good Artworks</span></label>
-          <label class="access-tool"><input type="checkbox" name="tools" value="Inventory" /><span>Inventory</span></label>
-          <label class="access-tool"><input type="checkbox" name="tools" value="Mail" /><span>Mail</span></label>
           <!-- /software-options -->
         </fieldset>
         <label class="access-field"><span>Gallery name</span><input name="gallery" type="text" autocomplete="organization" required /></label>

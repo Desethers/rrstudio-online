@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { hosted, products, productUrl } from "../content/software/catalogue.mjs";
+import { liquidArtwork, hosted, legacyMailRoutes, products, productUrl } from "../content/software/catalogue.mjs";
 import { productLink } from "../scripts/lib/software-template.mjs";
 import contact from "../api/contact.js";
 
@@ -9,6 +9,15 @@ const read = path => readFileSync(new URL(".." + path, import.meta.url), "utf8")
 const origin = "https://www.rrstudio.online";
 const sitemap = [...read("/public/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)]
   .map(match => new URL(match[1]).pathname);
+
+test("Product tabs describe the use case and each brand has its own logo", () => {
+  assert.deepEqual(products.map(({ tab, name, logo }) => [tab, name, logo]), [
+    ["Assistant", "The Daywork", "/logos/the-daywork.svg"],
+    ["CRM", "Collector Name", "/logos/collector-name.svg"],
+    ["Mailing/Chat", "Liquid Artwork", "/logos/liquid-artwork.svg"],
+    ["Inventory", "Good Artworks", "/logos/good-artworks.svg"],
+  ]);
+});
 
 test("Every public page links to the directory and individual products in the correct language", () => {
   for (const route of sitemap) {
@@ -19,7 +28,7 @@ test("Every public page links to the directory and individual products in the co
     assert.equal(header.split(directory).length - 1, 2, route);
     const footer = html.slice(html.lastIndexOf("<footer"));
     for (const product of products) {
-      assert.ok(footer.includes(productLink(product, lang, "footer")), route + product.id);
+      assert.ok(footer.includes(productLink(product, lang, "footer") + ">" + product.name + "</a>"), route + product.id);
     }
     assert.doesNotMatch(html, />Chat<|Chat sends|Chat, l’un des outils/);
   }
@@ -34,6 +43,8 @@ for (const lang of ["en", "fr"]) {
     assert.equal(new Set(products.map(product => productUrl(product, lang))).size, products.length);
     for (const product of products) {
       assert.ok(portfolio.includes(`aria-controls="panel-${product.id}"`));
+      const tab = portfolio.split(`id="tab-${product.id}"`)[1].split("</button>")[0];
+      assert.ok(tab.endsWith("</svg>" + product.tab));
       const panel = portfolio.split(`<article id="panel-${product.id}"`)[1].split("</article>")[0];
       assert.ok(panel.includes(productLink(product, lang, "portfolio")));
       assert.ok(panel.includes(`data-scene="${product.id}"`));
@@ -57,12 +68,33 @@ for (const lang of ["en", "fr"]) {
       }
       const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
       assert.equal(schema.name, product.name);
+      assert.equal(schema.logo, origin + product.logo);
+      assert.ok(html.includes(`src="${product.logo}" alt="${product.name}"`));
       assert.equal(schema["@type"], "SoftwareApplication");
       assert.equal(schema.url, origin + path);
       for (const intent of ["price", "demo"]) {
         const contactPath = lang === "fr" ? "/fr/contact/" : "/contact/";
         assert.ok(html.includes(`href="${contactPath}?product=${product.id}&amp;intent=${intent}"`));
       }
+    }
+  });
+
+  test(`${lang} Gmail and WhatsApp share the Liquid Artwork listing`, () => {
+    const home = read(lang === "fr" ? "/fr/index.html" : "/index.html");
+    const panel = home.split('<article id="panel-good-artworks"')[1].split("</article>")[0];
+    for (const channel of ["gmail", "whatsapp"]) {
+      assert.ok(panel.includes(`id="good-artworks-${channel}"`));
+      assert.ok(panel.includes(`aria-controls="good-artworks-${channel}"`));
+    }
+    assert.doesNotMatch(home, /id="(?:tab|panel)-mail"|value="Mail"/);
+    const route = legacyMailRoutes[lang];
+    const destination = productUrl(liquidArtwork, lang);
+    assert.ok(!sitemap.includes(route));
+    assert.ok(read(route + "index.html").includes(`content="0;url=${destination}"`));
+    const { redirects, rewrites } = JSON.parse(read("/vercel.json"));
+    for (const source of [route.slice(0, -1), route, route + "index.html"]) {
+      assert.deepEqual(redirects.find(rule => rule.source === source), { source, destination, permanent: true });
+      assert.ok(!rewrites.some(rule => rule.source === source));
     }
   });
 }

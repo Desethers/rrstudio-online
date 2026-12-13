@@ -1,11 +1,12 @@
 import { defineConfig } from "vite";
 import path from "path";
 import { guideRoutes } from "./content/guides/routes.mjs";
-import { hosted, productUrl } from "./content/software/catalogue.mjs";
+import { hosted, legacyMailRoutes, productUrl } from "./content/software/catalogue.mjs";
 
 const generatedInputs = [
   ...Object.values(guideRoutes).flatMap(routes => Object.values(routes)),
   ...hosted.flatMap(product => ["en", "fr"].map(lang => productUrl(product, lang))),
+  ...Object.values(legacyMailRoutes),
 ].map(route => [
   route.slice(1, -1).replaceAll("/", "-"), path.resolve(import.meta.dirname, route.slice(1), "index.html"),
 ]);

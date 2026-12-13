@@ -5,7 +5,7 @@ import { saveSelection } from "./selection.js";
 import "./category.js";
 import "./styles/category.css";
 import { ACCESS_ENDPOINT } from "./endpoint.js";
-import { hosted } from "../content/software/catalogue.mjs";
+import { liquidArtwork, hosted, productUrl } from "../content/software/catalogue.mjs";
 import { softwareEvent } from "./software-events.js";
 
 const form = document.querySelector("#contact-form");
@@ -18,6 +18,9 @@ if (form) {
 
   // "/contact/?interest=workshop" opens the form with that interest already ticked.
   const params = new URLSearchParams(location.search);
+  if (params.get("product") === "mail") {
+    location.replace(productUrl(liquidArtwork, lang));
+  }
   const wanted = params.get("interest");
   const preset = wanted && form.querySelector(`input[name="interest"][data-key="${CSS.escape(wanted)}"]`);
   if (preset) preset.checked = true;

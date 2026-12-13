@@ -183,7 +183,7 @@ export default {
       "/fr/migration-inventaire-art/"
     ],
     [
-      "Suivre les demandes avec Assistant",
+      "Suivre les demandes avec The Daywork",
       "/fr/logiciels/assistant/"
     ],
     [

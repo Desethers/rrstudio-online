@@ -1,4 +1,5 @@
 import { catalogue, cost, estimate } from "../../src/catalogue.js";
+import { liquidArtwork, productUrl } from "../software/catalogue.mjs";
 
 const services = catalogue("fr");
 const price = id => cost(services.find(task => task.id === id), "fr");
@@ -142,7 +143,7 @@ export default {
 Demande : « Après ma visite hier, pouvez-vous me confirmer la disponibilité et le prix de Reflet, RR-024 ? »
 PDF du 8 décembre : RR-024, Reflet, disponible.
 Fiche du 10 décembre : RR-024, Reflet, réservée. Prix public à confirmer.`,
-    link: ["/fr/logiciels/mail/", "Insérer une fiche dans Gmail avec Mail"],
+    link: [productUrl(liquidArtwork, "fr"), "Insérer une fiche dans Gmail avec Liquid Artwork"],
     secondary: ["/fr/chatgpt-galerie-art/", "Autres usages de ChatGPT en galerie"],
   },
 };

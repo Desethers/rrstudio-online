@@ -1,0 +1,116 @@
+/* The styles of the embedded components take priority over the example row. */
+@import '../../src/styles/studio-scenes.css' layer(example);
+html { scroll-behavior: auto; }
+#lab > .view { padding: 28px 0 56px; }
+.placement {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto clamp(36px, 5vw, 72px);
+  padding: 3px;
+  background: var(--surface-soft);
+  border-radius: 30px;
+}
+.placement button {
+  padding: 10px 15px;
+  border-radius: 28px;
+  font-size: 13px;
+  letter-spacing: -.02em;
+  color: #656563;
+}
+.placement button[aria-pressed=true] {
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #0001;
+}
+#lab.phone .studio-process { width: calc(100% - 36px); }
+#lab.phone #studio-process-title { font-size: 24px; margin-bottom: 32px; }
+#lab.phone .studio-options { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+#lab.phone .studio-options article { grid-row: auto; grid-template-rows: auto; padding: 24px; }
+#lab.phone .studio-options h3 { font-size: 18px; line-height: 1.15; margin-bottom: 10px; }
+#lab.phone .studio-options p { font-size: 15px; margin-bottom: 22px; }
+@media (max-width: 680px) {
+  #switch { max-width: 300px; }
+  .placement button { padding: 9px 12px; }
+  #lab > .view { padding: 20px 12px 40px; }
+}
+
+/* Only the frames and layout are specific to the comparison. */
+.sample {
+  display: grid;
+  align-items: center;
+  justify-items: stretch;
+  min-width: 0;
+  text-align: left;
+  font: 400 12px/1.45 var(--font-sans);
+  letter-spacing: normal;
+  container-type: inline-size;
+}
+.studio-options .sample { margin-bottom: 26px; }
+.above .sample { margin-bottom: 22px; }
+.above article > p { align-self: start; }
+.sample .studio-options__example { margin: 0; height: 100%; }
+.detail-slot {
+  flex: none;
+  width: 26%;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  margin: 0;
+}
+.detail-slot .intro-opening { font-size: min(28px, 9.5cqw); }
+.detail-slot .intro-opening i b { font-size: inherit; }
+.detail-slot .ps-gr__image { width: min(72px, 100%); }
+.detail-slot .ps-gr__image img { width: 100%; height: 100%; display: block; }
+.detail-slot .ps-gr__image em { left: 3px; bottom: 3px; padding: 2px 3px; font-size: 8px; gap: 1px; }
+.detail-slot .ps-gr__image svg { width: 9px; height: 9px; }
+.sample.strip {
+  min-height: 88px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.strip > * { margin: 0; }
+.strip .uc-publish-title { padding-top: 0; }
+.strip .ps-gos__kicker { justify-content: space-between; }
+.strip .ps-gr__pills { flex-wrap: wrap; justify-content: space-between; }
+.sample.full { justify-items: center; }
+.full .uc-message p { margin-bottom: 0; color: var(--ink); }
+.full .uc-messages { width: 100%; }
+.full .uc-inventory, .full .uc-publish, .full .uc-message { box-shadow: none; }
+@container (max-width: 252px) {
+  .sample .ps-gr__pills { gap: 4px; justify-content: flex-start; }
+  .sample .ps-gr__pills span { padding-inline: 6px; font-size: 11px; }
+  .sample .uc-publish-title strong, .sample .history-name { font-size: 17px; }
+  .sample .ps-gr__title { flex-wrap: wrap; }
+  .sample .uc-artwork { grid-template-columns: 1fr; }
+  .sample .uc-artwork img { aspect-ratio: 1.8; }
+  .sample .detail-slot .ps-gr__image em { display: none; }
+}
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  margin-top: 36px;
+  font-size: 13px;
+  color: #686865;
+}
+.sources a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.grid-mode .grid, .grid-mode .summary { max-width: 1140px; }
+.grid-mode .grid { grid-template-columns: 1fr; gap: 18px; }
+.mini { aspect-ratio: auto; }
+.mini .view {
+  position: static;
+  width: 100%;
+  min-height: 0;
+  transform: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  padding: clamp(14px, 2.4vw, 36px);
+  gap: clamp(14px, 2vw, 30px);
+}
+@media (max-width: 800px) {
+  .mini .view { grid-template-columns: 1fr; }
+  .mini .sample { width: min(100%, 380px); margin-inline: auto; }
+}

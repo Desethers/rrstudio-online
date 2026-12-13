@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
-import { Contact, Sunrise, Mail, GalleryVerticalEnd, MessagesSquare } from "lucide";
-import { products, productUrl } from "../../content/software/catalogue.mjs";
+import { Contact, Sunrise, GalleryVerticalEnd, MessagesSquare } from "lucide";
+import { liquidArtwork, products, productUrl } from "../../content/software/catalogue.mjs";
 import english from "../../content/software/en.mjs";
 import french from "../../content/software/fr.mjs";
 import { escapeHtml as e } from "./article-template.mjs";
 
 const origin = "https://www.rrstudio.online";
-const icons = { contact: Contact, sunrise: Sunrise, mail: Mail, "gallery-vertical-end": GalleryVerticalEnd, "messages-square": MessagesSquare };
+const icons = { contact: Contact, sunrise: Sunrise, "gallery-vertical-end": GalleryVerticalEnd, "messages-square": MessagesSquare };
 const home = lang => lang === "fr" ? "/fr/" : "/";
 function icon(product) {
   const shapes = icons[product.icon].map(([tag, attrs]) => {
@@ -18,12 +18,14 @@ function icon(product) {
 
 const copy = (product, lang) => (lang === "fr" ? french : english)[product.id];
 
+function readScene(id, lang) {
+  const file = new URL(`../../content/software/scenes/${id}.${lang}.html`, import.meta.url);
+  return readFileSync(file, "utf8").trim();
+}
+
 function scene(product, lang) {
   const fr = lang === "fr";
-  if (product.id !== "crm") {
-    const file = new URL(`../../content/software/scenes/${product.id}.${lang}.html`, import.meta.url);
-    return readFileSync(file, "utf8").trim();
-  }
+  if (product.id !== "crm") return readScene(product.id, lang);
   const data = copy(product, lang);
   const records = data.choices.map((label, index) => `<div class="history-entry">
     <img alt="" src="/mockups/gmail/painting-${["05", "01", "08"][index]}.jpg">
@@ -44,19 +46,31 @@ export function softwareFooter(lang) {
   return products.map(product => `<a ${productLink(product, lang, "footer")}>${e(product.name)}</a>`).join("\n            ");
 }
 
+function liquidArtworkExample(lang) {
+  const label = (lang === "fr" ? "Choisir un exemple " : "Choose an example from ") + liquidArtwork.name;
+  return `<div class="software-example software-example--channels" data-scene="good-artworks">
+            <div class="software-channel" id="good-artworks-whatsapp">${readScene("good-artworks", lang)}</div>
+            <div class="software-channel" id="good-artworks-gmail">${readScene("good-artworks-gmail", lang)}</div>
+            <div class="channel-picker" role="group" aria-label="${e(label)}" hidden>
+              <button type="button" aria-controls="good-artworks-whatsapp" aria-pressed="true">WhatsApp</button>
+              <button type="button" aria-controls="good-artworks-gmail" aria-pressed="false">Gmail</button>
+            </div>
+          </div>`;
+}
+
 export function portfolio(lang) {
   const fr = lang === "fr";
-  const initial = products.find(product => product.id === "mail") ?? products[0];
+  const initial = liquidArtwork;
   const tabs = products.map(product => `<button type="button" role="tab" id="tab-${product.id}"
             aria-controls="panel-${product.id}" aria-selected="${product === initial}" tabindex="${product === initial ? 0 : -1}"
-            data-product="${product.id}">${icon(product)}${e(product.name)}</button>`);
+            data-product="${product.id}">${icon(product)}${e(product.tab)}</button>`);
   const panels = products.map(product => `<article id="panel-${product.id}" class="portfolio-panel">
           <div class="portfolio-copy">
             <h3>${product.logo ? `<img class="portfolio-logo" src="${e(product.logo)}" alt="${e(product.name)}">` : e(product.name)}</h3>
             <p>${e(product[lang])}</p>
             <a ${productLink(product, lang, "portfolio")}>${fr ? "Découvrir" : "Explore"} ${e(product.name)}</a>
           </div>
-          <div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>
+          ${product === liquidArtwork ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>`}
         </article>`);
   return `<section class="portfolio" id="products" aria-labelledby="software-promo-title">
         <h2 id="software-promo-title">${fr ? "Des logiciels indépendants pour les galeries d’art." : "Independent software for art galleries."}</h2>
@@ -82,7 +96,7 @@ export function renderSoftware({product, lang, header, footer}) {
   const demoByEmail = "mailto:studio@rrstudio.online?subject=" + encodeURIComponent(product.name + " — " + demo);
   const schema = {
     "@context": "https://schema.org", "@type": "SoftwareApplication",
-    name: product.name, url, description: data.intro, applicationCategory: "BusinessApplication",
+    name: product.name, url, logo: origin + product.logo, description: data.intro, applicationCategory: "BusinessApplication",
     publisher: { "@id": origin + "/#organization", "@type": "Organization", name: "R.R Studio" },
   };
   const labels = (data.choices || []).map((choice, i) => `<button type="button" aria-pressed="${i === 0}">${e(choice)}</button>`);
@@ -117,7 +131,7 @@ ${header}
 <main class="software-page" data-software="${product.id}">
   <div class="software-intro">
     <header>
-      <p class="software-name">${icon(product)} ${name} <span>${fr ? "par" : "by"} <a href="${home(lang)}">R.R Studio</a></span></p>
+      <p class="software-name"><img src="${e(product.logo)}" alt="${name}"> <span>${fr ? "par" : "by"} <a href="${home(lang)}">R.R Studio</a></span></p>
       <h1>${e(data.headline)}</h1>
       <p class="software-lead">${e(data.intro)}</p>
       <noscript><a class="svc-pill" href="${demoByEmail}">${demo}</a></noscript>

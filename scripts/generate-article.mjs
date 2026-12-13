@@ -8,7 +8,7 @@ import {guideRoutes} from '../content/guides/routes.mjs';
 import frGuides from '../content/guides/fr.mjs';
 import enGuides from '../content/guides/en.mjs';
 import {renderGuide, comparisonCsv, updated} from './lib/guide-template.mjs';
-import {products, hosted, productUrl} from '../content/software/catalogue.mjs';
+import {products, hosted, liquidArtwork, legacyMailRoutes, productUrl} from '../content/software/catalogue.mjs';
 import {portfolio, softwareFooter, renderSoftware} from './lib/software-template.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -79,16 +79,39 @@ const entries=pages.map(a=>`  <url><loc>https://www.rrstudio.online${a.path}</lo
 sitemap=sitemap.replace('</urlset>',`  <!-- Generated:start -->\n${entries.join('\n')}\n  <!-- Generated:end -->\n</urlset>`);
 await writeFile(sitemapPath,sitemap);
 const configPath=path.join(root,'vercel.json'),config=JSON.parse(await readFile(configPath,'utf8'));
-config.rewrites=(config.rewrites||[]).filter(r=>!r.source.startsWith('/insights'));
+const mailRedirects = Object.entries(legacyMailRoutes).flatMap(([lang, route]) =>
+  [route.slice(0, -1), route, route + 'index.html'].map(source => ({
+    source, destination: productUrl(liquidArtwork, lang), permanent: true,
+  })));
+const mailSources = new Set(mailRedirects.map(({source}) => source));
+config.rewrites=(config.rewrites||[]).filter(r=>!r.source.startsWith('/insights') && !mailSources.has(r.source));
 for(const a of pages) {
  const source=a.path.slice(0,-1);
  if(!config.rewrites.some(r=>r.source===source))config.rewrites.push({source,destination:a.path+'index.html'});
 }
 const legacy=['/insights','/insights/','/insights/chatgpt-galerie-art','/insights/chatgpt-galerie-art/'];
-config.redirects=(config.redirects||[]).filter(r=>!legacy.includes(r.source));
+config.redirects=(config.redirects||[]).filter(r=>!legacy.includes(r.source) && !mailSources.has(r.source));
 for(const source of legacy)config.redirects.push({source,destination:french.path,permanent:true});
+config.redirects.push(...mailRedirects);
 await writeFile(configPath,JSON.stringify(config,null,2)+'\n');
 // Local Vite serves these redirects too.
 const redirect=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://www.rrstudio.online${french.path}"><meta http-equiv="refresh" content="0;url=${french.path}"><title>ChatGPT et les galeries d’art.</title><script>location.replace(${JSON.stringify(french.path)}+location.search+location.hash)</script></head><body><a href="${french.path}">ChatGPT et les galeries d’art.</a></body></html>`;
 for(const p of ['insights/index.html','insights/chatgpt-galerie-art/index.html'])await writeFile(path.join(root,p),redirect);
+for (const [lang, route] of Object.entries(legacyMailRoutes)) {
+  const destination = productUrl(liquidArtwork, lang);
+  const label = (lang === 'fr' ? 'Découvrir ' : 'Explore ') + liquidArtwork.name;
+  await writePage(route, `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0;url=${destination}">
+  <link rel="canonical" href="${destination}">
+  <title>${liquidArtwork.name}</title>
+</head>
+<body><a href="${destination}">${label}</a></body>
+</html>
+`);
+}
 console.log('Generated bilingual software pages, articles, guides and comparison sheets.');

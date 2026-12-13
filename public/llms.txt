@@ -4,18 +4,16 @@
 
 ## Independent software
 
-Each product has its own commercial terms. Ask the studio for pricing on the individual software pages. Good Artworks manages pricing and demos on its own domain.
+Each product has its own commercial terms. Ask the studio for pricing on the individual software pages. Liquid Artwork uses the Gmail and WhatsApp product page on goodart.works.
 
-- [Assistant — daily collector follow-ups](https://www.rrstudio.online/software/assistant/)
-- [Assistant — demandes à traiter](https://www.rrstudio.online/fr/logiciels/assistant/)
-- [CRM — collector history](https://www.rrstudio.online/software/crm/)
-- [CRM — historique des relations](https://www.rrstudio.online/fr/logiciels/crm/)
-- [Good Artworks — artwork sharing in conversations](https://goodart.works/product/sales-conversations)
-- [Good Artworks — conversations de vente](https://goodart.works/fr/product/sales-conversations)
-- [Inventory — artwork records and availability](https://www.rrstudio.online/software/inventory/)
-- [Inventory — fiches et disponibilités](https://www.rrstudio.online/fr/logiciels/inventory/)
-- [Mail — artwork details in Gmail](https://www.rrstudio.online/software/mail/)
-- [Mail — fiches d’œuvres dans Gmail](https://www.rrstudio.online/fr/logiciels/mail/)
+- [The Daywork — daily collector follow-ups](https://www.rrstudio.online/software/assistant/)
+- [The Daywork — demandes à traiter](https://www.rrstudio.online/fr/logiciels/assistant/)
+- [Collector Name — collector history](https://www.rrstudio.online/software/crm/)
+- [Collector Name — historique des relations](https://www.rrstudio.online/fr/logiciels/crm/)
+- [Liquid Artwork — artwork records in Gmail and WhatsApp](https://goodart.works/product/sales-conversations)
+- [Liquid Artwork — fiches d’œuvres dans Gmail et WhatsApp](https://goodart.works/fr/product/sales-conversations)
+- [Good Artworks — artwork records and availability](https://www.rrstudio.online/software/inventory/)
+- [Good Artworks — fiches et disponibilités](https://www.rrstudio.online/fr/logiciels/inventory/)
 
 Contact: studio@rrstudio.online
 

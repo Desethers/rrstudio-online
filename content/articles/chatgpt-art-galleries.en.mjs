@@ -74,7 +74,7 @@ export default {
   related: [
     ["Drafting a reply to a collector", "/guides/gallery-email-automation/"],
     ['Artwork inventory cleanup and migration','/art-inventory-migration/'],
-    ['Review collector requests with Assistant','/software/assistant/'],
+    ['Review collector requests with The Daywork','/software/assistant/'],
     ['Our approach','/approach/']
   ]
 };

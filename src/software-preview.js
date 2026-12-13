@@ -9,7 +9,25 @@ const fit = new ResizeObserver(entries => {
 });
 document.querySelectorAll(".software-example .product-scene").forEach(scene => fit.observe(scene));
 
-// The static page shows all five products. Only collapse it once the tabs work.
+const channelPicker = document.querySelector(".channel-picker");
+if (channelPicker) {
+  const options = [...channelPicker.querySelectorAll("button")];
+  const selectChannel = selected => {
+    for (const option of options) {
+      const active = option === selected;
+      const channel = document.getElementById(option.getAttribute("aria-controls"));
+      option.setAttribute("aria-pressed", String(active));
+      channel.hidden = !active;
+    }
+  };
+  for (const option of options) {
+    option.addEventListener("click", () => selectChannel(option));
+  }
+  selectChannel(channelPicker.querySelector('[aria-pressed="true"]'));
+  channelPicker.hidden = false;
+}
+
+// Keep all products visible when JavaScript is unavailable.
 const tablist = document.querySelector(".portfolio-tabs");
 if (tablist) {
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
