@@ -73,6 +73,7 @@
     grid-template-columns: min(61%, max(396px, 37vw)) minmax(0, 1fr);
   }
   #panel-good-artworks .portfolio-copy p { max-width: none; }
+  .portfolio-line { display: block; }
 }
 #panel-inventory { background: #f5e1d8; }
 .portfolio-panel .software-example {
@@ -100,16 +101,23 @@
   border-radius: 24px;
 }
 .channel-picker button {
-  padding: 8px 13px;
-  background: transparent;
-  color: #333a34;
-  border: 0;
-  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
   font-size: 13px;
   line-height: 1.2;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
-.channel-picker button[aria-pressed="true"] { background: var(--ink); color: white; }
+.channel-picker button:hover { background: #ffffff90; }
+.channel-picker button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #0002, 0 0 0 1px #0001;
+}
 .channel-picker button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 .portfolio-copy h3 {
   margin: 0;
@@ -130,7 +138,7 @@
 .portfolio-copy p {
   margin: 24px 0 10px;
   max-width: 32ch;
-  font-size: clamp(18px, 1.66vw, 27px);
+  font-size: clamp(17px, 1.5vw, 24px);
   line-height: 1.38;
   letter-spacing: -.033em;
   color: #494944;
@@ -379,7 +387,7 @@
   }
   .portfolio-copy h3 { font-size: 31px; }
   .portfolio-copy { text-align: left; min-width: 0; }
-  .portfolio-copy p { margin: 20px 0 10px; font-size: 19px; }
+  .portfolio-copy p { margin: 20px 0 10px; font-size: 17px; }
   .portfolio-copy a { font-size: 13px; padding: 12px 20px; }
   .software-lead { font-size: 18px; }
   .software-page .button, .software-page .svc-pill { padding: 12px 15px; font-size: 14px; }

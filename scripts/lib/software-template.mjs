@@ -53,8 +53,8 @@ function liquidArtworkExample(lang) {
             <div class="software-channel" id="good-artworks-whatsapp">${readScene("good-artworks", lang)}</div>
             <div class="software-channel" id="good-artworks-gmail">${readScene("good-artworks-gmail", lang)}</div>
             <div class="channel-picker" role="group" aria-label="${e(label)}" hidden>
-              <button type="button" aria-controls="good-artworks-whatsapp" aria-pressed="true">WhatsApp</button>
-              <button type="button" aria-controls="good-artworks-gmail" aria-pressed="false">Gmail</button>
+              <button type="button" aria-controls="good-artworks-whatsapp" aria-pressed="true"><img src="/logos/whatsapp.svg" width="16" height="16" alt="">WhatsApp</button>
+              <button type="button" aria-controls="good-artworks-gmail" aria-pressed="false"><img src="/logos/gmail.png" width="16" height="16" alt="">Gmail</button>
             </div>
           </div>`;
 }
@@ -73,7 +73,9 @@ export function portfolio(lang) {
   const panels = products.map(product => `<article id="panel-${product.id}" class="portfolio-panel">
           <div class="portfolio-copy">
             <h3>${product.logo ? `<img class="portfolio-logo" src="${e(product.logo)}" alt="${e(product.name)}">` : e(product.name)}</h3>
-            <p>${e(product[lang])}</p>
+            <p>${fr && product === liquidArtwork
+              ? e(product.fr).replace(/réponses .+$/, '<span class="portfolio-line">$&</span>')
+              : e(product[lang])}</p>
             <a class="plan-more" ${productLink(product, lang, "portfolio")} target="_blank" rel="noopener"><span>${fr ? "Découvrir" : "Explore"} ${e(product.name)}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             <div class="portfolio-pricing">
               <div class="portfolio-purchase">

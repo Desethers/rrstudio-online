@@ -15554,8 +15554,11 @@ main > .workshop {
 }
 .partner-card__services h3 { margin: 0; color: #fff; font-size: 18px; font-weight: 400; line-height: 1.35; letter-spacing: -.02em; }
 .partner-card__services p { margin: 3px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
-/* Greyed evenly so the pitch and the conversation above stay in front. */
-.partner-card__marks { display: flex; align-items: center; gap: 8px; height: 48px; margin-bottom: 12px; opacity: .75; filter: grayscale(1); }
+.partner-card__marks { display: flex; align-items: center; gap: 8px; height: 48px; margin-bottom: 12px; opacity: .75; }
+.partner-card__services li:hover .partner-card__marks { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .partner-card__marks { transition: opacity .18s ease; }
+}
 .partner-card__marks > img,
 .partner-card__marks > span:not(.partner-card__site) { width: 40px; height: 40px; padding: 9.5px; border-radius: 11px; background: #fff; color: var(--ink); object-fit: contain; }
 .partner-card__marks svg { display: block; width: 100%; height: 100%; }
