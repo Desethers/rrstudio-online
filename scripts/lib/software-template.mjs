@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { Contact, Sunrise, GalleryVerticalEnd, MessagesSquare } from "lucide";
 import { liquidArtwork, products, productUrl } from "../../content/software/catalogue.mjs";
+import { offers, planRoutes, money, priceLabel } from "../../content/software/plans.mjs";
 import english from "../../content/software/en.mjs";
 import french from "../../content/software/fr.mjs";
 import { escapeHtml as e } from "./article-template.mjs";
@@ -58,6 +59,11 @@ function liquidArtworkExample(lang) {
           </div>`;
 }
 
+function planLink(product, lang, placement) {
+  const label = lang === "fr" ? "Composer mon abonnement" : "Build my plan";
+  return `<a class="plan-link" href="${planRoutes[lang]}?plan=${product.id}" data-product="${product.id}" data-placement="${placement}">${label}</a>`;
+}
+
 export function portfolio(lang) {
   const fr = lang === "fr";
   const initial = liquidArtwork;
@@ -68,17 +74,19 @@ export function portfolio(lang) {
           <div class="portfolio-copy">
             <h3>${product.logo ? `<img class="portfolio-logo" src="${e(product.logo)}" alt="${e(product.name)}">` : e(product.name)}</h3>
             <p>${e(product[lang])}</p>
-            <a ${productLink(product, lang, "portfolio")}>${fr ? "Découvrir" : "Explore"} ${e(product.name)}</a>
+            <span class="plan-rate">${priceLabel(product.id, lang)} · ${fr ? "tarif indicatif" : "estimate"}</span>
+            <div class="plan-actions">${planLink(product, lang, "portfolio_plan")}<a class="plan-more" ${productLink(product, lang, "portfolio")}>${fr ? "Découvrir" : "Explore"} ${e(product.name)}</a></div>
           </div>
           ${product === liquidArtwork ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>`}
         </article>`);
   return `<section class="portfolio" id="products" aria-labelledby="software-promo-title">
         <p class="eyebrow">${fr ? "Logiciels" : "Software"}</p>
-        <h2 id="software-promo-title">${fr ? "Des logiciels indépendants pour les galeries d’art." : "Independent software for art galleries."}</h2>
+        <h2 id="software-promo-title">${fr ? "Des logiciels à la carte pour les galeries d’art." : "Choose the software your gallery needs."}</h2>
         <div class="portfolio-tabs" role="tablist" aria-labelledby="software-promo-title" hidden>
           ${tabs.join("\n          ")}
         </div>
         ${panels.join("\n        ")}
+        <a class="portfolio-talk" href="${planRoutes[lang]}">${fr ? "Tous les logiciels et tarifs" : "All software and pricing"}</a>
         <a class="portfolio-talk" data-discuss-products href="${home(lang)}contact/?interest=tools">${fr ? "Parler de vos besoins avec le studio" : "Discuss your needs with the studio"}</a>
       </section>`;
 }
@@ -89,7 +97,7 @@ export function renderSoftware({product, lang, header, footer}) {
   const name = e(product.name);
   const title = e(product.name + " — " + data.title + " · R.R Studio");
   const url = origin + productUrl(product, lang);
-  const index = home(lang) + "#products";
+  const index = planRoutes[lang];
   const contact = home(lang) + "contact/?product=" + product.id;
   const demo = fr ? "Demander une démo" : "Request a demo";
   const pricing = fr ? "Recevoir le tarif" : "Request pricing";
@@ -136,7 +144,8 @@ ${header}
       <h1>${e(data.headline)}</h1>
       <p class="software-lead">${e(data.intro)}</p>
       <noscript><a class="svc-pill" href="${demoByEmail}">${demo}</a></noscript>
-      <div class="software-actions">${cta("demo", demo)}<a class="svc-pill" href="#pricing">${fr ? "Tarif" : "Pricing"}</a></div>
+      <span class="plan-rate">${priceLabel(product.id, lang)} · ${fr ? "tarif indicatif" : "estimate"}</span>
+      <div class="software-actions">${planLink(product, lang, "product_plan")}${cta("demo", demo)}</div>
     </header>
     <div class="software-demo">
       <div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>
@@ -155,7 +164,7 @@ ${header}
     <h2>${e(data.question)}</h2>
     <p>${e(data.answer)}</p>
     <h2 id="pricing">${fr ? "Tarif ·" : "Pricing for"} ${name}</h2>
-    <div><p>${e(data.price)}</p>${cta("price", pricing)}
+    <div><p>${priceLabel(product.id, lang)} · ${fr ? "tarif indicatif" : "estimate"}</p><p>${e(data.price)}</p>${cta("price", pricing)}
       <noscript><a class="svc-pill" href="mailto:studio@rrstudio.online?subject=${encodeURIComponent(product.name + " — " + pricing)}">studio@rrstudio.online</a></noscript>
     </div>
   </section>
@@ -165,4 +174,77 @@ ${footer}
 </body>
 </html>
 `;
+}
+
+export function renderPlans({ lang, header, footer }) {
+  const fr = lang === "fr";
+  const title = fr ? "Composez votre abonnement" : "Build your plan";
+  const lead = fr ? "Choisissez vos logiciels et estimez le budget de votre galerie." : "Choose your software and estimate the cost for your gallery.";
+  const rows = offers.map(product => {
+    const { id, name, logo, monthly } = product;
+    const addon = id === "assistant";
+    return `<section class="plan-item" data-offer="${id}">
+        <label class="plan-choice">
+          <input type="checkbox" name="software" value="${id}" aria-label="${e(name)}">
+          <img src="${logo}" alt="${e(name)}">
+          <span>${addon ? "+" : ""}<span data-amount>${money(monthly,lang)}</span><small data-unit>${fr ? "/mois" : "/mo"}</small></span>
+        </label>
+        <p>${e(product[lang])}</p>
+${addon ? `        <small>${fr ? "Option du CRM. Sélectionner The Daywork ajoute aussi Collector Name." : "CRM add-on. Selecting The Daywork also adds Collector Name."}</small>` : ""}
+        <div class="plan-links">
+          <button type="button" aria-expanded="false" aria-controls="preview-${id}" hidden>${fr ? "Aperçu" : "Preview"}</button>
+          <a ${productLink(product, lang, "plans")}>${fr ? "Découvrir" : "Explore"} ${e(name)}</a>
+        </div>
+        <div id="preview-${id}" hidden>${product === liquidArtwork ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${id}">${scene(product, lang)}</div>`}</div>
+      </section>`;
+  });
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${fr ? "Logiciels pour galeries et tarifs" : "Gallery software and pricing"} — R.R Studio</title>
+  <meta name="description" content="${lead}">
+  <link rel="canonical" href="${origin + planRoutes[lang]}">
+  <link rel="alternate" hreflang="fr" href="${origin + planRoutes.fr}">
+  <link rel="alternate" hreflang="en" href="${origin + planRoutes.en}">
+  <link rel="icon" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <script type="module" src="/src/plans.js"></script>
+</head>
+<body>
+${header}
+<main class="plans">
+  <header>
+    <p class="eyebrow">${fr ? "Logiciels et tarifs" : "Software and pricing"}</p>
+    <h1>${title}</h1>
+    <p>${lead}</p>
+    <noscript><style>.plans .plan-period,.plans input,.plans .plan-summary > :not(noscript){display:none}</style></noscript>
+    <div class="plan-period" role="group" aria-label="${fr ? "Période" : "Period"}">
+      <button type="button" value="monthly" aria-pressed="true">${fr ? "Mensuel" : "Monthly"}</button>
+      <button type="button" value="annual" aria-pressed="false">${fr ? "Annuel" : "Yearly"}</button>
+    </div>
+  </header>
+  <div class="plan-layout">
+    <div class="plan-list">
+      <div class="plan-crm">${rows[0]}${rows[1]}</div>
+      ${rows.slice(2).join("\n")}
+      <a class="plan-jump" href="#summary" hidden>${fr ? "Voir ma sélection" : "View selection"}<span></span></a>
+    </div>
+    <aside class="plan-summary" id="summary" tabindex="-1">
+      <h2>${fr ? "Votre sélection" : "Your selection"}</h2>
+      <div aria-live="polite" aria-atomic="true">
+        <ul></ul>
+        <p data-empty>${fr ? "Sélectionnez un logiciel pour commencer." : "Select a product to get started."}</p>
+        <div class="plan-total"><span>${fr ? "Total indicatif" : "Estimated total"}</span><strong></strong></div>
+      </div>
+      <a class="plan-link" aria-disabled="true">${fr ? "Demander un devis" : "Request a quote"}</a>
+      <p>${fr ? "Le studio confirme le tarif et les éventuels frais de mise en place par e-mail. Aucun paiement en ligne." : "The studio will confirm pricing and any setup fees by email. No payment is taken online."}</p>
+      <noscript><a href="${home(lang)}contact/?interest=tools">${fr ? "Contacter le studio" : "Contact the studio"}</a></noscript>
+    </aside>
+  </div>
+</main>
+${footer}
+</body>
+</html>`;
 }

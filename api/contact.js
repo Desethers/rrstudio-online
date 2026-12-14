@@ -1,4 +1,5 @@
 import { estimate, estimateText } from "../src/catalogue.js";
+import { selection, planText, offers } from "../content/software/plans.mjs";
 import { hosted } from "../content/software/catalogue.mjs";
 
 // POST /api/contact: sends a contact / "Let's talk" request to the studio by email
@@ -154,6 +155,22 @@ export default async function handler(req, res) {
           ? body.source
           : "dialog",
   };
+
+  if (body.planIds !== undefined) {
+    const ids = body.planIds;
+    if (data.source !== "contact" || body.product !== undefined || body.taskIds?.length ||
+        !Array.isArray(ids) || !ids.length || ids.length > offers.length ||
+        !["monthly", "annual"].includes(body.period)) {
+      return res.status(400).json({ ok: false, error: "invalid_plan" });
+    }
+    const plan = selection(ids, body.period);
+    if (plan.items.length !== ids.length || plan.items.some(item => !ids.includes(item.id))) {
+      return res.status(400).json({ ok: false, error: "invalid_plan" });
+    }
+    data.interest = plan.items.map(item => item.name).join(", ");
+    data.subject = `[plan/${body.period}] ${data.interest} — ${data.gallery}`;
+    data.message = [planText(plan, lang), data.message].filter(Boolean).join("\n\n");
+  }
 
   // Keep the software enquiry identifiable in the studio inbox in either language.
   if (data.source === "contact" && body.product !== undefined) {

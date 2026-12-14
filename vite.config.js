@@ -4,6 +4,7 @@ import { guideRoutes } from "./content/guides/routes.mjs";
 import { hosted, legacyMailRoutes, productUrl } from "./content/software/catalogue.mjs";
 
 const generatedInputs = [
+  "/fr/logiciels/", "/software/",
   ...Object.values(guideRoutes).flatMap(routes => Object.values(routes)),
   ...hosted.flatMap(product => ["en", "fr"].map(lang => productUrl(product, lang))),
   ...Object.values(legacyMailRoutes),

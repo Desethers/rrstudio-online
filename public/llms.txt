@@ -4,7 +4,10 @@
 
 ## Independent software
 
-Each product has its own commercial terms. Ask the studio for pricing on the individual software pages. Liquid Artwork uses the Gmail and WhatsApp product page on goodart.works.
+Collector Name, Liquid Artwork and Good Artworks can be selected individually. The Daywork is an optional add-on for Collector Name. Estimates are indicative and confirmed by the studio.
+
+- [Software plans and estimates](https://www.rrstudio.online/software/)
+- [Logiciels et tarifs indicatifs](https://www.rrstudio.online/fr/logiciels/)
 
 - [The Daywork — daily collector follow-ups](https://www.rrstudio.online/software/assistant/)
 - [The Daywork — demandes à traiter](https://www.rrstudio.online/fr/logiciels/assistant/)

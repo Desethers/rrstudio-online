@@ -131,6 +131,14 @@
     {
       "source": "/software/inventory",
       "destination": "/software/inventory/index.html"
+    },
+    {
+      "source": "/fr/logiciels",
+      "destination": "/fr/logiciels/index.html"
+    },
+    {
+      "source": "/software",
+      "destination": "/software/index.html"
     }
   ],
   "redirects": [

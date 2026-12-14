@@ -1,3 +1,4 @@
+import { selection, planText, planRoutes } from "../content/software/plans.mjs";
 import { estimate, estimateText } from "./catalogue.js";
 import { saveSelection } from "./selection.js";
 // Contact page: the category page styles, plus the contact form. The request is posted
@@ -32,6 +33,34 @@ if (form) {
   const intent = params.get("intent") === "price" ? "price" : "demo";
   const fr = lang === "fr";
   const request = intent === "price" ? (fr ? "Tarif" : "Pricing") : (fr ? "Démo" : "Demo");
+  const plan = selection((params.get("plan") || "").split(","), params.get("period"));
+  const hasPlan = !hasQuote && !product && plan.items.length > 0;
+  if (hasPlan) {
+    const title = fr ? "Votre devis logiciel" : "Your software quote";
+    document.querySelector("h1").textContent = title;
+    document.title = title + " — R.R Studio";
+    document.querySelector(".cat-lead").textContent = fr
+      ? "Laissez vos coordonnées pour recevoir un devis personnalisé par e-mail."
+      : "Leave your details to receive a personalised quote by email.";
+    const summary = document.createElement("div");
+    summary.className = "contact-quote";
+    const list = document.createElement("p");
+    list.textContent = planText(plan, lang);
+    const edit = document.createElement("a");
+    edit.href = planRoutes[lang] + "?" + plan.query;
+    edit.textContent = fr ? "Modifier ma sélection" : "Edit selection";
+    summary.append(list, edit);
+    const interests = form.querySelector(".access-tools");
+    interests.hidden = true;
+    interests.before(summary);
+    form.message.required = false;
+    form.message.closest("label").querySelector("span").textContent = fr ? "Votre besoin (facultatif)" : "Your needs (optional)";
+    form.message.placeholder = fr ? "Quels outils utilisez-vous déjà ?" : "Which tools do you use today?";
+    submit.textContent = fr ? "Demander mon devis" : "Request my quote";
+    form.querySelector(".access-note").textContent = fr ? "Sans engagement." : "No commitment.";
+    done.querySelector(".cat-lead").textContent = fr ? "Votre demande de devis a été envoyée." : "Your quote request has been sent.";
+    for (const link of document.querySelectorAll("a[hreflang]")) link.search = plan.query;
+  }
   if (product) {
     const price = intent === "price";
     const title = product.name + " · " + request;
@@ -99,7 +128,7 @@ if (form) {
     event.preventDefault();
     clearError();
     const data = {
-      interest: product ? [product.name, request] : [...form.querySelectorAll('input[name="interest"]:checked')].map((box) => box.value),
+      interest: hasPlan ? plan.items.map(item => item.name) : product ? [product.name, request] : [...form.querySelectorAll('input[name="interest"]:checked')].map((box) => box.value),
       name: form.name.value.trim(),
       email: form.email.value.trim(),
       gallery: form.gallery.value.trim(),
@@ -109,12 +138,12 @@ if (form) {
     if (!data.name) return showError(copy.errName, form.name);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return showError(copy.errEmail, form.email);
     if (!data.gallery) return showError(copy.errGallery, form.gallery);
-    if (!hasQuote && !product && !data.message) return showError(copy.errMessage, form.message);
+    if (!hasPlan && !hasQuote && !product && !data.message) return showError(copy.errMessage, form.message);
 
     const subject = product ? `[${product.id}/${intent}] ${product.name} — ${data.gallery}` : `${copy.subject} — ${data.gallery}`;
     if (!ACCESS_ENDPOINT) {
       const [interestLabel, nameLabel, emailLabel, galleryLabel, websiteLabel] = copy.labels;
-      const body = `${copy.greeting}\n\n${hasQuote ? estimateText(quote, lang) + "\n" : ""}${data.message}\n\n${nameLabel}: ${data.name}\n${emailLabel}: ${data.email}\n${galleryLabel}: ${data.gallery}\n${websiteLabel}: ${data.website || "—"}\n${interestLabel}: ${data.interest.join(", ") || "—"}`;
+      const body = `${copy.greeting}\n\n${hasPlan ? planText(plan, lang) + "\n" : hasQuote ? estimateText(quote, lang) + "\n" : ""}${data.message}\n\n${nameLabel}: ${data.name}\n${emailLabel}: ${data.email}\n${galleryLabel}: ${data.gallery}\n${websiteLabel}: ${data.website || "—"}\n${interestLabel}: ${data.interest.join(", ") || "—"}`;
       window.location.href = `mailto:studio@rrstudio.online?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     } else {
       submit.disabled = true;
@@ -124,6 +153,7 @@ if (form) {
           headers: { Accept: "application/json", "Content-Type": "application/json" },
           body: JSON.stringify({
             ...data,
+            ...(hasPlan && { planIds: plan.items.map(item => item.id), period: plan.annual ? "annual" : "monthly" }),
             ...(product && { product: product.id, intent }),
             taskIds: quote.items.map(task => task.id),
             interest: data.interest.join(", "),
@@ -135,6 +165,7 @@ if (form) {
           }),
         });
         if (!response.ok) throw new Error(response.status);
+        if (hasPlan) for (const item of plan.items) softwareEvent("inquiry_sent", item.id, { intent: "plan", selection: plan.query });
         if (product) softwareEvent("inquiry_sent", product.id, { intent });
       } catch {
         submit.disabled = false;

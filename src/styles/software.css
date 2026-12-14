@@ -383,3 +383,26 @@
   .demo-picker button { padding: 9px 10px; }
 }
 .software-page .svc-pill { color: var(--ink); }
+
+/* Entry points to the software plan builder. */
+.plan-rate { display: block; margin: 0 0 16px; color: #565654; font-size: 14px; }
+.plan-actions { display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: center; }
+.plan-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--ink);
+  color: white;
+  padding: 15px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+.plan-link:hover { opacity: .8; }
+.portfolio-copy .plan-more { color: var(--ink); background: transparent; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
+.portfolio-talk + .portfolio-talk { margin-left: 26px; color: #656563; }
+.software-actions .button { background: var(--surface-soft); border-color: transparent; color: var(--ink); }
+@media (max-width: 760px) {
+  .portfolio-talk + .portfolio-talk { display: block; margin: 16px auto 0; }
+}

@@ -9,7 +9,8 @@ import frGuides from '../content/guides/fr.mjs';
 import enGuides from '../content/guides/en.mjs';
 import {renderGuide, comparisonCsv, updated} from './lib/guide-template.mjs';
 import {products, hosted, liquidArtwork, legacyMailRoutes, productUrl} from '../content/software/catalogue.mjs';
-import {portfolio, softwareFooter, renderSoftware} from './lib/software-template.mjs';
+import {planRoutes} from "../content/software/plans.mjs";
+import {renderPlans, portfolio, softwareFooter, renderSoftware} from './lib/software-template.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = [french, english];
@@ -63,6 +64,8 @@ for (const article of [french, english]) {
   }
 
   await writePage(article.path, renderArticle(article, chrome(article.translations)));
+  await writePage(planRoutes[lang], renderPlans({lang, ...chrome(planRoutes)}));
+  pages.push({path: planRoutes[lang], updated: '2026-12-14'});
   for (const product of hosted) {
     const translations = {en: productUrl(product, 'en'), fr: productUrl(product, 'fr')};
     await writePage(translations[lang], renderSoftware({product, lang, ...chrome(translations)}));
