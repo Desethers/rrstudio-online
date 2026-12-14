@@ -1,6 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import galleryArticles from '../content/articles/guides.fr.mjs';
 import french from '../content/articles/chatgpt-galerie-art.fr.mjs';
 import english from '../content/articles/chatgpt-art-galleries.en.mjs';
 import {renderArticle} from './lib/article-template.mjs';
@@ -13,7 +14,7 @@ import {planRoutes} from "../content/software/plans.mjs";
 import {renderPlans, portfolio, softwareFooter, renderSoftware} from './lib/software-template.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const pages = [french, english];
+const pages = [french, english, ...galleryArticles];
 const sitemapPath = path.join(root, 'public/sitemap.xml');
 let sitemap = await readFile(sitemapPath, 'utf8');
 sitemap = sitemap.replace(/\s*<!-- (?:Insights|ChatGPT article|Guides|Generated):start -->[\s\S]*?<!-- (?:Insights|ChatGPT article|Guides|Generated):end -->/g,'');
@@ -63,7 +64,13 @@ for (const article of [french, english]) {
     return {header: localize(header), footer: localize(footer)};
   }
 
-  await writePage(article.path, renderArticle(article, chrome(article.translations)));
+  const related = fr ? [...article.related, ...galleryArticles.map(g => [g.title + ' ' + g.subtitle, g.path])] : article.related;
+  await writePage(article.path, renderArticle({...article, related}, chrome(article.translations)));
+  if (fr) {
+    for (const guide of galleryArticles) {
+      await writePage(guide.path, renderArticle(guide, chrome({...guide.translations, en: guideRoutes.index.en})));
+    }
+  }
   await writePage(planRoutes[lang], renderPlans({lang, ...chrome(planRoutes)}));
   pages.push({path: planRoutes[lang], updated: '2026-12-14'});
   for (const product of hosted) {
@@ -72,7 +79,7 @@ for (const article of [french, english]) {
     pages.push({path: translations[lang], updated: '2026-12-13'});
   }
   for (const [key, routes] of Object.entries(guideRoutes)) {
-    await writePage(routes[lang], renderGuide({lang, key, guides, chatgpt: article, ...chrome(routes)}));
+    await writePage(routes[lang], renderGuide({lang, key, guides, chatgpt: article, articles: fr ? galleryArticles : [], ...chrome(routes)}));
     pages.push({path: routes[lang], updated});
   }
   await writeFile(path.join(root, `public/samples/gallery-software-${lang}.csv`), comparisonCsv(guides.inventory, lang));

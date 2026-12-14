@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { Contact, Sunrise, GalleryVerticalEnd, MessagesSquare } from "lucide";
 import { liquidArtwork, products, productUrl } from "../../content/software/catalogue.mjs";
-import { offers, planRoutes, money, priceLabel } from "../../content/software/plans.mjs";
+import { offers, planRoutes, money, priceLabel, selection } from "../../content/software/plans.mjs";
 import english from "../../content/software/en.mjs";
 import french from "../../content/software/fr.mjs";
 import { escapeHtml as e } from "./article-template.mjs";
@@ -74,8 +74,20 @@ export function portfolio(lang) {
           <div class="portfolio-copy">
             <h3>${product.logo ? `<img class="portfolio-logo" src="${e(product.logo)}" alt="${e(product.name)}">` : e(product.name)}</h3>
             <p>${e(product[lang])}</p>
-            <span class="plan-rate">${priceLabel(product.id, lang)} · ${fr ? "tarif indicatif" : "estimate"}</span>
-            <div class="plan-actions">${planLink(product, lang, "portfolio_plan")}<a class="plan-more" ${productLink(product, lang, "portfolio")}>${fr ? "Découvrir" : "Explore"} ${e(product.name)}</a></div>
+            <a class="plan-more" ${productLink(product, lang, "portfolio")} target="_blank" rel="noopener"><span>${fr ? "Découvrir" : "Explore"} ${e(product.name)}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="portfolio-pricing">
+              <div class="portfolio-purchase">
+                <div aria-live="polite" aria-atomic="true">
+                  <span data-plan-price="monthly"><strong>${money(selection([product.id]).total,lang)}</strong> / ${fr ? "mois" : "month"}</span>
+                  <span data-plan-price="annual" hidden><strong>${money(selection([product.id],"annual").total,lang)}</strong> / ${fr ? "an" : "year"}</span>
+                </div>
+                <div class="portfolio-cycle" role="group" aria-label="${fr ? "Période de facturation" : "Billing period"}" hidden>
+                  <button type="button" value="monthly" aria-pressed="true">${fr ? "Mensuel" : "Monthly"}</button>
+                  <button type="button" value="annual" aria-pressed="false">${fr ? "Annuel" : "Annual"}</button>
+                </div>
+              </div>
+              ${planLink(product, lang, "portfolio_plan")}
+            </div>
           </div>
           ${product === liquidArtwork ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>`}
         </article>`);
@@ -86,8 +98,6 @@ export function portfolio(lang) {
           ${tabs.join("\n          ")}
         </div>
         ${panels.join("\n        ")}
-        <a class="portfolio-talk" href="${planRoutes[lang]}">${fr ? "Tous les logiciels et tarifs" : "All software and pricing"}</a>
-        <a class="portfolio-talk" data-discuss-products href="${home(lang)}contact/?interest=tools">${fr ? "Parler de vos besoins avec le studio" : "Discuss your needs with the studio"}</a>
       </section>`;
 }
 
@@ -179,18 +189,16 @@ ${footer}
 export function renderPlans({ lang, header, footer }) {
   const fr = lang === "fr";
   const title = fr ? "Composez votre abonnement" : "Build your plan";
-  const lead = fr ? "Choisissez vos logiciels et estimez le budget de votre galerie." : "Choose your software and estimate the cost for your gallery.";
+  const lead = fr ? "Choisissez un ou plusieurs logiciels pour votre galerie." : "Choose one or more applications for your gallery.";
   const rows = offers.map(product => {
     const { id, name, logo, monthly } = product;
-    const addon = id === "assistant";
     return `<section class="plan-item" data-offer="${id}">
         <label class="plan-choice">
           <input type="checkbox" name="software" value="${id}" aria-label="${e(name)}">
           <img src="${logo}" alt="${e(name)}">
-          <span>${addon ? "+" : ""}<span data-amount>${money(monthly,lang)}</span><small data-unit>${fr ? "/mois" : "/mo"}</small></span>
+          <span><span data-amount>${money(monthly,lang)}</span><small data-unit>${fr ? "/mois" : "/mo"}</small></span>
         </label>
         <p>${e(product[lang])}</p>
-${addon ? `        <small>${fr ? "Option du CRM. Sélectionner The Daywork ajoute aussi Collector Name." : "CRM add-on. Selecting The Daywork also adds Collector Name."}</small>` : ""}
         <div class="plan-links">
           <button type="button" aria-expanded="false" aria-controls="preview-${id}" hidden>${fr ? "Aperçu" : "Preview"}</button>
           <a ${productLink(product, lang, "plans")}>${fr ? "Découvrir" : "Explore"} ${e(name)}</a>
@@ -227,19 +235,33 @@ ${header}
   </header>
   <div class="plan-layout">
     <div class="plan-list">
-      <div class="plan-crm">${rows[0]}${rows[1]}</div>
-      ${rows.slice(2).join("\n")}
+      ${rows.join("\n")}
       <a class="plan-jump" href="#summary" hidden>${fr ? "Voir ma sélection" : "View selection"}<span></span></a>
     </div>
     <aside class="plan-summary" id="summary" tabindex="-1">
-      <h2>${fr ? "Votre sélection" : "Your selection"}</h2>
-      <div aria-live="polite" aria-atomic="true">
-        <ul></ul>
-        <p data-empty>${fr ? "Sélectionnez un logiciel pour commencer." : "Select a product to get started."}</p>
-        <div class="plan-total"><span>${fr ? "Total indicatif" : "Estimated total"}</span><strong></strong></div>
+      <div class="service-estimate">
+        <div class="invoice-top">
+          <div><h2 class="invoice-brand">R.R Studio</h2><span>${fr ? "Logiciels pour galeries" : "Gallery software"}</span></div>
+          <div class="invoice-id"><strong>${fr ? "Estimation" : "Estimate"}</strong><span data-date></span></div>
+        </div>
+        <div class="invoice-meta">
+          <div><span>${fr ? "Abonnement" : "Subscription"}</span><strong data-period></strong></div>
+          <div><span>${fr ? "Durée" : "Term"}</span><strong data-term></strong></div>
+        </div>
+        <div class="invoice-table">
+          <div class="invoice-row invoice-row--head">
+            <span>Description</span><span>${fr ? "Tarif mensuel" : "Monthly rate"}</span><span>${fr ? "Montant" : "Amount"}</span>
+          </div>
+          <ul class="invoice-items"></ul>
+          <p class="invoice-empty" data-empty>${fr ? "Sélectionnez un logiciel pour commencer." : "Select a product to get started."}</p>
+        </div>
+        <div class="invoice-totals">
+          <div class="invoice-total plan-total" aria-live="polite" aria-atomic="true"><span>${fr ? "Total indicatif" : "Estimated total"}</span><strong></strong></div>
+        </div>
+        <div class="invoice-footer"><span>${fr ? "Sans engagement" : "No commitment"}</span><strong>${fr ? "Abonnement logiciel" : "Software subscription"}</strong></div>
       </div>
       <a class="plan-link" aria-disabled="true">${fr ? "Demander un devis" : "Request a quote"}</a>
-      <p>${fr ? "Le studio confirme le tarif et les éventuels frais de mise en place par e-mail. Aucun paiement en ligne." : "The studio will confirm pricing and any setup fees by email. No payment is taken online."}</p>
+      <p>${fr ? "Le studio confirme le tarif et les éventuels frais de mise en place par e-mail." : "The studio will confirm pricing and any setup fees by email."}</p>
       <noscript><a href="${home(lang)}contact/?interest=tools">${fr ? "Contacter le studio" : "Contact the studio"}</a></noscript>
     </aside>
   </div>

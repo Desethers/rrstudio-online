@@ -67,6 +67,13 @@
 #panel-assistant { background: #f5eddb; }
 #panel-crm { background: #e8e4ee; }
 #panel-good-artworks { background: #e1ece1; }
+@media (min-width: 960px) {
+  #panel-good-artworks {
+    padding-right: min(4vw, 54px);
+    grid-template-columns: min(61%, max(396px, 37vw)) minmax(0, 1fr);
+  }
+  #panel-good-artworks .portfolio-copy p { max-width: none; }
+}
 #panel-inventory { background: #f5e1d8; }
 .portfolio-panel .software-example {
   background: transparent;
@@ -121,7 +128,8 @@
   width: min(100%, clamp(124px, 3.25em, 220px));
 }
 .portfolio-copy p {
-  margin: 19px 0 30px;
+  margin: 24px 0 10px;
+  max-width: 32ch;
   font-size: clamp(18px, 1.66vw, 27px);
   line-height: 1.38;
   letter-spacing: -.033em;
@@ -143,8 +151,7 @@
   @keyframes portfolio-reveal { from { opacity: 0; transform: translateY(7px); } }
   .portfolio-panel[role="tabpanel"]:not([hidden]) { animation: portfolio-reveal .36s ease-out; }
 }
-.software-more a:hover, .portfolio-talk:hover, .software-name a:hover { text-decoration: underline; text-underline-offset: .21em; }
-.portfolio-talk { display: inline-block; margin-top: 52px; font-size: 16px; }
+.software-more a:hover, .software-name a:hover { text-decoration: underline; text-underline-offset: .21em; }
 .software-example {
   display: grid;
   place-items: center;
@@ -371,9 +378,9 @@
     margin-top: 22px;
   }
   .portfolio-copy h3 { font-size: 31px; }
-  .portfolio-copy p { margin: 12px 0 22px; font-size: 17px; }
+  .portfolio-copy { text-align: left; min-width: 0; }
+  .portfolio-copy p { margin: 20px 0 10px; font-size: 19px; }
   .portfolio-copy a { font-size: 13px; padding: 12px 20px; }
-  .portfolio-talk { margin-top: 24px; }
   .software-lead { font-size: 18px; }
   .software-page .button, .software-page .svc-pill { padding: 12px 15px; font-size: 14px; }
   .software-details { margin-bottom: 44px; grid-template-columns: 1fr; }
@@ -386,7 +393,7 @@
 
 /* Entry points to the software plan builder. */
 .plan-rate { display: block; margin: 0 0 16px; color: #565654; font-size: 14px; }
-.plan-actions { display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: center; }
+
 .plan-link {
   display: inline-flex;
   justify-content: center;
@@ -400,9 +407,51 @@
   line-height: 1.2;
 }
 .plan-link:hover { opacity: .8; }
-.portfolio-copy .plan-more { color: var(--ink); background: transparent; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
-.portfolio-talk + .portfolio-talk { margin-left: 26px; color: #656563; }
-.software-actions .button { background: var(--surface-soft); border-color: transparent; color: var(--ink); }
-@media (max-width: 760px) {
-  .portfolio-talk + .portfolio-talk { display: block; margin: 16px auto 0; }
+.portfolio-copy .plan-more {
+  color: var(--ink);
+  background: transparent;
+  padding: 4px 0;
+  gap: 5px;
+  align-items: center;
+  font-weight: 500;
 }
+.plan-more:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.portfolio-pricing { margin-top: 28px; width: max-content; max-width: 100%; }
+.portfolio-pricing .plan-link { width: 100%; padding: 14px 23px; line-height: 1.4; font-weight: 500; }
+.portfolio-purchase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: #575751;
+  font-size: 15px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.portfolio-purchase strong { color: var(--ink); font-size: 28px; font-weight: 500; letter-spacing: -.055em; }
+.portfolio-cycle:not([hidden]) {
+  display: inline-flex;
+  align-self: stretch;
+  background: #ffffffa6;
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+.portfolio-cycle button {
+  font: inherit;
+  font-size: 12px;
+  min-height: 24px;
+  padding: 0 7px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  cursor: pointer;
+}
+.portfolio-cycle [aria-pressed=true] { background: white; box-shadow: 0 2px 6px #0001; }
+@media (max-width: 760px) {
+  .portfolio-pricing { width: 100%; }
+  .portfolio-purchase strong { font-size: 25px; }
+  .portfolio-purchase { font-size: 14px; }
+}
+.software-actions .button { background: var(--surface-soft); border-color: transparent; color: var(--ink); }

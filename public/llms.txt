@@ -4,7 +4,7 @@
 
 ## Independent software
 
-Collector Name, Liquid Artwork and Good Artworks can be selected individually. The Daywork is an optional add-on for Collector Name. Estimates are indicative and confirmed by the studio.
+Collector Name, The Daywork, Liquid Artwork and Good Artworks can be selected individually or in any combination. Estimates are indicative and confirmed by the studio.
 
 - [Software plans and estimates](https://www.rrstudio.online/software/)
 - [Logiciels et tarifs indicatifs](https://www.rrstudio.online/fr/logiciels/)

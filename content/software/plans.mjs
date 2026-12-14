@@ -9,7 +9,6 @@ export const offers = Object.entries(rates).map(([id, monthly]) => ({
 
 export function selection(ids, period = "monthly") {
   const chosen = new Set(ids);
-  if (chosen.has("assistant")) chosen.add("crm");
   const annual = period === "annual";
   const items = offers.filter(item => chosen.has(item.id)).map(item => ({
     ...item, amount: item.monthly * (annual ? 12 : 1),
@@ -29,9 +28,7 @@ export function money(amount, lang) {
 export function priceLabel(id, lang) {
   const fr = lang === "fr";
   const rate = money(rates[id], lang);
-  return id === "assistant"
-    ? (fr ? "Option Collector Name · +" + rate + "/mois" : "Collector Name add-on · +" + rate + "/month")
-    : rate + (fr ? "/mois" : "/month");
+  return rate + (fr ? "/mois" : "/month");
 }
 
 export function planText(plan, lang) {

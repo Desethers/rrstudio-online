@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Logiciels pour galeries et tarifs — R.R Studio</title>
-  <meta name="description" content="Choisissez vos logiciels et estimez le budget de votre galerie.">
+  <meta name="description" content="Choisissez un ou plusieurs logiciels pour votre galerie.">
   <link rel="canonical" href="https://www.rrstudio.online/fr/logiciels/">
   <link rel="alternate" hreflang="fr" href="https://www.rrstudio.online/fr/logiciels/">
   <link rel="alternate" hreflang="en" href="https://www.rrstudio.online/software/">
@@ -32,7 +32,7 @@
   <header>
     <p class="eyebrow">Logiciels et tarifs</p>
     <h1>Composez votre abonnement</h1>
-    <p>Choisissez vos logiciels et estimez le budget de votre galerie.</p>
+    <p>Choisissez un ou plusieurs logiciels pour votre galerie.</p>
     <noscript><style>.plans .plan-period,.plans input,.plans .plan-summary > :not(noscript){display:none}</style></noscript>
     <div class="plan-period" role="group" aria-label="Période">
       <button type="button" value="monthly" aria-pressed="true">Mensuel</button>
@@ -41,14 +41,13 @@
   </header>
   <div class="plan-layout">
     <div class="plan-list">
-      <div class="plan-crm"><section class="plan-item" data-offer="crm">
+      <section class="plan-item" data-offer="crm">
         <label class="plan-choice">
           <input type="checkbox" name="software" value="crm" aria-label="Collector Name">
           <img src="/logos/collector-name.svg" alt="Collector Name">
           <span><span data-amount>39 €</span><small data-unit>/mois</small></span>
         </label>
         <p>Retrouvez les œuvres présentées à un collectionneur.</p>
-
         <div class="plan-links">
           <button type="button" aria-expanded="false" aria-controls="preview-crm" hidden>Aperçu</button>
           <a href="/fr/logiciels/crm/" data-product="crm" data-placement="plans">Découvrir Collector Name</a>
@@ -67,14 +66,14 @@
     <div><small>11 juin · E-mail</small><p>Elle souhaite recevoir une vue d’installation.</p></div>
   </div>
     </div></div></div></div></div>
-      </section><section class="plan-item" data-offer="assistant">
+      </section>
+<section class="plan-item" data-offer="assistant">
         <label class="plan-choice">
           <input type="checkbox" name="software" value="assistant" aria-label="The Daywork">
           <img src="/logos/the-daywork.svg" alt="The Daywork">
-          <span>+<span data-amount>19 €</span><small data-unit>/mois</small></span>
+          <span><span data-amount>19 €</span><small data-unit>/mois</small></span>
         </label>
         <p>Voyez qui attend une réponse aujourd’hui.</p>
-        <small>Option du CRM. Sélectionner The Daywork ajoute aussi Collector Name.</small>
         <div class="plan-links">
           <button type="button" aria-expanded="false" aria-controls="preview-assistant" hidden>Aperçu</button>
           <a href="/fr/logiciels/assistant/" data-product="assistant" data-placement="plans">Découvrir The Daywork</a>
@@ -93,15 +92,14 @@
   <p class="ps-gos__tabs"><span class="is-on">Aujourd’hui · 1</span><span>Semaine passée</span><span>Collectionneurs</span></p>
  </div>
             </div></div></div></div>
-      </section></div>
-      <section class="plan-item" data-offer="good-artworks">
+      </section>
+<section class="plan-item" data-offer="good-artworks">
         <label class="plan-choice">
           <input type="checkbox" name="software" value="good-artworks" aria-label="Liquid Artwork">
           <img src="/logos/liquid-artwork.svg" alt="Liquid Artwork">
           <span><span data-amount>19 €</span><small data-unit>/mois</small></span>
         </label>
         <p>Intégrez vos fiches d’œuvres dans vos réponses Gmail et vos conversations WhatsApp.</p>
-
         <div class="plan-links">
           <button type="button" aria-expanded="false" aria-controls="preview-good-artworks" hidden>Aperçu</button>
           <a href="https://goodart.works/fr/product/sales-conversations?utm_source=rrstudio&amp;utm_medium=referral&amp;utm_campaign=good-artworks&amp;utm_content=plans_fr" data-product="good-artworks" data-placement="plans">Découvrir Liquid Artwork</a>
@@ -138,7 +136,6 @@
           <span><span data-amount>49 €</span><small data-unit>/mois</small></span>
         </label>
         <p>Vérifiez les disponibilités, les réservations et les ventes.</p>
-
         <div class="plan-links">
           <button type="button" aria-expanded="false" aria-controls="preview-inventory" hidden>Aperçu</button>
           <a href="/fr/logiciels/inventory/" data-product="inventory" data-placement="plans">Découvrir Good Artworks</a>
@@ -168,14 +165,29 @@
       <a class="plan-jump" href="#summary" hidden>Voir ma sélection<span></span></a>
     </div>
     <aside class="plan-summary" id="summary" tabindex="-1">
-      <h2>Votre sélection</h2>
-      <div aria-live="polite" aria-atomic="true">
-        <ul></ul>
-        <p data-empty>Sélectionnez un logiciel pour commencer.</p>
-        <div class="plan-total"><span>Total indicatif</span><strong></strong></div>
+      <div class="service-estimate">
+        <div class="invoice-top">
+          <div><h2 class="invoice-brand">R.R Studio</h2><span>Logiciels pour galeries</span></div>
+          <div class="invoice-id"><strong>Estimation</strong><span data-date></span></div>
+        </div>
+        <div class="invoice-meta">
+          <div><span>Abonnement</span><strong data-period></strong></div>
+          <div><span>Durée</span><strong data-term></strong></div>
+        </div>
+        <div class="invoice-table">
+          <div class="invoice-row invoice-row--head">
+            <span>Description</span><span>Tarif mensuel</span><span>Montant</span>
+          </div>
+          <ul class="invoice-items"></ul>
+          <p class="invoice-empty" data-empty>Sélectionnez un logiciel pour commencer.</p>
+        </div>
+        <div class="invoice-totals">
+          <div class="invoice-total plan-total" aria-live="polite" aria-atomic="true"><span>Total indicatif</span><strong></strong></div>
+        </div>
+        <div class="invoice-footer"><span>Sans engagement</span><strong>Abonnement logiciel</strong></div>
       </div>
       <a class="plan-link" aria-disabled="true">Demander un devis</a>
-      <p>Le studio confirme le tarif et les éventuels frais de mise en place par e-mail. Aucun paiement en ligne.</p>
+      <p>Le studio confirme le tarif et les éventuels frais de mise en place par e-mail.</p>
       <noscript><a href="/fr/contact/?interest=tools">Contacter le studio</a></noscript>
     </aside>
   </div>

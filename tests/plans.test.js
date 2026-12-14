@@ -3,16 +3,16 @@ import assert from "node:assert/strict";
 import { selection, planText } from "../content/software/plans.mjs";
 import contact from "../api/contact.js";
 
-test("Daywork requires the CRM, the other products work independently", () => {
+test("All four products work independently", () => {
   const assistant = selection(["assistant"]);
-  assert.deepEqual(assistant.items.map(item => item.id), ["crm", "assistant"]);
-  assert.equal(assistant.total, 58);
+  assert.deepEqual(assistant.items.map(item => item.id), ["assistant"]);
+  assert.equal(assistant.total, 19);
   assert.equal(selection(["crm", "assistant", "crm"]).total, 58);
   assert.equal(selection(["good-artworks"]).total, 19);
   assert.equal(selection(["inventory"]).total, 49);
   assert.equal(selection(["crm"]).total, 39);
   assert.equal(selection(["unknown"]).total, 0);
-  const all = selection(["assistant", "inventory", "good-artworks"], "annual");
+  const all = selection(["crm", "assistant", "inventory", "good-artworks"], "annual");
   assert.equal(all.total, 126 * 12);
   assert.match(planText(all, "fr"), /Annuel/);
   assert.match(planText(all, "en"), /Annual/);
@@ -30,7 +30,7 @@ test("Software estimates validate the combination and recalculate totals before 
     method: "POST", body: { source: "contact page", email: "test@example.org", gallery: "Demo", language: "fr",
       planIds, period: "annual", total: 1, ...fields },
   }, { setHeader() {}, status(code) { return { json: () => code }; } });
-  for (const invalid of [[], ["assistant"], ["other"], ["crm", "crm"], ["assistant","other"]]) {
+  for (const invalid of [[], ["other"], ["crm", "crm"], ["assistant","other"]]) {
     assert.equal(await submit(invalid), 400);
   }
   assert.equal(await submit(["crm"], {period:"weekly"}), 400);
@@ -41,4 +41,9 @@ test("Software estimates validate the combination and recalculate totals before 
   const message = JSON.parse(send.mock.calls[0].arguments[1].body);
   assert.match(message.subject, /Collector Name, The Daywork/);
   assert.match(message.text, /696 €/);
+  assert.equal(await submit(["assistant"]), 200);
+  const solo = JSON.parse(send.mock.calls[1].arguments[1].body);
+  assert.match(solo.subject, /The Daywork/);
+  assert.doesNotMatch(solo.subject, /Collector Name/);
+  assert.match(solo.text, /228 €/);
 });

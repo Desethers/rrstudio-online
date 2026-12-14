@@ -91,14 +91,14 @@ function articleBody(guide, lang) {
 function library(cards) {
   return `<div class="guide-library">${cards.map(card => `
     <a href="${card.path}">
-      <img src="/mockups/paintings/${covers[card.id]}.jpg" width="600" height="320" alt="">
+      <img src="${card.cover || `/mockups/paintings/${covers[card.id]}.jpg`}" width="600" height="320" alt="">
       <span>${escape(card.category)}</span>
       <h2>${escape(card.title)}</h2>
       <p>${escape(card.description)}</p>
     </a>`).join("\n")}</div>`;
 }
 
-export function renderGuide({ lang, key, guides, chatgpt, header, footer }) {
+export function renderGuide({ lang, key, guides, chatgpt, articles = [], header, footer }) {
   const fr = lang === "fr";
   const guide = guides[key];
   const index = key === "index";
@@ -112,6 +112,12 @@ export function renderGuide({ lang, key, guides, chatgpt, header, footer }) {
     id: "chatgpt", path: chatgpt.path, category: fr ? "Intelligence artificielle" : "Artificial intelligence",
     title: chatgpt.seoTitle, description: chatgpt.description,
   });
+  for (const article of articles) {
+    cards.push({
+      path: article.path, category: article.category, cover: article.cover,
+      title: article.title + " " + article.subtitle, description: article.description,
+    });
+  }
   const image = index ? origin + (fr ? "/images/og-image-fr.png" : "/images/og-image.png")
     : origin + "/mockups/paintings/" + covers[key] + ".jpg";
   const page = {

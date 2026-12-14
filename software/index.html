@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gallery software and pricing — R.R Studio</title>
-  <meta name="description" content="Choose your software and estimate the cost for your gallery.">
+  <meta name="description" content="Choose one or more applications for your gallery.">
   <link rel="canonical" href="https://www.rrstudio.online/software/">
   <link rel="alternate" hreflang="fr" href="https://www.rrstudio.online/fr/logiciels/">
   <link rel="alternate" hreflang="en" href="https://www.rrstudio.online/software/">
@@ -32,7 +32,7 @@
   <header>
     <p class="eyebrow">Software and pricing</p>
     <h1>Build your plan</h1>
-    <p>Choose your software and estimate the cost for your gallery.</p>
+    <p>Choose one or more applications for your gallery.</p>
     <noscript><style>.plans .plan-period,.plans input,.plans .plan-summary > :not(noscript){display:none}</style></noscript>
     <div class="plan-period" role="group" aria-label="Period">
       <button type="button" value="monthly" aria-pressed="true">Monthly</button>
@@ -41,14 +41,13 @@
   </header>
   <div class="plan-layout">
     <div class="plan-list">
-      <div class="plan-crm"><section class="plan-item" data-offer="crm">
+      <section class="plan-item" data-offer="crm">
         <label class="plan-choice">
           <input type="checkbox" name="software" value="crm" aria-label="Collector Name">
           <img src="/logos/collector-name.svg" alt="Collector Name">
           <span><span data-amount>€39</span><small data-unit>/mo</small></span>
         </label>
         <p>See which works you’ve shown a collector.</p>
-
         <div class="plan-links">
           <button type="button" aria-expanded="false" aria-controls="preview-crm" hidden>Preview</button>
           <a href="/software/crm/" data-product="crm" data-placement="plans">Explore Collector Name</a>
@@ -67,14 +66,14 @@
     <div><small>11 June · Email</small><p>She requested an installation view.</p></div>
   </div>
     </div></div></div></div></div>
-      </section><section class="plan-item" data-offer="assistant">
+      </section>
+<section class="plan-item" data-offer="assistant">
         <label class="plan-choice">
           <input type="checkbox" name="software" value="assistant" aria-label="The Daywork">
           <img src="/logos/the-daywork.svg" alt="The Daywork">
-          <span>+<span data-amount>€19</span><small data-unit>/mo</small></span>
+          <span><span data-amount>€19</span><small data-unit>/mo</small></span>
         </label>
         <p>See who’s waiting for a reply today.</p>
-        <small>CRM add-on. Selecting The Daywork also adds Collector Name.</small>
         <div class="plan-links">
           <button type="button" aria-expanded="false" aria-controls="preview-assistant" hidden>Preview</button>
           <a href="/software/assistant/" data-product="assistant" data-placement="plans">Explore The Daywork</a>
@@ -93,15 +92,14 @@
   <p class="ps-gos__tabs"><span class="is-on">Today · 1</span><span>Last week</span><span>Collectors</span></p>
  </div>
             </div></div></div></div>
-      </section></div>
-      <section class="plan-item" data-offer="good-artworks">
+      </section>
+<section class="plan-item" data-offer="good-artworks">
         <label class="plan-choice">
           <input type="checkbox" name="software" value="good-artworks" aria-label="Liquid Artwork">
           <img src="/logos/liquid-artwork.svg" alt="Liquid Artwork">
           <span><span data-amount>€19</span><small data-unit>/mo</small></span>
         </label>
         <p>Add artwork details to a Gmail reply or share them in a WhatsApp conversation.</p>
-
         <div class="plan-links">
           <button type="button" aria-expanded="false" aria-controls="preview-good-artworks" hidden>Preview</button>
           <a href="https://goodart.works/product/sales-conversations?utm_source=rrstudio&amp;utm_medium=referral&amp;utm_campaign=good-artworks&amp;utm_content=plans_en" data-product="good-artworks" data-placement="plans">Explore Liquid Artwork</a>
@@ -138,7 +136,6 @@
           <span><span data-amount>€49</span><small data-unit>/mo</small></span>
         </label>
         <p>Check which works are available, reserved or sold.</p>
-
         <div class="plan-links">
           <button type="button" aria-expanded="false" aria-controls="preview-inventory" hidden>Preview</button>
           <a href="/software/inventory/" data-product="inventory" data-placement="plans">Explore Good Artworks</a>
@@ -168,14 +165,29 @@
       <a class="plan-jump" href="#summary" hidden>View selection<span></span></a>
     </div>
     <aside class="plan-summary" id="summary" tabindex="-1">
-      <h2>Your selection</h2>
-      <div aria-live="polite" aria-atomic="true">
-        <ul></ul>
-        <p data-empty>Select a product to get started.</p>
-        <div class="plan-total"><span>Estimated total</span><strong></strong></div>
+      <div class="service-estimate">
+        <div class="invoice-top">
+          <div><h2 class="invoice-brand">R.R Studio</h2><span>Gallery software</span></div>
+          <div class="invoice-id"><strong>Estimate</strong><span data-date></span></div>
+        </div>
+        <div class="invoice-meta">
+          <div><span>Subscription</span><strong data-period></strong></div>
+          <div><span>Term</span><strong data-term></strong></div>
+        </div>
+        <div class="invoice-table">
+          <div class="invoice-row invoice-row--head">
+            <span>Description</span><span>Monthly rate</span><span>Amount</span>
+          </div>
+          <ul class="invoice-items"></ul>
+          <p class="invoice-empty" data-empty>Select a product to get started.</p>
+        </div>
+        <div class="invoice-totals">
+          <div class="invoice-total plan-total" aria-live="polite" aria-atomic="true"><span>Estimated total</span><strong></strong></div>
+        </div>
+        <div class="invoice-footer"><span>No commitment</span><strong>Software subscription</strong></div>
       </div>
       <a class="plan-link" aria-disabled="true">Request a quote</a>
-      <p>The studio will confirm pricing and any setup fees by email. No payment is taken online.</p>
+      <p>The studio will confirm pricing and any setup fees by email.</p>
       <noscript><a href="/contact/?interest=tools">Contact the studio</a></noscript>
     </aside>
   </div>

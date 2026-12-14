@@ -15,6 +15,10 @@ const periods = page.querySelectorAll(".plan-period button");
 const params = new URLSearchParams(location.search);
 let plan = selection((params.get("plan") || "").split(","), params.get("period"));
 
+summary.querySelector("[data-date]").textContent = new Intl.DateTimeFormat(fr ? "fr-FR" : "en-GB", {
+  day: "numeric", month: "short", year: "numeric",
+}).format(new Date());
+
 function render() {
   const unit = plan.annual ? (fr ? "/an" : "/yr") : (fr ? "/mois" : "/mo");
   periods.forEach(button => button.setAttribute("aria-pressed", (button.value === "annual") === plan.annual));
@@ -25,17 +29,32 @@ function render() {
     row.querySelector("[data-amount]").textContent = money(plan.annual ? offer.monthly * 12 : offer.monthly, lang);
     row.querySelector("[data-unit]").textContent = unit;
   }
+  summary.querySelector("[data-period]").textContent = periods[Number(plan.annual)].textContent;
+  summary.querySelector("[data-term]").textContent = plan.annual
+    ? (fr ? "12 mois" : "12 months") : (fr ? "1 mois" : "1 month");
   summary.querySelector("ul").replaceChildren(...plan.items.map(item => {
     const li = document.createElement("li");
-    const amount = document.createElement("span");
+    li.className = "invoice-row invoice-row--item";
+    const description = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+    const category = document.createElement("small");
+    category.textContent = {
+      inventory: fr ? "Inventaire" : "Inventory",
+      "good-artworks": "Gmail & WhatsApp",
+    }[item.id] || item.tab;
+    description.append(name, category);
+    const rate = document.createElement("span");
+    rate.textContent = money(item.monthly, lang);
+    const amount = document.createElement("strong");
     amount.textContent = money(item.amount, lang);
-    li.append(item.name, amount);
+    li.append(description, rate, amount);
     return li;
   }));
   summary.querySelector("[data-empty]").hidden = !!plan.items.length;
-  summary.querySelector("strong").textContent = money(plan.total, lang) + unit;
+  summary.querySelector(".plan-total strong").textContent = money(plan.total, lang) + unit;
   jump.hidden = !plan.items.length;
-  jump.querySelector("span").textContent = summary.querySelector("strong").textContent;
+  jump.querySelector("span").textContent = summary.querySelector(".plan-total strong").textContent;
   next.setAttribute("aria-disabled", !plan.items.length);
   if (plan.items.length) next.href = (fr ? "/fr/contact/?" : "/contact/?") + plan.query;
   else next.removeAttribute("href");
@@ -50,8 +69,7 @@ function render() {
 
 for (const box of boxes) box.addEventListener("change", () => {
   const ids = boxes.filter(input => input.checked).map(input => input.value);
-  plan = selection(box.value === "crm" && !box.checked ? ids.filter(id => id !== "assistant") : ids,
-    plan.annual ? "annual" : "monthly");
+  plan = selection(ids, plan.annual ? "annual" : "monthly");
   render();
   softwareEvent(box.checked ? "plan_add" : "plan_remove", box.value, { selection: plan.query });
 });
