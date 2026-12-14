@@ -1,14 +1,15 @@
+import guides from '../content/articles/guides.fr.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import french from '../content/articles/chatgpt-galerie-art.fr.mjs';
 import english from '../content/articles/chatgpt-art-galleries.en.mjs';
 import {renderArticle} from './lib/article-template.mjs';
-const root=fileURLToPath(new URL('../',import.meta.url)), articles=[french,english];
+const root=fileURLToPath(new URL('../',import.meta.url)), articles=[{...french,related:[...french.related,...guides.map(g=>[g.title+' '+g.subtitle,g.path])]},english,...guides];
 for(const a of articles) {
   const fr=a.language==='fr';
   const home=await readFile(path.join(root,fr?'fr/index.html':'index.html'),'utf8');
-  const switchLanguage=html=>html.replace(/href="[^"]*" hreflang="(fr|en)"/g,(_,lang)=>`href="${a.translations[lang]}" hreflang="${lang}"`);
+  const switchLanguage=html=>html.replace(/href="[^"]*" hreflang="(fr|en)"/g,(_,lang)=>`href="${a.translations[lang]||'/'}" hreflang="${lang}"`);
   const header=switchLanguage(home.slice(home.indexOf('    <header class="header">'),home.indexOf('    <main')).replace('href="#top"',`href="${fr?'/fr/':'/'}"`));
   const start=home.indexOf('    <footer class="big-footer');
   const footer=switchLanguage(home.slice(start,home.indexOf('    </footer>',start)+13));
@@ -35,4 +36,4 @@ await writeFile(configPath,JSON.stringify(config,null,2)+'\n');
 // Local Vite serves these redirects too. No index or listing remains.
 const redirect=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://www.rrstudio.online${french.path}"><meta http-equiv="refresh" content="0;url=${french.path}"><title>ChatGPT et les galeries d’art.</title><script>location.replace(${JSON.stringify(french.path)}+location.search+location.hash)</script></head><body><a href="${french.path}">ChatGPT et les galeries d’art.</a></body></html>`;
 for(const p of ['insights/index.html','insights/chatgpt-galerie-art/index.html'])await writeFile(path.join(root,p),redirect);
-console.log('Generated the complete French and English article. No article index.');
+console.log('Generated articles and gallery guides.');

@@ -75,6 +75,26 @@
     {
       "source": "/chatgpt-art-galleries",
       "destination": "/chatgpt-art-galleries/index.html"
+    },
+    {
+      "source": "/fr/integration-gmail-whatsapp-galerie-art",
+      "destination": "/fr/integration-gmail-whatsapp-galerie-art/index.html"
+    },
+    {
+      "source": "/fr/whatsapp-business-galerie-art",
+      "destination": "/fr/whatsapp-business-galerie-art/index.html"
+    },
+    {
+      "source": "/fr/connecter-artlogic-outils-galerie",
+      "destination": "/fr/connecter-artlogic-outils-galerie/index.html"
+    },
+    {
+      "source": "/fr/relance-collectionneurs-apres-foire-art",
+      "destination": "/fr/relance-collectionneurs-apres-foire-art/index.html"
+    },
+    {
+      "source": "/fr/crm-galerie-art",
+      "destination": "/fr/crm-galerie-art/index.html"
     }
   ],
   "redirects": [

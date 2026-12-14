@@ -1,3 +1,4 @@
+import guides from './content/articles/guides.fr.mjs';
 import { defineConfig } from "vite";
 import path from "path";
 export default defineConfig({
@@ -27,6 +28,7 @@ export default defineConfig({
         editorialFr0: path.resolve(__dirname, "fr/use-cases/index.html"),
         editorialFr1: path.resolve(__dirname, "fr/what-we-do/index.html"),
         editorialFr2: path.resolve(__dirname, "fr/approach/index.html"),
+        ...Object.fromEntries(guides.map(g => [g.slug, path.join(__dirname, g.path, "index.html")])),
         chatgptFr: path.resolve(__dirname, "fr/chatgpt-galerie-art/index.html"),
         chatgptEn: path.resolve(__dirname, "chatgpt-art-galleries/index.html"),
         // Task category pages (EN + FR).
