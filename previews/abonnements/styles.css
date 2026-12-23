@@ -1,0 +1,99 @@
+.view {container-type:inline-size;background:white;padding-block:42px;color:var(--ink)}
+.mini {aspect-ratio:1360/760}
+.mini .view {min-height:760px}
+.demo {--tint:#f5e1d8;--pad:clamp(24px,5cqw,76px);width:min(92%,1160px);margin:28px auto 0;background:var(--tint);border-radius:28px;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;text-align:left;letter-spacing:-.03em;overflow:hidden;font-size:15px;line-height:1.4}
+.assistant {--tint:#f5eddb}
+.crm {--tint:#e8e4ee}
+.good-artworks {--tint:#e1ece1}
+.copy {padding:44px 0 44px var(--pad);min-width:0}
+.screen {padding:40px 22px;min-width:0}
+.demo .software-example {background:transparent;padding:0;gap:12px;overflow:visible}
+.demo .product-scene {max-width:min(330px,28cqw)}
+.demo .portfolio-logo {display:block;width:min(90%,350px)}
+.inventory .portfolio-logo {width:164px}
+.pitch {font-size:clamp(19px,1.85cqw,24px);line-height:1.33;color:#484844;margin:24px 0 32px;max-width:32ch;letter-spacing:-.037em;text-wrap:pretty}
+.actions,.links,.headline,.demo footer,.entry,.items label {display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.links {margin-top:14px}
+.cost {white-space:nowrap;color:#575751}
+.cost strong {font-size:36px;font-weight:500;letter-spacing:-.055em;color:#111}
+.demo small {font-size:13px;color:#605e58;letter-spacing:-.015em}
+.choose,.details {font-size:14px;font-weight:500;letter-spacing:-.025em}
+.choose {background:#111;color:white;display:inline-block;text-align:center;padding:14px 23px;border-radius:40px}
+.choose:hover {background:#393936}
+.details {text-decoration:underline;text-underline-offset:4px}
+.details:hover {color:#595954}
+.v2 .choose,.v10 .choose,.bill .choose,.demo aside .choose {width:100%}
+.v2 .copy,.v10 .copy {max-width:490px}
+.v2 .links,.v10 .links,.entry,.headline {justify-content:space-between}
+.demo footer {grid-column:1/-1;background:#fafaf8;padding:22px var(--pad)}
+.demo footer .choose,.items label span {margin-left:auto}
+.tag,.bill {background:#ffffffdf;padding:15px 20px;border-radius:16px}
+.headline img.portfolio-logo {max-width:55%}
+.tag .cost strong {font-size:26px}
+.bill {max-width:400px;padding:22px;margin-bottom:16px}
+.bill small {display:block;border-bottom:1px solid #dddcd6;padding-bottom:10px;margin-bottom:14px}
+.entry {margin:8px 0;font-variant-numeric:tabular-nums}
+.sum {border-top:1px solid #ccc;margin:14px 0 18px;font-weight:500}
+.sum .entry {font-size:19px}
+.v6 {display:block;text-align:center}
+.v6 .copy {padding:38px 20px 0}
+.v6 .portfolio-logo,.v6 .pitch {margin-inline:auto}
+.v6 .pitch {max-width:48ch;margin-block:16px 20px}
+.v6 .actions {justify-content:center}
+.v6 small {display:block;margin-top:8px}
+.v6 .screen {padding:24px 0 0;height:250px;overflow:hidden}
+.v6 .software-example {grid-template-columns:minmax(0,1fr)}
+.v6 .product-scene {width:min(100%,420px)}
+.v6 .software-example--channels {display:flex;flex-direction:column-reverse}
+.v7,.v9 {background:white;border:1px solid var(--border-soft)}
+.v7 .screen {grid-area:1/1;background:var(--tint);align-self:stretch;display:grid;align-items:center}
+.v7 .copy {padding-inline:4cqw}
+.v7 .links {margin-bottom:18px}
+.v7 .pitch,.v10 .pitch {margin-bottom:24px}
+.demo.v8 .pitch {margin-bottom:10px}
+.demo.v8 .details {display:inline-flex;align-items:center;gap:5px;padding-block:4px;text-decoration:none}
+.v8 .details:hover span {text-decoration:underline;text-underline-offset:4px}
+.pricing {margin-top:28px;width:max-content;max-width:100%}
+.pricing .choose {width:100%}
+.purchase {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.pricing .cost {line-height:1.15}
+.pricing .cost strong {font-size:28px}
+.cycle {display:inline-flex;align-self:stretch;background:#ffffffa6;border-radius:30px;padding:2px}
+.cycle button {font-size:12px;line-height:1.2;min-height:24px;padding:0 7px;border-radius:24px}
+.cycle [aria-pressed=true] {background:white;box-shadow:0 2px 6px #0001}
+.v8 .details svg {flex:none}
+.v9 {grid-template-columns:1.15fr 1fr .85fr;background:var(--tint)}
+.v9 .copy {padding-left:3cqw}
+.v9 .product-scene {max-width:265px}
+.demo aside {background:white;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:32px;gap:10px}
+.demo aside .choose {margin-top:16px}
+.items {border-block:1px solid #0002;padding:10px 0;margin-bottom:20px}
+.items label {gap:8px;cursor:pointer;margin:12px 0}
+.items input {width:17px;height:17px;accent-color:#111}
+@container (max-width:950px) {
+  .v9 {grid-template-columns:1fr 1fr}
+  .demo aside {grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .demo aside .choose {width:auto;margin:0}
+}
+@container (max-width:740px) {
+  .view .portfolio-tabs {gap:0}
+  .portfolio-tabs button {font-size:clamp(11px,3.35cqw,15px);padding:10px 1.9cqw}
+  .portfolio-tabs svg {display:none}
+  .demo {display:block;max-width:480px;margin-top:15px;border-radius:20px;font-size:14px}
+  .demo .copy,.demo aside,.demo footer {padding:26px 20px}
+  .demo .screen {padding:12px 20px 26px}
+  .v7 .screen {padding-top:24px}
+  .demo .product-scene {max-width:100%}
+  .inventory .portfolio-logo {width:120px}
+  .pitch {margin:20px 0 24px}
+  .actions,.links,.demo footer,.demo aside {gap:14px;justify-content:center}
+  .demo .choose,.demo aside .choose {width:100%}
+  .v1 .links,.v2 .links,.v10 .links {justify-content:center}
+  .headline img.portfolio-logo {max-width:100%}
+  .tag {padding:10px 14px}
+  .demo .cost strong {font-size:28px}
+  .pricing {width:100%}
+  .v8 .cost strong {font-size:25px}
+  .v6 .screen {height:220px}
+}
+@media(max-width:480px){.brandline a{display:none}#current{border:0;padding:0;margin:0}#switch button{min-width:0}}

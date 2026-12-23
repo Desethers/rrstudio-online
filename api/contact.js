@@ -22,7 +22,7 @@ const LABELS = {
     fields: { interest: "Interested in", name: "Name", email: "Email", gallery: "Gallery", website: "Website", message: "Message" },
     introFooter: "Someone left their email in the site footer. Reply to this email to write to them.",
     introStarter: "Someone wants to book a Gallery AI Starter call. Reply with your Cal.com link so they can pick a time.",
-    source: { contact: "Contact page", dialog: "“Let’s talk” on a tool card", footer: "Site footer", partner: "Studio Partner", starter: "Gallery AI Starter card" },
+    source: { contact: "Contact page", dialog: "“Let’s talk” on a tool card", footer: "Site footer", partner: "Studio Membership", starter: "Gallery AI Starter card" },
     footer: "Sent from rrstudio.online",
     reply: "Reply",
   },
@@ -32,7 +32,7 @@ const LABELS = {
     fields: { interest: "Ce qui l’intéresse", name: "Nom", email: "E-mail", gallery: "Galerie", website: "Site web", message: "Message" },
     introFooter: "Quelqu’un a laissé son e-mail dans le pied de page du site. Répondez à cet e-mail pour lui écrire.",
     introStarter: "Quelqu’un veut réserver un appel Gallery AI Starter. Répondez avec votre lien Cal.com pour qu’il choisisse un créneau.",
-    source: { contact: "Page Contact", dialog: "« En parler » sur une carte d’outil", footer: "Pied de page du site", partner: "Studio Partner", starter: "Carte Gallery AI Starter" },
+    source: { contact: "Page Contact", dialog: "« En parler » sur une carte d’outil", footer: "Pied de page du site", partner: "Studio Membership", starter: "Carte Gallery AI Starter" },
     footer: "Envoyé depuis rrstudio.online",
     reply: "Répondre",
   },
@@ -158,7 +158,7 @@ export default async function handler(req, res) {
 
   if (body.planIds !== undefined) {
     const ids = body.planIds;
-    if (data.source !== "contact" || body.product !== undefined || body.taskIds?.length ||
+    if (data.source !== "contact" || body.product !== undefined || (body.intent !== undefined && body.intent !== "trial") || body.taskIds?.length ||
         !Array.isArray(ids) || !ids.length || ids.length > offers.length ||
         !["monthly", "annual"].includes(body.period)) {
       return res.status(400).json({ ok: false, error: "invalid_plan" });
@@ -168,7 +168,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "invalid_plan" });
     }
     data.interest = plan.items.map(item => item.name).join(", ");
-    data.subject = `[plan/${body.period}] ${data.interest} — ${data.gallery}`;
+    data.subject = `[${body.intent || "plan"}/${body.period}] ${data.interest} — ${data.gallery}`;
     data.message = [planText(plan, lang), data.message].filter(Boolean).join("\n\n");
   }
 
@@ -179,7 +179,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "invalid_product" });
     }
     data.interest = product.name + " · " + body.intent;
-    data.subject = `[${product.id}/${body.intent}] ${product.name} — ${data.gallery}`;
+    data.subject = `[${body.product}/${body.intent}] ${product.name} — ${data.gallery}`;
   }
 
   // Rebuild the offer and minimum total from public service IDs, never client prices.
@@ -205,7 +205,7 @@ export default async function handler(req, res) {
   data.subject ||=
     line(body._subject, 150) ||
     (data.source === "partner"
-      ? `Studio Partner — ${data.email}`
+      ? `Studio Membership — ${data.email}`
       : data.source === "starter"
       ? `${lang === "fr" ? "Appel Gallery AI Starter" : "Gallery AI Starter call"} — ${data.email}`
       : data.source === "footer"

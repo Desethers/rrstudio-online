@@ -57,11 +57,12 @@ const COMPONENTS = {
  * has to exist in both. Pages declare their language on <html lang>. */
 const LANG = document.documentElement.lang === "fr" ? "fr" : "en";
 
-/* /tasks (and /fr/tasks) are Vercel rewrites to this same index.html, kept
- * as a clean, hash-free URL for outreach links. Scroll to the tasks section
- * on load instead of relying on a #tasks fragment. */
-if (/^\/(fr\/)?tasks\/?$/.test(location.pathname)) {
-  document.getElementById("tasks")?.scrollIntoView();
+// Preserve bookmarked catalogue and component links after moving tasks off the home page.
+const taskRoute = LANG === "fr" ? "/fr/taches/" : "/tasks/";
+const params = new URLSearchParams(location.search);
+if (!document.querySelector("#task-grid") &&
+    (params.has("add") || ["tasks", "task"].includes(params.get("component")) || location.hash === "#tasks")) {
+  location.replace(taskRoute + location.search + "#tasks");
 }
 
 /* Prices read "€120" in English and "120 €" in French. */
@@ -75,8 +76,6 @@ const UI = {
     preview: (title) => `Preview ${title}`,
     taskCount: (n) => `${n} task${n === 1 ? "" : "s"}`,
     estimated: (total) => `${price(total)} estimated`,
-    exampleTask: "Example task",
-    dateLocale: "en-GB",
   },
   fr: {
     add: "Ajouter",
@@ -85,8 +84,6 @@ const UI = {
     preview: (title) => `Aperçu : ${title}`,
     taskCount: (n) => `${n} tâche${n === 1 ? "" : "s"}`,
     estimated: (total) => `${price(total)} estimés`,
-    exampleTask: "Tâche exemple",
-    dateLocale: "fr-FR",
   },
 };
 
@@ -321,7 +318,7 @@ const requested = entry.searchParams.getAll("add").map(taskId)
   .filter(id => tasks.some(task => task.id === id));
 const [addedFromPage] = requested;
 const selected = new Set(readSelection());
-if (addedFromPage) {
+if (addedFromPage && document.querySelector("#task-grid")) {
   for (const id of requested) selected.add(id);
   entry.searchParams.delete("add");
   history.replaceState(history.state, "", entry);
@@ -330,7 +327,7 @@ if (addedFromPage) {
 const grid = document.querySelector("#task-grid");
 const summary = document.querySelector("#request-summary");
 const modal = document.querySelector("#task-modal");
-const invoiceDate = document.querySelector("#invoice-date");
+
 
 let activeFilter = "all";
 let previewedTask = null;
@@ -341,13 +338,6 @@ let previewedTask = null;
 const carouselQuery = window.matchMedia("(max-width: 640px)");
 let expandedTaskId = null;
 
-if (invoiceDate) {
-  invoiceDate.textContent = new Intl.DateTimeFormat(t.dateLocale, {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(new Date());
-}
 
 /* A task's deliverable drawn as a small stack of its own components, staggered
  * like a large icon (trial: exhibition page; the page's real components, shrunk and staggered). */
@@ -548,23 +538,6 @@ function updateSummary() {
       });
     }
   }
-  updateInvoice(selectedTasks, formattedTotal);
-}
-
-function updateInvoice(selectedTasks, total) {
-  const invoiceItems = document.querySelector("#invoice-items");
-  if (!invoiceItems) return;
-  const displayedTasks = selectedTasks.length ? selectedTasks : [tasks[0]];
-  const displayedTotal = selectedTasks.length ? total : cost(tasks[0], LANG);
-  invoiceItems.innerHTML = displayedTasks
-    .map(
-      (task) =>
-        `<div class="invoice-row invoice-row--item"><div><strong>${task.title}</strong><small>${selectedTasks.length ? task.label : t.exampleTask}</small></div><span>1</span><span>${cost(task, LANG)}</span><strong>${cost(task, LANG)}</strong></div>`,
-    )
-    .join("");
-  document.querySelector("#invoice-subtotal").textContent =
-    displayedTotal;
-  document.querySelector("#invoice-total").textContent = displayedTotal;
 }
 
 const websitePreviewImages = {
@@ -1265,312 +1238,154 @@ function toggleCardPreview(task, card) {
   }
 }
 
-document.querySelector(".task-filters").addEventListener("click", (event) => {
-  const filter = event.target.closest(".filter");
-  if (!filter) return;
-  activeFilter = filter.dataset.filter;
-  document
-    .querySelectorAll(".filter")
-    .forEach((item) => item.classList.toggle("is-active", item === filter));
-  renderTasks();
-});
-taskFeature.addEventListener("click", (event) => {
-  const button = event.target.closest(".task-add");
-  if (!button) return;
-  const { taskId } = button.dataset;
-  selected.has(taskId) ? selected.delete(taskId) : selected.add(taskId);
-  renderTasks();
-  updateSummary();
-});
-grid.addEventListener("click", (event) => {
-  const button = event.target.closest(".task-add");
-  if (!button) {
+if (grid) initCatalogue();
+
+
+createIcons({ icons: { BadgeCheck, BadgeEuro, Plug } });
+
+function initCatalogue() {
+  document.querySelector(".task-filters").addEventListener("click", (event) => {
+    const filter = event.target.closest(".filter");
+    if (!filter) return;
+    activeFilter = filter.dataset.filter;
+    document
+      .querySelectorAll(".filter")
+      .forEach((item) => item.classList.toggle("is-active", item === filter));
+    renderTasks();
+  });
+  taskFeature.addEventListener("click", (event) => {
+    const button = event.target.closest(".task-add");
+    if (!button) return;
+    const { taskId } = button.dataset;
+    selected.has(taskId) ? selected.delete(taskId) : selected.add(taskId);
+    renderTasks();
+    updateSummary();
+  });
+  grid.addEventListener("click", (event) => {
+    const button = event.target.closest(".task-add");
+    if (!button) {
+      const card = event.target.closest(".task-card:not([data-wide])");
+      if (card)
+        toggleCardPreview(
+          tasks.find((task) => task.id === card.dataset.previewId),
+          card,
+        );
+      return;
+    }
+    const { taskId } = button.dataset;
+    selected.has(taskId) ? selected.delete(taskId) : selected.add(taskId);
+    renderTasks();
+    updateSummary();
+  });
+  grid.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
     const card = event.target.closest(".task-card:not([data-wide])");
-    if (card)
-      toggleCardPreview(
-        tasks.find((task) => task.id === card.dataset.previewId),
-        card,
-      );
-    return;
-  }
-  const { taskId } = button.dataset;
-  selected.has(taskId) ? selected.delete(taskId) : selected.add(taskId);
-  renderTasks();
-  updateSummary();
-});
-grid.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter" && event.key !== " ") return;
-  const card = event.target.closest(".task-card:not([data-wide])");
-  if (!card) return;
-  event.preventDefault();
-  toggleCardPreview(
-    tasks.find((task) => task.id === card.dataset.previewId),
-    card,
-  );
-});
-document.addEventListener("click", (event) => {
-  if (!expandedTaskId || event.target.closest(".task-card")) return;
-  collapseExpandedCard();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && expandedTaskId) collapseExpandedCard();
-});
-carouselQuery.addEventListener("change", () => {
-  collapseExpandedCard();
-  renderTasks();
-});
-document
-  .querySelector(".modal-close")
-  .addEventListener("click", () => modal.close());
-document.querySelector("#modal-add").addEventListener("click", () => {
-  selected.has(previewedTask.id)
-    ? selected.delete(previewedTask.id)
-    : selected.add(previewedTask.id);
-  renderTasks();
-  updateSummary();
-  modal.close();
-});
-modal.addEventListener("click", (event) => {
-  if (event.target === modal) modal.close();
-});
-
-
-
-summary.addEventListener("click", event => {
-  const remove = event.target.closest("[data-remove]");
-  if (remove) selected.delete(remove.dataset.remove);
-  else if (event.target.closest("#clear-tasks")) selected.clear();
-  else return;
-  renderTasks();
-  updateSummary();
-});
-
-window.addEventListener("pageshow", event => {
-  if (!event.persisted) return;
-  selected.clear();
-  for (const id of readSelection()) selected.add(id);
-  renderTasks();
-  updateSummary();
-});
-renderTasks();
-updateSummary();
-createIcons({
-  icons: { BadgeCheck, BadgeEuro, Plug },
-});
-
-// Drag the estimate ticket down to collapse it to a peeking strip, or up to reopen it.
-const dragZone = summary.querySelector(".request-summary__drag-zone");
-if (dragZone) {
-  const PEEK = 56;
-  let dragging = false;
-  let startY = 0;
-  let startOffset = 0;
-  let cardHeight = 0;
-  let moved = 0;
-
-  const setCollapsed = (collapsed) =>
-    summary.classList.toggle("is-collapsed", collapsed);
-
-  dragZone.addEventListener("pointerdown", (event) => {
-    dragging = true;
-    moved = 0;
-    startY = event.clientY;
-    cardHeight = summary.getBoundingClientRect().height;
-    startOffset = summary.classList.contains("is-collapsed")
-      ? cardHeight - PEEK
-      : 0;
-    summary.classList.add("is-dragging");
-    dragZone.setPointerCapture(event.pointerId);
+    if (!card) return;
+    event.preventDefault();
+    toggleCardPreview(
+      tasks.find((task) => task.id === card.dataset.previewId),
+      card,
+    );
+  });
+  document.addEventListener("click", (event) => {
+    if (!expandedTaskId || event.target.closest(".task-card")) return;
+    collapseExpandedCard();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && expandedTaskId) collapseExpandedCard();
+  });
+  carouselQuery.addEventListener("change", () => {
+    collapseExpandedCard();
+    renderTasks();
+  });
+  document
+    .querySelector(".modal-close")
+    .addEventListener("click", () => modal.close());
+  document.querySelector("#modal-add").addEventListener("click", () => {
+    selected.has(previewedTask.id)
+      ? selected.delete(previewedTask.id)
+      : selected.add(previewedTask.id);
+    renderTasks();
+    updateSummary();
+    modal.close();
+  });
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) modal.close();
   });
 
-  dragZone.addEventListener("pointermove", (event) => {
-    if (!dragging) return;
-    const delta = event.clientY - startY;
-    moved = Math.abs(delta);
-    const next = Math.min(Math.max(startOffset + delta, 0), cardHeight - PEEK);
-    summary.style.transform = `translate(-50%, ${next}px)`;
+
+
+  summary.addEventListener("click", event => {
+    const remove = event.target.closest("[data-remove]");
+    if (remove) selected.delete(remove.dataset.remove);
+    else if (event.target.closest("#clear-tasks")) selected.clear();
+    else return;
+    renderTasks();
+    updateSummary();
   });
 
-  const endDrag = (event) => {
-    if (!dragging) return;
-    dragging = false;
-    summary.classList.remove("is-dragging");
-    summary.style.transform = "";
-    if (moved < 6) {
-      setCollapsed(!summary.classList.contains("is-collapsed"));
-    } else {
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    selected.clear();
+    for (const id of readSelection()) selected.add(id);
+    renderTasks();
+    updateSummary();
+  });
+  renderTasks();
+  updateSummary();
+
+
+  // Drag the estimate ticket down to collapse it to a peeking strip, or up to reopen it.
+  const dragZone = summary.querySelector(".request-summary__drag-zone");
+  if (dragZone) {
+    const PEEK = 56;
+    let dragging = false;
+    let startY = 0;
+    let startOffset = 0;
+    let cardHeight = 0;
+    let moved = 0;
+
+    const setCollapsed = (collapsed) =>
+      summary.classList.toggle("is-collapsed", collapsed);
+
+    dragZone.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      moved = 0;
+      startY = event.clientY;
+      cardHeight = summary.getBoundingClientRect().height;
+      startOffset = summary.classList.contains("is-collapsed")
+        ? cardHeight - PEEK
+        : 0;
+      summary.classList.add("is-dragging");
+      dragZone.setPointerCapture(event.pointerId);
+    });
+
+    dragZone.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
       const delta = event.clientY - startY;
-      const finalOffset = Math.min(
-        Math.max(startOffset + delta, 0),
-        cardHeight - PEEK,
-      );
-      setCollapsed(finalOffset > (cardHeight - PEEK) / 2);
-    }
-  };
-  dragZone.addEventListener("pointerup", endDrag);
-  dragZone.addEventListener("pointercancel", endDrag);
-}
+      moved = Math.abs(delta);
+      const next = Math.min(Math.max(startOffset + delta, 0), cardHeight - PEEK);
+      summary.style.transform = `translate(-50%, ${next}px)`;
+    });
 
-/* Cycles the hero title's closing word through the audiences the studio
- * serves; the "for the" ahead of it and the full stop after it stay put.
- *
- * The word lives in a horizontally clipped box (.hero-rotator__mask) whose
- * width springs to the next word's measured width, so a longer word is
- * unveiled left to right and a shorter one has its box close in on it. The
- * word crossfades under that clip rather than being cut, and the exchange
- * happens at the bottom of the fade, while the box is already moving.
- *
- * The spring and the fade are both CSS transitions, so the browser runs them
- * off the main thread and stops them outright in a background tab.
- *
- * The rotator is aria-hidden and the first word is duplicated in a
- * visually-hidden span, so assistive tech reads one stable heading. */
-const heroRotator = document.querySelector("#hero-rotator");
-if (heroRotator) {
-  const HERO_WORDS = {
-    en: ["the art world"],
-    fr: ["du monde de l\u2019art"],
-  };
-  const words = HERO_WORDS[LANG];
-  if (words.length === 1) heroRotator.classList.add('hero-rotator--static');
-  const mask = heroRotator.querySelector(".hero-rotator__mask");
-  const measure = heroRotator.querySelector(".hero-rotator__measure");
-  const word = heroRotator.querySelector(".hero-rotator__word");
-  const FADE_OUT_MS = 160;
-  const SPRING_MS = 620;
-
-  /* Width of a word at the heading's current (fluid) font size. */
-  const widthOf = (text) => {
-    measure.textContent = text;
-    return measure.getBoundingClientRect().width;
-  };
-
-  if (
-    mask &&
-    measure &&
-    word &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    const heading = heroRotator.closest("h1");
-    const content = heading?.closest(".hero__content");
-    const lines = heading?.querySelectorAll(".hero-line");
-    const firstLine = lines?.[0]?.textContent.replace(/\s+/g, " ").trim();
-    const prefix = lines?.[1]?.querySelector(".hero-line__l")?.textContent.trim();
-
-    /* Fit the longest complete line before locking the two authored lines.
-     * Measuring every word avoids a wrap midway through the width spring. */
-    const fitHeading = () => {
-      if (!heading || !content || !firstLine || !prefix) return;
-      heading.style.fontSize = "";
-      const baseSize = parseFloat(getComputedStyle(heading).fontSize);
-      const widestLine = Math.max(
-        widthOf(firstLine),
-        ...words.map((entry) => widthOf(`${prefix} ${entry}.`)),
-      );
-      const available = content.clientWidth - 8;
-      if (available > 0 && widestLine > available) {
-        heading.style.fontSize = `${(baseSize * available) / widestLine}px`;
+    const endDrag = (event) => {
+      if (!dragging) return;
+      dragging = false;
+      summary.classList.remove("is-dragging");
+      summary.style.transform = "";
+      if (moved < 6) {
+        setCollapsed(!summary.classList.contains("is-collapsed"));
+      } else {
+        const delta = event.clientY - startY;
+        const finalOffset = Math.min(
+          Math.max(startOffset + delta, 0),
+          cardHeight - PEEK,
+        );
+        setCollapsed(finalOffset > (cardHeight - PEEK) / 2);
       }
-      heading.classList.add("hero-title--fixed-lines");
     };
-
-    fitHeading();
-    let index = 0;
-    let swapTimer;
-    let fadeTimer;
-    /* The box's target width, tracked here rather than read back from the
-     * DOM: a mid-transition measurement would report where the animation has
-     * got to, not where it is headed, and the direction of the next move is
-     * decided from it. */
-    let pinned = 0;
-    /* Snap, never animate: this runs on load and on resize, where a visible
-     * width change would read as the heading collapsing. Any cycle in flight
-     * is abandoned first, so a late webfont or a resize cannot land halfway
-     * through an exchange. */
-    const pin = () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(swapTimer);
-      fitHeading();
-      word.textContent = words[index];
-      word.classList.remove("is-swapping");
-      pinned = widthOf(words[index]);
-      mask.style.transition = "none";
-      mask.style.width = words.length === 1 ? 'max-content' : `${pinned}px`;
-      void mask.offsetWidth;
-      mask.style.transition = "";
-    };
-    const start = () => {
-      pin();
-      /* fonts.ready can resolve a beat before the face is actually applied to
-       * the heading — the box would then hold the fallback's wider metrics.
-       * One cheap re-measure, well before the first exchange, settles it. */
-      setTimeout(pin, 300);
-      if (words.length > 1) startCycle();
-    };
-    /* Wait for the webfont before starting the cycle: fallback metrics can
-     * give the box a different width. Until the box holds a real length,
-     * its width is "auto", which a CSS transition cannot animate from. */
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(start);
-    } else {
-      start();
-    }
-
-    function startCycle() {
-      setInterval(() => {
-        const next = (index + 1) % words.length;
-        const target = widthOf(words[next]);
-        const current = pinned;
-        index = next;
-        pinned = target;
-        clearTimeout(fadeTimer);
-        clearTimeout(swapTimer);
-
-        /* A CSS transition needs a length at both ends: while the box is
-         * still at its automatic width the move is skipped outright and the
-         * exchange jumps. Stamping the current width with the transition off
-         * first guarantees every move actually animates. */
-        const from = (px) => {
-          mask.style.transition = "none";
-          mask.style.width = `${px}px`;
-          void mask.offsetWidth;
-          mask.style.transition = "";
-        };
-
-        const exchange = () => {
-          word.textContent = words[next];
-          if (target >= current) from(current);
-          mask.style.width = `${target}px`;
-          word.classList.remove("is-swapping");
-        };
-
-        if (target >= current) {
-          // Longer: exchange under the fade, then let the widening box unveil
-          // the new word from the left.
-          word.classList.add("is-swapping");
-          swapTimer = setTimeout(exchange, FADE_OUT_MS);
-        } else {
-          // Shorter: narrow first, cropping the outgoing word, and exchange
-          // only once the box has arrived. Swapping up front would leave the
-          // short word floating in a box that is still wide, opening a gap
-          // between it and the full stop that follows.
-          from(current);
-          mask.style.width = `${target}px`;
-          fadeTimer = setTimeout(
-            () => word.classList.add("is-swapping"),
-            SPRING_MS - FADE_OUT_MS,
-          );
-          swapTimer = setTimeout(exchange, SPRING_MS);
-        }
-      }, 3400);
-
-      /* The heading's font size is fluid, so a resize changes every width. */
-      let resizeTimer;
-      window.addEventListener("resize", () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(pin, 150);
-      });
-    }
+    dragZone.addEventListener("pointerup", endDrag);
+    dragZone.addEventListener("pointercancel", endDrag);
   }
 }
 
@@ -1803,6 +1618,9 @@ if (heroInvoice) {
   const flap = document.createElement("div");
   flap.className = "fold-flap";
   flap.innerHTML = '<div class="fold-flap__front"></div><div class="fold-flap__back"></div>';
+  const front = sheet.querySelector(".gallery-front");
+  if (front) flap.lastElementChild.append(front.cloneNode(true));
+  flap.setAttribute("aria-hidden", "true");
   heroInvoice.append(sheet, flap);
   heroInvoice.dataset.fold = "";
 
@@ -1986,344 +1804,5 @@ document.querySelector('.filter[data-component-default]')?.click();
     form.hidden = true;
     done.hidden = false;
     done.focus();
-  });
-})();
-
-/* A quiet, fanned preview keeps the task catalogue secondary until requested. */
-(() => {
-  const section = document.querySelector('#tasks');
-  const taskGrid = section?.querySelector('#task-grid');
-  const filters = section?.querySelector('.task-filters');
-  if (!section || !taskGrid || !filters || document.documentElement.dataset.component) return;
-
-  const fan = document.createElement('div');
-  fan.className = 'task-fan';
-  fan.setAttribute('aria-label', LANG === 'fr' ? 'Exemples de tâches' : 'Example tasks');
-  const foldedCardStyles = new WeakMap();
-  const cards = [...taskGrid.querySelectorAll('.task-card:not(.task-card--wide)')];
-  ["publish-exhibition", "import-artworks", "art-fair", "seo-check"].forEach((id, position) => {
-    const card = cards.find(node => node.dataset.previewId === id)?.cloneNode(true);
-    if (!card) return;
-    card.style.setProperty('--fan-index', position);
-    const jitter = (range) => (Math.random() * 2 - 1) * range;
-    card.style.setProperty('--stack-x-desktop', `${(position - 1.5) * 186 + jitter(3)}px`);
-    card.style.setProperty('--stack-x-mobile', `${(position - 1.5) * 32 + jitter(1)}px`);
-    card.style.setProperty('--stack-y', `${(position - 1.5) ** 2 * 8 + [0, -4, 3, -2][position] + jitter(1)}px`);
-    card.style.setProperty('--stack-angle', `${(position - 1.5) * 1.6 + jitter(.25)}deg`);
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
-    card.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
-    foldedCardStyles.set(card, card.style.cssText);
-    card.addEventListener('pointerleave', () => card.classList.remove('is-stack-resting'));
-    fan.append(card);
-  });
-
-  const syncFanSelection = () => {
-    fan.querySelectorAll('.task-add').forEach(button => {
-      const isSelected = selected.has(button.dataset.taskId);
-      button.classList.toggle('is-selected', isSelected);
-      button.setAttribute('aria-pressed', String(isSelected));
-      button.textContent = isSelected ? t.added : t.add;
-    });
-  };
-  let expandedFanCard = null;
-  const reducedFanMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const closeFanCard = (animate = true) => {
-    if (!expandedFanCard) return;
-    const card = expandedFanCard;
-    Flip.killFlipsOf(card, true);
-    const focused = document.activeElement;
-    // A mouse click must not leave the collapsed card in its keyboard lift state.
-    if (card.contains(focused) && !focused.matches(':focus-visible')) focused.blur();
-    const state = animate && !reducedFanMotion() ? Flip.getState(card) : null;
-    expandedFanCard = null;
-    card.querySelector('.task-fan-close')?.remove();
-    collapseCard(card);
-    card.classList.remove('is-fan-expanded');
-    card.classList.add('is-stack-resting');
-    fan.classList.remove('has-expanded-card');
-    const restoreFoldedStyle = () => { card.style.cssText = foldedCardStyles.get(card); };
-    restoreFoldedStyle();
-    if (state) Flip.from(state, {
-      duration: .5, ease: 'power3.inOut', scale: false,
-      onComplete: restoreFoldedStyle,
-    });
-  };
-  const openFanCard = card => {
-    if (card === expandedFanCard) return closeFanCard();
-    const task = tasks.find(item => item.id === card.dataset.previewId);
-    if (!task) return;
-    closeFanCard(false);
-    Flip.killFlipsOf(card, true);
-    card.classList.remove('is-stack-resting');
-    const state = reducedFanMotion() ? null : Flip.getState(card);
-    expandedFanCard = card;
-    card.classList.add('is-expanded', 'is-fan-expanded');
-    card.setAttribute('aria-expanded', 'true');
-    fan.classList.add('has-expanded-card');
-    const media = card.querySelector('.task-card__media');
-    media.innerHTML = previewMarkup(task);
-    prepareMorph(task, media);
-    const works = media.querySelector('.ar-works');
-    if (works) {
-      works.classList.remove('ex-slot');
-      works.removeAttribute('data-slot');
-      [...works.querySelectorAll('img')].forEach((image, index) => {
-        const slot = document.createElement('span');
-        slot.className = 'ex-slot';
-        slot.dataset.slot = `work${index + 1}`;
-        image.width = 420;
-        image.height = 302;
-        image.before(slot);
-        slot.append(image);
-      });
-    }
-    scalePreviewToPane(media);
-    const page = media.querySelector('[data-morph]');
-    const hasMorph = Boolean(page && card.querySelector('.task-glyph'));
-    if (hasMorph && state) page.classList.add('is-morph');
-    const close = document.createElement('button');
-    close.type = 'button';
-    close.className = 'task-fan-close';
-    close.setAttribute('aria-label', LANG === 'fr' ? 'Replier la carte' : 'Close card');
-    close.textContent = '×';
-    card.append(close);
-    const imagesReady = Promise.all([...media.querySelectorAll('img')].map(image => image.decode().catch(() => {})));
-    const finish = async () => {
-      await imagesReady;
-      if (expandedFanCard !== card || media.querySelector('[data-morph]') !== page) return;
-      scalePreviewToPane(media);
-      if (hasMorph && state) morphGlyph(card);
-    };
-    if (state) Flip.from(state, { duration: .6, ease: 'power3.inOut', scale: false, onComplete: finish });
-    else finish();
-  };
-  document.addEventListener('click', event => {
-    if (expandedFanCard && !event.target.closest('.task-fan')) closeFanCard();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeFanCard();
-  });
-  window.addEventListener('resize', () => {
-    if (expandedFanCard) scalePreviewToPane(expandedFanCard.querySelector('.task-card__media'));
-  });
-  fan.addEventListener('keydown', event => {
-    if (event.target.closest('button') || !['Enter', ' '].includes(event.key)) return;
-    const card = event.target.closest('.task-card');
-    if (!card) return;
-    event.preventDefault();
-    setExpanded(true, true, true);
-  });
-  fan.addEventListener('click', event => {
-    if (event.target.closest('.task-fan-close')) { closeFanCard(); return; }
-    if (event.target.closest('.task-card__media')) return;
-    const button = event.target.closest('.task-add');
-    if (!button) {
-      /* A click on a stacked card unfolds the whole catalogue instead of opening that card. */
-      if (event.target.closest('.task-card')) setExpanded(true, true, true);
-      return;
-    }
-    const taskId = button.dataset.taskId;
-    selected.has(taskId) ? selected.delete(taskId) : selected.add(taskId);
-    renderTasks();
-    updateSummary();
-    syncFanSelection();
-  });
-
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'task-catalogue-toggle';
-  toggle.setAttribute('aria-expanded', 'false');
-  toggle.setAttribute('aria-controls', 'task-catalogue');
-  const label = document.createElement('span');
-  const icon = document.createElement('span');
-  icon.setAttribute('aria-hidden', 'true');
-  icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
-  toggle.append(label, icon);
-
-  const catalogue = document.createElement('div');
-  catalogue.className = 'task-catalogue';
-  catalogue.id = 'task-catalogue';
-  filters.before(fan, catalogue, toggle);
-  catalogue.append(filters, taskGrid, taskFeature);
-  catalogue.hidden = true;
-  section.classList.add('tasks--foldable');
-
-  let catalogueTransition = null;
-  /* Unfold: the fan fades and folds away while the catalogue opens in height and its cards rise
-   * in one after the other. Fold is the same movement reversed. No element is scaled, so text
-   * and previews never distort. */
-  const setExpanded = (expanded, animate = false, fromFan = false) => {
-    const changed = catalogue.hidden === expanded;
-    catalogueTransition?.progress(1);
-    const clearOrder = () => taskGrid.querySelectorAll('.task-card').forEach(c => { c.style.order = ''; });
-    closeFanCard(false);
-    syncFanSelection();
-    const gridCards = [...taskGrid.querySelectorAll('.task-card')];
-    const shouldAnimate = animate && changed && !reducedFanMotion();
-    toggle.setAttribute('aria-expanded', String(expanded));
-    label.textContent = LANG === 'fr'
-      ? (expanded ? 'Replier les tâches' : 'Voir toutes les tâches')
-      : (expanded ? 'Close tasks' : 'Explore all tasks');
-    if (!shouldAnimate) {
-      if (!expanded) clearOrder();
-      catalogue.hidden = !expanded;
-      fan.hidden = expanded;
-      return;
-    }
-
-    section.classList.add('is-unfolding');
-    toggle.disabled = true;
-
-    /* Two beats. 1) The stacked cards line up: each one travels from its place in the stack to the
-     * first row of the catalogue (they take the first slots). 2) The remaining cards then drop in
-     * one after the other from above and settle with a little weight. */
-    if (expanded && fromFan) {
-      const origins = new Map();
-      let rank = 0;
-      fan.querySelectorAll('.task-card').forEach(c => {
-        const r = c.getBoundingClientRect();
-        if (r.width) origins.set(c.dataset.previewId, { r, rot: gsap.getProperty(c, 'rotation') || 0, rank: rank++ });
-      });
-      gridCards.forEach(card => {
-        const o = origins.get(card.dataset.previewId);
-        if (o) card.style.order = String(o.rank - origins.size);
-      });
-      catalogue.hidden = false;
-      fan.hidden = true;
-      const lined = gridCards.filter(c => origins.has(c.dataset.previewId));
-      const dropped = gridCards.filter(c => !origins.has(c.dataset.previewId));
-      gsap.set(filters, { opacity: 0, y: 18 });
-      gsap.set(dropped, { opacity: 0, y: 22 });
-      lined.forEach((card, i) => {
-        const from = origins.get(card.dataset.previewId);
-        const g = card.getBoundingClientRect();
-        gsap.set(card, {
-          x: from.r.left + from.r.width / 2 - (g.left + g.width / 2),
-          y: from.r.top + from.r.height / 2 - (g.top + g.height / 2),
-          scale: from.r.width / g.width,
-          rotation: from.rot,
-          zIndex: 10 + i,
-          transformOrigin: '50% 50%'
-        });
-      });
-      const tlFan = gsap.timeline({
-        onComplete: () => {
-          /* clearProps 'all' wipes the inline style, so the stack cards' order is put back after it. */
-          const orders = gridCards.map(c => c.style.order);
-          gsap.set([fan, catalogue, filters, ...gridCards], { clearProps: 'all' });
-          gridCards.forEach((c, i) => { c.style.order = orders[i]; });
-          section.classList.remove('is-unfolding');
-          toggle.disabled = false;
-          catalogueTransition = null;
-        }
-      });
-      tlFan.to(lined, { x: 0, y: 0, scale: 1, rotation: 0, duration: 1.1, stagger: .06, ease: 'power2.inOut' }, 0)
-        .to(filters, { opacity: 1, y: 0, duration: .6, ease: 'power2.out' }, .8)
-        .to(dropped, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'power2.out' }, .95);
-      catalogueTransition = tlFan;
-      return;
-    }
-
-    /* Closing mirrors the opening. 1) The other cards fade out and sink slightly, last first.
-     * 2) The stack's cards glide back from the grid to their places and tilts in the stack, while the
-     * catalogue shrinks to the stack's height so the content below follows without a jump. */
-    if (!expanded) {
-      const page = el => { const r = el.getBoundingClientRect(); return { left: r.left + scrollX, top: r.top + scrollY, width: r.width, height: r.height }; };
-      const now = new Map(gridCards.map(c => [c, page(c)]));
-      const afterNow = page(toggle).top;
-      // Peek at the closed layout to know where every stack card ends up.
-      catalogue.hidden = true;
-      fan.hidden = false;
-      const targets = new Map();
-      fan.querySelectorAll('.task-card').forEach(c => {
-        const r = page(c);
-        if (r.width) targets.set(c.dataset.previewId, { r, rot: gsap.getProperty(c, 'rotation') || 0 });
-      });
-      const afterClosed = page(toggle).top;
-      fan.hidden = true;
-      catalogue.hidden = false;
-
-      const lined = gridCards.filter(c => targets.has(c.dataset.previewId));
-      const faded = gridCards.filter(c => !targets.has(c.dataset.previewId));
-      const catalogueHeight = catalogue.offsetHeight;
-      gsap.set(catalogue, { height: catalogueHeight, overflow: 'visible' });
-      lined.forEach((c, i) => gsap.set(c, { zIndex: 10 + i, transformOrigin: '50% 50%' }));
-
-      const tlClose = gsap.timeline({
-        onComplete: () => {
-          catalogue.hidden = true;
-          fan.hidden = false;
-          gsap.set([fan, catalogue, filters, ...gridCards], { clearProps: 'all' });
-          clearOrder();
-          section.classList.remove('is-unfolding');
-          toggle.disabled = false;
-          catalogueTransition = null;
-        }
-      });
-      tlClose.to(faded, { opacity: 0, y: 22, duration: .6, stagger: { each: .06, from: 'end' }, ease: 'power2.in' }, 0)
-        .to(filters, { opacity: 0, y: 18, duration: .45, ease: 'power2.in' }, .1)
-        .to(catalogue, { height: Math.max(0, catalogueHeight + afterClosed - afterNow), duration: 1.1, ease: 'power2.inOut' }, .45);
-      [...lined].reverse().forEach((c, i) => {
-        const to = targets.get(c.dataset.previewId).r;
-        const from = now.get(c);
-        tlClose.to(c, {
-          x: to.left + to.width / 2 - (from.left + from.width / 2),
-          y: to.top + to.height / 2 - (from.top + from.height / 2),
-          scale: to.width / from.width,
-          rotation: targets.get(c.dataset.previewId).rot,
-          duration: 1.1,
-          ease: 'power2.inOut'
-        }, .45 + i * .06);
-      });
-      catalogueTransition = tlClose;
-      return;
-    }
-
-    const cleanup = () => {
-      catalogue.hidden = !expanded;
-      fan.hidden = expanded;
-      gsap.set([fan, catalogue, filters, ...gridCards], { clearProps: 'all' });
-      section.classList.remove('is-unfolding');
-      toggle.disabled = false;
-      catalogueTransition = null;
-    };
-    const tl = gsap.timeline({ onComplete: cleanup });
-    const spacing = () => {
-      const cs = getComputedStyle(fan);
-      return { height: fan.offsetHeight, marginTop: parseFloat(cs.marginTop), marginBottom: parseFloat(cs.marginBottom) };
-    };
-    const fanBox = spacing();
-    gsap.set(fan, { overflow: 'hidden' });
-    if (expanded) {
-      catalogue.hidden = false;
-      gsap.set(catalogue, { height: 0, overflow: 'hidden' });
-      gsap.set([filters, ...gridCards], { opacity: 0, y: 26 });
-      tl.to(fan, { opacity: 0, y: -16, duration: .45, ease: 'power2.out' }, 0)
-        .to(fan, { height: 0, marginTop: 0, marginBottom: 0, duration: 1, ease: 'power3.inOut' }, .08)
-        .to(catalogue, { height: 'auto', duration: 1, ease: 'power3.inOut' }, .08)
-        .to(filters, { opacity: 1, y: 0, duration: .5, ease: 'power2.out' }, .4)
-        .to(gridCards, { opacity: 1, y: 0, duration: .8, stagger: .06, ease: 'power3.out' }, .45);
-    } else {
-      fan.hidden = false;
-      const open = spacing();
-      gsap.set(fan, { height: 0, marginTop: 0, marginBottom: 0, opacity: 0, y: 16, overflow: 'hidden' });
-      gsap.set(catalogue, { height: catalogue.offsetHeight, overflow: 'hidden' });
-      fan.style.height = '0px';
-      const target = fanBox.height ? fanBox : open;
-      tl.to(gridCards, { opacity: 0, y: 18, duration: .35, stagger: { each: .02, from: 'end' }, ease: 'power2.in' }, 0)
-        .to(filters, { opacity: 0, duration: .25 }, 0)
-        .to(catalogue, { height: 0, duration: .9, ease: 'power3.inOut' }, .25)
-        .to(fan, { height: target.height || 450, marginTop: target.marginTop, marginBottom: target.marginBottom, duration: .9, ease: 'power3.inOut' }, .25)
-        .to(fan, { opacity: 1, y: 0, duration: .55, ease: 'power2.out' }, .6);
-    }
-    catalogueTransition = tl;
-  };
-  const arrivingAtTasks = location.hash === "#tasks" || /^\/(fr\/)?tasks\/?$/.test(location.pathname);
-  setExpanded(arrivingAtTasks || Boolean(addedFromPage));
-  toggle.addEventListener('click', () => setExpanded(catalogue.hidden, true, true));
-  filters.addEventListener('click', () => setExpanded(true));
-  document.addEventListener('click', event => {
-    if (event.target.closest('a[href="#tasks"], a[href="/#tasks"], a[href="/fr/#tasks"]')) setExpanded(true);
   });
 })();

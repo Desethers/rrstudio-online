@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Ordre des sections · R.R Studio</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0;color:#171715;font:15px/1.45 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+    button,select {font:inherit;letter-spacing:inherit;background:none;border:0;color:inherit;cursor:pointer}
+    button:focus-visible,select:focus-visible {outline:2px solid #185b9b;outline-offset:2px}
+    [hidden] {display:none!important}
+    header {display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;border-bottom:1px solid #ecece9;padding:12px 3.5vw}
+    strong {font-weight:600;letter-spacing:-.055em;font-size:19px}
+    header span {border-left:1px solid #ddd;margin-left:14px;padding-left:14px;color:#686862;font-size:13px}
+    main {width:min(94%,1460px);margin:clamp(35px,5vh,80px) auto}
+    h1 {margin:0;font-weight:400;font-size:clamp(30px,3.8vw,60px);letter-spacing:-.055em;line-height:1.12;text-wrap:balance}
+    .lead {color:#686862;margin:12px 0 34px}
+    #board {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.9vw,36px)}
+    article {min-width:0;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:14px;align-content:start;border-top:1px solid #ccc;padding-top:16px}
+    article.recommended {border-top:2px solid #267049;padding-top:15px}
+    .choice {display:flex;justify-content:space-between;gap:8px;align-items:center}
+    h2 {margin:0;font-weight:500;line-height:1.22;font-size:clamp(20px,1.55vw,25px);letter-spacing:-.045em}
+    .choice small {color:#196643;font-size:12px}
+    article p {margin:0;line-height:1.45;font-size:14px;color:#565653;text-wrap:pretty}
+    .open, #back {border:1px solid #d6d6d3;border-radius:26px;font-size:13px;padding:10px 17px;font-weight:500;justify-self:start}
+    .open:hover,#back:hover {background:#f0f0ee}
+    .recommended .open {background:#171715;color:white;border-color:#171715}
+    .recommended .open:hover {background:#383833}
+    .sections {display:grid;gap:5px;align-self:start;margin-top:8px}
+    .sections button {background:#f5f5f3;text-align:left;padding:10px 14px;font-size:14px;font-weight:500;border-radius:9px;min-height:42px}
+    .sections button:hover {box-shadow:inset 0 0 0 1px #9999}
+    .sections .needs {background:#ece6f6}
+    .sections .products {background:#deede1}
+    .sections .services {background:#f6e5d9}
+    .sections .partner {background:#e2ebf5}
+    .sections .studio {background:#f8efd9}
+    #viewer {height:100dvh;display:flex;flex-direction:column}
+    #viewer header {justify-content:start;padding:9px 2vw}
+    select {font-size:14px;font-weight:500;padding:9px;background:#f4f4f2;border-radius:13px;min-width:0}
+    #jump {margin-left:auto}
+    iframe {border:0;width:100%;flex:1}
+    @media(max-width:1140px) {#board{grid-template-columns:1fr 1fr;row-gap:38px}}
+    @media(max-width:650px) {
+      main {width:92%}
+      header span {font-size:12px}
+      .choice {flex-direction:column;align-items:start;gap:4px;justify-content:start}
+      h2 {font-size:18px}
+      .lead {font-size:14px}
+      article p {font-size:13px}
+      .sections button {padding:9px;font-size:13px}
+      #viewer header {gap:6px;min-height:54px}
+      #back,select {padding:8px;font-size:12px}
+      #jump {max-width:35vw}
+    }
+  </style>
+</head>
+<body>
+  <div id="comparison">
+    <header><div><strong>R.R Studio</strong><span>Page d’accueil</span></div></header>
+    <main>
+      <h1>Quelle section après le titre ?</h1>
+      <p class="lead">Choisis un parcours ou clique sur une section pour la voir dans la page.</p>
+      <div id="board"></div>
+    </main>
+  </div>
+  <div id="viewer" hidden>
+    <header>
+      <button id="back">Comparer</button>
+      <select id="version" aria-label="Parcours"></select>
+      <select id="jump" aria-label="Aller à la section"></select>
+    </header>
+    <iframe title="Aperçu de la page d’accueil" src="/fr/"></iframe>
+  </div>
+  <script type="module">
+    import previous from "./previous.html?raw";
+    const sections = {
+      hero: ["Titre et promesse", "main > .hero"],
+      needs: ["Les trois besoins", ".studio-process"],
+      products: ["Logiciels", "#products"],
+      services: ["Prestations et tarifs", "#tasks"],
+      partner: ["Studio Partner", "#ways"],
+      studio: ["Le studio", "#studio"],
+      quote: ["Citation Art Basel", "main > .quote"],
+      faq: ["Questions", "main > .faq"],
+      cta: ["Invitation à écrire", "main > .footer-cta"],
+      footer: ["Contact et pied de page", "footer.big-footer"],
+    };
+    const paths = {
+      actuel: {
+        title: "Avant",
+        reason: "Les trois besoins arrivent après les offres. Deux cartes ramènent le visiteur vers des sections déjà parcourues.",
+        order: ["hero","products","services","partner","studio","needs","quote","faq","cta","footer"]
+      },
+      a: {
+        title: "A · Besoins",
+        reason: "Les trois cartes aident à choisir entre logiciel, tâche et intégration. Les logiciels viennent ensuite, puis les prestations et le suivi technique.",
+        order: ["hero","needs","products","services","partner","studio","faq","footer"]
+      },
+      b: {
+        title: "B · Logiciels",
+        reason: "Les quatre logiciels ouvrent la page juste après le titre. Les trois cartes orientent ensuite la galerie selon ses besoins.",
+        order: ["hero","products","needs","studio","services","partner","faq","footer"]
+      },
+      c: {
+        title: "C · Prestations",
+        reason: "La galerie peut chiffrer une tâche puis envisager un suivi technique. Les logiciels passent au second plan.",
+        order: ["hero","services","partner","products","studio","faq","footer"]
+      },
+      d: {
+        title: "D · Raphaël",
+        reason: "Un portrait et deux phrases présentent la personne qui conçoit les logiciels et accompagne la galerie. Les trois besoins suivent juste après.",
+        order: ["hero","studio","needs","products","services","partner","faq","footer"]
+      }
+    };
+    const board = document.querySelector("#board");
+    const viewer = document.querySelector("#viewer");
+    const comparison = document.querySelector("#comparison");
+    const frame = document.querySelector("iframe");
+    const version = document.querySelector("#version");
+    const jump = document.querySelector("#jump");
+    const nodes = {};
+    let selected;
+    let previousY = 0;
+    for (const [id,path] of Object.entries(paths)) {
+      version.add(new Option(path.title,id));
+      const article = document.createElement("article");
+      article.classList.toggle("recommended",id==="d");
+      article.innerHTML = '<div class="choice"><h2></h2></div><p></p><button class="open">Voir la page</button><div class="sections"></div>';
+      article.querySelector("h2").textContent=path.title;
+      if(id==="d") article.querySelector(".choice").insertAdjacentHTML("beforeend","<small>Actuel</small>");
+      article.querySelector("p").textContent=path.reason;
+      article.querySelector(".open").onclick=()=>openPath(id,"hero");
+      for(const key of path.order){
+        const button=document.createElement("button");
+        button.className=key;
+        button.textContent=sections[key][0];
+        button.onclick=()=>openPath(id,key);
+        article.querySelector(".sections").append(button);
+      }
+      board.append(article);
+    }
+    function openPath(id,section){
+      if(!comparison.hidden) previousY=window.scrollY;
+      if(location.hash==="#"+id+"/"+section) scrollToSection(section);
+      else location.hash=id+"/"+section;
+    }
+    function scrollToSection(key) {
+      if(!nodes.hero) return;
+      if(key==="hero") frame.contentWindow.scrollTo({top:0,behavior:"instant"});
+      else nodes[key].scrollIntoView({behavior:"instant",block:"start"});
+    }
+    function draw(){
+      const [id,key] = location.hash.slice(1).split("/");
+      const path=Object.hasOwn(paths,id) && paths[id];
+      if (!path){
+        viewer.hidden=true;
+        comparison.hidden=false;
+        selected=null;
+        window.scrollTo(0,previousY);
+        return;
+      }
+      selected=id;
+      comparison.hidden=true;
+      viewer.hidden=false;
+      version.value=id;
+      jump.replaceChildren(...path.order.map(name=>new Option(sections[name][0],name)));
+      jump.value=path.order.includes(key)?key:"hero";
+      if(!nodes.hero) return;
+      const main=nodes.hero.parentNode;
+      for(const [name,node] of Object.entries(nodes)){
+        if(name!=="footer") node.hidden=!path.order.includes(name);
+      }
+      for(const name of path.order) if(name!=="footer") main.append(nodes[name]);
+      const cards=nodes.needs.querySelector(".studio-options");
+      nodes.studio.classList.toggle("personal",id==="d");
+      const first=id==="a"||id==="d"?"#products":"#tasks";
+      cards.prepend(cards.querySelector('a[href="'+first+'"]').closest("article"));
+      frame.contentWindow.dispatchEvent(new Event("resize"));
+      const target=jump.value;
+      requestAnimationFrame(()=>scrollToSection(target));
+    }
+    function setup(){
+      const doc=frame.contentDocument;
+      if(doc?.readyState!=="complete" || !doc.querySelector("main > .hero") || nodes.hero?.ownerDocument===doc) return;
+      doc.querySelector("main").insertAdjacentHTML("beforeend",previous);
+      for(const [key,[,selector]] of Object.entries(sections)) nodes[key]=doc.querySelector(selector);
+      const style=doc.createElement("style");
+      style.textContent="main > section[hidden]{display:none!important}";
+      doc.head.append(style);
+      for(const a of doc.links) {
+        if(!a.hash || a.pathname!=="/fr/") {a.target="_blank";a.rel="noopener";}
+      }
+      frame.contentWindow.addEventListener("scroll",()=>{
+        if(!selected) return;
+        const order=paths[selected].order;
+        const current=order.findLast(name=>nodes[name].getBoundingClientRect().top<=frame.clientHeight*.35);
+        if(current) jump.value=current;
+      },{passive:true});
+      draw();
+    }
+    document.querySelector("#back").onclick=()=>location.hash="comparatif";
+    version.onchange=()=>openPath(version.value,"hero");
+    jump.onchange=()=>openPath(version.value,jump.value);
+    window.addEventListener("hashchange",draw);
+    frame.addEventListener("load",setup);
+    draw();
+    setup();
+  </script>
+</body>
+</html>

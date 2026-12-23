@@ -463,3 +463,84 @@
   .portfolio-purchase { font-size: 14px; }
 }
 .software-actions .button { background: var(--surface-soft); border-color: transparent; color: var(--ink); }
+
+.launch-note {
+  margin: 18px auto 28px;
+  max-width: 54ch;
+  color: #575751;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+#software-promo-title { margin-bottom: 16px; }
+.membership, .studio-services-grid {
+  max-width: 1290px;
+  padding: var(--section-half-gap) clamp(24px, 4vw, 70px);
+  margin-inline: auto;
+  letter-spacing: -.025em;
+}
+.membership-card {
+  background: var(--ink);
+  color: white;
+  border-radius: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: clamp(32px, 4.5vw, 64px);
+  gap: 38px clamp(38px, 7vw, 100px);
+}
+.membership-card .eyebrow { color: #bbb; text-align: left; margin: 0 0 20px; }
+#membership-title { color: white; text-wrap: balance; line-height: 1.14; margin: 0; text-align: left; }
+.membership-lead { margin: 18px 0 28px; color: #ccc; font-size: 18px; line-height: 1.5; max-width: 39ch; }
+.membership-rate { color: #ccc; font-size: 15px; margin-bottom: 16px; }
+.membership-card .plan-link { background: white; color: var(--ink); font-weight: 500; }
+.membership-card ul { list-style: none; padding: 0; margin: 0; }
+.membership-card li { display: flex; align-items: center; gap: 16px; }
+.membership-card li { padding: 15px 0; }
+.membership-card li:first-child { padding-top: 0; }
+.membership-card li:last-child { padding-bottom: 0; }
+.membership-card li + li { border-top: 1px solid #ffffff26; }
+.service-mark { flex: 0 0 58px; display: flex; align-items: center; justify-content: center; }
+.service-mark img { width: 32px; height: 32px; background: white; padding: 6px; border-radius: 9px; }
+.service-mark img + img { margin-left: -5px; transform: translateY(5px); box-shadow: 0 0 0 2px var(--ink); }
+.service-mark .support-photo { padding: 0; object-fit: cover; }
+.service-mark svg { box-sizing: border-box; width: 36px; height: 36px; padding: 7px; background: white; color: var(--ink); border-radius: 10px; }
+.service-mark .support-photo { width: 40px; height: 40px; border-radius: 50%; }
+.membership-card li strong { font-size: 17px; font-weight: 500; }
+.membership-card li p { margin-top: 4px; font-size: 15px; line-height: 1.4; color: #bbb; }
+.studio-services-grid > .eyebrow { margin-bottom: 14px; text-align: center; }
+.studio-services-grid > div { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.studio-services-grid a {
+  padding: clamp(26px, 3vw, 44px);
+  border-radius: 22px;
+  background: var(--surface-warm);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.studio-services-grid a:hover { background: var(--surface-soft); }
+.studio-services-grid a > span { color: #666; font-size: 14px; }
+.studio-services-grid h3 { margin: 14px 0; font-size: var(--type-display-20); font-weight: 500; }
+.studio-services-grid a p { font-size: 17px; color: #555; line-height: 1.5; margin: 0 0 28px; max-width: 44ch; }
+.studio-services-grid strong { margin-top: auto; font-size: 15px; font-weight: 500; }
+.studio-services-grid a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.price-directory { max-width: 960px; text-align: center; }
+.rate-row { border-top: 1px solid var(--border); padding: 32px 0; text-align: left; display: grid; grid-template-columns: 1fr 110px auto; align-items: center; gap: 32px; }
+.rate-row img { display: block; height: 42px; max-width: 200px; object-fit: contain; object-position: left; }
+.rate-row p, .rate-row span, .membership-invite span { display: block; color: #575751; line-height: 1.5; margin-top: 10px; max-width: 42ch; }
+.rate-row strong, .membership-invite strong { font-size: 20px; font-weight: 500; }
+.membership-invite { display: block; background: var(--ink); color: white; padding: 32px; border-radius: 22px; }
+.membership-invite span { color: #ccc; margin-inline: auto; }
+@media (max-width: 800px) {
+  .membership-card, .studio-services-grid > div { grid-template-columns: 1fr; }
+  .membership-card { padding: 32px 24px; gap: 32px; border-radius: 22px; }
+  .membership-lead { font-size: 17px; }
+  .rate-row { grid-template-columns: 1fr auto; gap: 20px 12px; }
+  .rate-row > div:first-child { grid-column: 1/-1; }
+  .rate-row .plan-link { padding-inline: 16px; }
+  .price-directory { padding: 60px 20px; }
+}
+@media (max-width: 760px) {
+  .membership, .studio-services-grid { padding-inline: 0; }
+}

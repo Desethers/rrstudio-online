@@ -1,22 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/tasks/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/fr/tasks/",
-      "destination": "/fr/index.html"
-    },
-    {
-      "source": "/tasks",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/fr/tasks",
-      "destination": "/fr/index.html"
-    },
-    {
       "source": "/art-gallery-websites",
       "destination": "/art-gallery-websites/index.html"
     },
@@ -159,9 +143,47 @@
     {
       "source": "/fr/crm-galerie-art",
       "destination": "/fr/crm-galerie-art/index.html"
+    },
+    {
+      "source": "/tasks",
+      "destination": "/tasks/index.html"
+    },
+    {
+      "source": "/fr/taches",
+      "destination": "/fr/taches/index.html"
     }
   ],
   "redirects": [
+    {
+      "source": "/fr/tasks",
+      "destination": "/fr/taches/",
+      "permanent": false
+    },
+    {
+      "source": "/fr/tasks/",
+      "destination": "/fr/taches/",
+      "permanent": false
+    },
+    {
+      "source": "/custom-software",
+      "destination": "/#membership",
+      "permanent": false
+    },
+    {
+      "source": "/custom-software/",
+      "destination": "/#membership",
+      "permanent": false
+    },
+    {
+      "source": "/fr/logiciel-sur-mesure",
+      "destination": "/fr/#membership",
+      "permanent": false
+    },
+    {
+      "source": "/fr/logiciel-sur-mesure/",
+      "destination": "/fr/#membership",
+      "permanent": false
+    },
     {
       "source": "/insights",
       "destination": "/fr/chatgpt-galerie-art/",

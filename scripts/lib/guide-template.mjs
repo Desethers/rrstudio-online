@@ -32,7 +32,7 @@ function calculator(lang) {
     return `<label><input type="checkbox" name="add" value="${id}"${initial.includes(id) ? " checked" : ""}>
       <span>${escape(task.title)}</span><span>${cost(task, lang)}</span></label>`;
   });
-  return `<form action="${fr ? "/fr/" : "/"}#tasks" method="get">
+  return `<form action="${fr ? "/fr/taches/" : "/tasks/"}#tasks" method="get">
   <fieldset class="guide-estimate" disabled>
     <legend class="visually-hidden">${fr ? "Prestations web" : "Website services"}</legend>
     ${rows.join("\n")}

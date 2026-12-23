@@ -17,22 +17,16 @@ function schema(html, type, items, page) {
     const data = JSON.parse(body);
     if (data["@type"] !== type) return tag;
     found = true;
-    const home = type === "ProfessionalService";
-    if (home) {
-      data["@id"] = organization;
-      delete data.priceRange; // Custom projects have no upper price bound.
-    } else data.provider["@id"] = organization;
+    data.provider["@id"] = organization;
     const offers = data.hasOfferCatalog;
-    const partner = offers.itemListElement.find(offer => offer.url?.endsWith("#website-offer"));
     offers.itemListElement = items.map(task => ({
       "@type": "Offer",
       ...task.from ? {
         priceSpecification: { "@type": "PriceSpecification", minPrice: String(task.price), priceCurrency: "EUR" },
       } : { price: String(task.price), priceCurrency: "EUR" },
-      url: origin + page + "#" + (home ? "tasks" : task.anchor),
+      url: origin + page + "#" + task.anchor,
       itemOffered: { "@type": "Service", name: task.title, description: task.description },
     }));
-    if (partner) offers.itemListElement.push(partner);
     return tag.replace(body, "\n" + JSON.stringify(data, null, 2).replaceAll("<", "\\u003c") + "\n    ");
   });
   if (!found) throw new Error("Missing offer schema on " + page);
@@ -42,6 +36,7 @@ function schema(html, type, items, page) {
 for (const lang of ["en", "fr"]) {
   const fr = lang === "fr";
   const home = fr ? "/fr/" : "/";
+  const directory = fr ? "/fr/taches/" : "/tasks/";
   const tasks = catalogue(lang);
   const featured = tasks.filter(task => !task.linked);
   const pageFile = page => new URL(".." + page + "index.html", import.meta.url);
@@ -65,7 +60,7 @@ for (const lang of ["en", "fr"]) {
         return `<li class="cat-task" id="${anchor}">
             <div class="cat-task__text"><h3>${title}</h3><p>${escape(task.description)}</p>${scope}</div>
             <p class="cat-task__price">${cost(task, lang)}</p>
-            <a class="cat-task__add" href="${home}?add=${id}#tasks" aria-label="${label} · ${title}">${label} <span aria-hidden="true">→</span></a>
+            <a class="cat-task__add" href="${directory}?add=${id}#tasks" aria-label="${label} · ${title}">${label} <span aria-hidden="true">→</span></a>
           </li>`;
       },
     );
@@ -74,10 +69,10 @@ for (const lang of ["en", "fr"]) {
   }
   if (seen.size !== tasks.length) throw new Error("Missing service in " + lang + " price list");
 
-  const file = pageFile(home);
+  const file = pageFile(directory);
   let html = readFileSync(file, "utf8");
   const grid = /(<div class="task-grid" id="task-grid" aria-live="polite">)[\s\S]*?(\n        <\/div>)/;
-  if (!grid.test(html)) throw new Error("Missing home grid");
+  if (!grid.test(html)) throw new Error("Missing task grid");
   const cards = featured.map(task => `          <article class="task-card" data-preview-id="${task.id}">
             <p class="task-category">${escape(task.label)}</p>
             <h3>${escape(task.title)}</h3>
@@ -86,7 +81,5 @@ for (const lang of ["en", "fr"]) {
             <a class="task-add" href="${home}contact/?interest=tasks&amp;tasks=${task.id}">${fr ? "Demander un devis" : "Request an estimate"}</a>
           </article>`).join("\n");
   html = html.replace(grid, (_, start, end) => start + "\n" + cards + end);
-  html = html.replace(/(<span data-price="([^"]+)">)[^<]*/g, (_, tag, id) =>
-    tag + cost(tasks.find(task => task.id === id), lang));
-  writeFileSync(file, schema(html, "ProfessionalService", featured, home));
+  writeFileSync(file, schema(html, "Service", featured.map(item => ({ ...item, anchor: "tasks" })), directory));
 }

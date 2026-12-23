@@ -4,10 +4,13 @@
 
 ## Independent software
 
-Collector Name, The Daywork, Liquid Artwork and Good Artworks can be selected individually or in any combination. Estimates are indicative and confirmed by the studio.
+Collector Name, The Daywork, Liquid Artwork and Good Artworks are available separately with a 14-day trial on request. Studio Membership covers website maintenance, integrations, AI setup and monthly technical support. Initial setup and monthly fees are quoted separately. No R.R Studio software subscription is required. New websites and redesigns are quoted separately.
+
+- [One-off tasks](https://www.rrstudio.online/tasks/)
+- [Prestations à la carte](https://www.rrstudio.online/fr/taches/)
 
 - [Software plans and estimates](https://www.rrstudio.online/software/)
-- [Logiciels et tarifs indicatifs](https://www.rrstudio.online/fr/logiciels/)
+- [Logiciels et tarifs de lancement](https://www.rrstudio.online/fr/logiciels/)
 
 - [The Daywork — daily collector follow-ups](https://www.rrstudio.online/software/assistant/)
 - [The Daywork — demandes à traiter](https://www.rrstudio.online/fr/logiciels/assistant/)
@@ -40,8 +43,8 @@ Contact: studio@rrstudio.online
 - [Artwork inventory migration](https://www.rrstudio.online/art-inventory-migration/)
 - [Migration d’inventaire](https://www.rrstudio.online/fr/migration-inventaire-art/)
 - [Digital support for art advisors](https://www.rrstudio.online/art-advisor-websites/)
-- [Studio Partner and gallery tools](https://www.rrstudio.online/)
-- [Studio Partner et outils pour galeries](https://www.rrstudio.online/fr/)
+- [Studio Membership](https://www.rrstudio.online/#membership)
+- [Studio Membership pour galeries](https://www.rrstudio.online/fr/#membership)
 
 ## Practical guides
 

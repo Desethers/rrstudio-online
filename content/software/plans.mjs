@@ -1,8 +1,10 @@
 import { products } from "./catalogue.mjs";
 
 export const planRoutes = { fr: "/fr/logiciels/", en: "/software/" };
-// Indicative monthly amounts in euros. Annual estimates use twelve months.
-const rates = { crm: 39, assistant: 19, "good-artworks": 19, inventory: 49 };
+export const annualMonthsBilled = 10;
+export const legacyPersonalRoutes = { fr: "/fr/logiciel-sur-mesure/", en: "/custom-software/" };
+export const taskRoutes = { fr: "/fr/taches/", en: "/tasks/" };
+const rates = { crm: 29, assistant: 9, "good-artworks": 19, inventory: 39 };
 export const offers = Object.entries(rates).map(([id, monthly]) => ({
   ...products.find(product => product.id === id), monthly,
 }));
@@ -11,7 +13,7 @@ export function selection(ids, period = "monthly") {
   const chosen = new Set(ids);
   const annual = period === "annual";
   const items = offers.filter(item => chosen.has(item.id)).map(item => ({
-    ...item, amount: item.monthly * (annual ? 12 : 1),
+    ...item, amount: item.monthly * (annual ? annualMonthsBilled : 1),
   }));
   const total = items.reduce((sum, item) => sum + item.amount, 0);
   const query = new URLSearchParams({
@@ -35,7 +37,7 @@ export function planText(plan, lang) {
   const fr = lang === "fr";
   const period = plan.annual ? (fr ? "Annuel" : "Annual") : (fr ? "Mensuel" : "Monthly");
   return [
-    ...plan.items.map(item => item.name + " · " + money(item.amount, lang)),
+    ...plan.items.map(item => item.name + (item.id === "good-artworks" ? " (Gmail & WhatsApp)" : "") + " · " + money(item.amount, lang)),
     (fr ? "Total indicatif" : "Estimated total") + " · " + period + " · " + money(plan.total, lang),
   ].join("\n");
 }

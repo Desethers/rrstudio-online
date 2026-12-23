@@ -124,3 +124,37 @@ test("Software requests reach the studio tagged by product and intent, separate 
     }
   }
 });
+
+for (const lang of ["fr", "en"]) {
+  test(`${lang} separates self-service products, membership and one-off work`, () => {
+    const root = lang === "fr" ? "/fr/" : "/";
+    const tasks = lang === "fr" ? "/fr/taches/" : "/tasks/";
+    const website = lang === "fr" ? "/fr/creation-site-galerie-art/" : "/art-gallery-websites/";
+    const home = read(root + "index.html");
+    const main = home.split("<main")[1].split("</main>")[0];
+    const membership = main.split('id="membership"')[1].split("</section>")[0];
+    assert.ok(main.indexOf('id="products"') < main.indexOf('id="membership"'));
+    assert.ok(main.indexOf('id="membership"') < main.indexOf('id="services"'));
+    assert.doesNotMatch(main, /task-grid|Studio Partner|Personal Software|partner-chat|custom-link/);
+    assert.match(membership, /Claude.*ChatGPT/);
+    assert.match(membership, /Gmail.*WhatsApp/);
+    assert.doesNotMatch(membership, /249|four products|quatre logiciels/);
+    assert.ok(membership.includes(root + "contact/?interest=membership"));
+    for (const product of products) {
+      assert.ok(!membership.includes(product.name));
+      assert.ok(main.includes(root + "contact/?plan=" + product.id + "&amp;intent=trial"));
+    }
+    for (const route of [tasks, website]) {
+      assert.ok(sitemap.includes(route));
+      assert.ok(main.includes('href="' + route + '"'));
+    }
+    assert.ok(read(tasks + "index.html").includes('id="task-grid"'));
+    assert.ok(read(website + "index.html").includes("contact/?interest=website"));
+    for (const url of sitemap.filter(url => url.startsWith("/fr/") === (lang === "fr"))) {
+      const header = read(url + "index.html").split("</header>")[0];
+      for (const href of [root + "#membership", tasks, website, root + "contact/"]) {
+        assert.equal(header.split('href="' + href + '"').length - 1, 2, url + " → " + href);
+      }
+    }
+  });
+}

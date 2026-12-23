@@ -1,13 +1,13 @@
 import { readFileSync } from "node:fs";
-import { Contact, Sunrise, GalleryVerticalEnd, MessagesSquare } from "lucide";
+import { Contact, Sunrise, GalleryVerticalEnd, MessagesSquare, Wrench } from "lucide";
 import { liquidArtwork, products, productUrl } from "../../content/software/catalogue.mjs";
-import { offers, planRoutes, money, priceLabel, selection } from "../../content/software/plans.mjs";
+import { planRoutes, money, priceLabel, selection } from "../../content/software/plans.mjs";
 import english from "../../content/software/en.mjs";
 import french from "../../content/software/fr.mjs";
 import { escapeHtml as e } from "./article-template.mjs";
 
 const origin = "https://www.rrstudio.online";
-const icons = { contact: Contact, sunrise: Sunrise, "gallery-vertical-end": GalleryVerticalEnd, "messages-square": MessagesSquare };
+const icons = { wrench: Wrench, contact: Contact, sunrise: Sunrise, "gallery-vertical-end": GalleryVerticalEnd, "messages-square": MessagesSquare };
 const home = lang => lang === "fr" ? "/fr/" : "/";
 function icon(product) {
   const shapes = icons[product.icon].map(([tag, attrs]) => {
@@ -44,7 +44,7 @@ export function productLink(product, lang, placement) {
 }
 
 export function softwareFooter(lang) {
-  return products.map(product => `<a ${productLink(product, lang, "footer")}>${e(product.name)}</a>`).join("\n            ");
+  return `<a href="${planRoutes[lang]}">${lang === "fr" ? "Tous les tarifs" : "All prices"}</a>\n            ` + products.map(product => `<a ${productLink(product, lang, "footer")}>${e(product.name)}</a>`).join("\n            ");
 }
 
 function liquidArtworkExample(lang) {
@@ -59,9 +59,9 @@ function liquidArtworkExample(lang) {
           </div>`;
 }
 
-function planLink(product, lang, placement) {
-  const label = lang === "fr" ? "Composer mon abonnement" : "Build my plan";
-  return `<a class="plan-link" href="${planRoutes[lang]}?plan=${product.id}" data-product="${product.id}" data-placement="${placement}">${label}</a>`;
+function trialLink(product, lang, placement) {
+  const label = lang === "fr" ? "Essayer gratuitement" : "Try for free";
+  return `<a class="plan-link" href="${home(lang)}contact/?plan=${product.id}&amp;intent=trial" data-inquiry="trial" data-product="${product.id}" data-placement="${placement}">${label}</a>`;
 }
 
 export function portfolio(lang) {
@@ -73,7 +73,7 @@ export function portfolio(lang) {
   const panels = products.map(product => `<article id="panel-${product.id}" class="portfolio-panel">
           <div class="portfolio-copy">
             <h3>${product.logo ? `<img class="portfolio-logo" src="${e(product.logo)}" alt="${e(product.name)}">` : e(product.name)}</h3>
-            <p>${fr && product === liquidArtwork
+            <p>${fr && product.id === liquidArtwork.id
               ? e(product.fr).replace(/réponses .+$/, '<span class="portfolio-line">$&</span>')
               : e(product[lang])}</p>
             <a class="plan-more" ${productLink(product, lang, "portfolio")} target="_blank" rel="noopener"><span>${fr ? "Découvrir" : "Explore"} ${e(product.name)}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -88,14 +88,16 @@ export function portfolio(lang) {
                   <button type="button" value="annual" aria-pressed="false">${fr ? "Annuel" : "Annual"}</button>
                 </div>
               </div>
-              ${planLink(product, lang, "portfolio_plan")}
+              ${trialLink(product, lang, "portfolio_trial")}
+              <small>${fr ? "14 jours sans carte bancaire" : "14 days, no card required"}</small>
             </div>
           </div>
-          ${product === liquidArtwork ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>`}
+          ${product.id === liquidArtwork.id ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>`}
         </article>`);
   return `<section class="portfolio" id="products" aria-labelledby="software-promo-title">
         <p class="eyebrow">${fr ? "Logiciels" : "Software"}</p>
-        <h2 id="software-promo-title">${fr ? "Des logiciels à la carte pour les galeries d’art." : "Choose the software your gallery needs."}</h2>
+        <h2 id="software-promo-title">${fr ? "Un logiciel pour un besoin précis" : "One tool for the task at hand"}</h2>
+        <p class="launch-note">${fr ? "Chaque logiciel est disponible séparément. Deux mois offerts en paiement annuel." : "Each product is available separately. Get two months free with annual billing."}</p>
         <div class="portfolio-tabs" role="tablist" aria-labelledby="software-promo-title" hidden>
           ${tabs.join("\n          ")}
         </div>
@@ -156,8 +158,8 @@ ${header}
       <h1>${e(data.headline)}</h1>
       <p class="software-lead">${e(data.intro)}</p>
       <noscript><a class="svc-pill" href="${demoByEmail}">${demo}</a></noscript>
-      <span class="plan-rate">${priceLabel(product.id, lang)} · ${fr ? "tarif indicatif" : "estimate"}</span>
-      <div class="software-actions">${planLink(product, lang, "product_plan")}${cta("demo", demo)}</div>
+      <span class="plan-rate">${priceLabel(product.id, lang)} · ${fr ? "par galerie · 14 jours d’essai sans carte" : "per gallery · 14 days free, no card required"}</span>
+      <div class="software-actions">${trialLink(product, lang, "product_trial")}${cta("demo", demo)}</div>
     </header>
     <div class="software-demo">
       <div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>
@@ -176,7 +178,7 @@ ${header}
     <h2>${e(data.question)}</h2>
     <p>${e(data.answer)}</p>
     <h2 id="pricing">${fr ? "Tarif ·" : "Pricing for"} ${name}</h2>
-    <div><p>${priceLabel(product.id, lang)} · ${fr ? "tarif indicatif" : "estimate"}</p><p>${e(data.price)}</p>${cta("price", pricing)}
+    <div><p>${priceLabel(product.id, lang)} · ${fr ? "par galerie · 14 jours d’essai sans carte" : "per gallery · 14 days free, no card required"}</p><p>${e(data.price)}</p>${cta("price", pricing)}
       <noscript><a class="svc-pill" href="mailto:studio@rrstudio.online?subject=${encodeURIComponent(product.name + " — " + pricing)}">studio@rrstudio.online</a></noscript>
     </div>
   </section>
@@ -190,30 +192,25 @@ ${footer}
 
 export function renderPlans({ lang, header, footer }) {
   const fr = lang === "fr";
-  const title = fr ? "Composez votre abonnement" : "Build your plan";
-  const lead = fr ? "Choisissez un ou plusieurs logiciels pour votre galerie." : "Choose one or more applications for your gallery.";
-  const rows = offers.map(product => {
-    const { id, name, logo, monthly } = product;
-    return `<section class="plan-item" data-offer="${id}">
-        <label class="plan-choice">
-          <input type="checkbox" name="software" value="${id}" aria-label="${e(name)}">
-          <img src="${logo}" alt="${e(name)}">
-          <span><span data-amount>${money(monthly,lang)}</span><small data-unit>${fr ? "/mois" : "/mo"}</small></span>
-        </label>
-        <p>${e(product[lang])}</p>
-        <div class="plan-links">
-          <button type="button" aria-expanded="false" aria-controls="preview-${id}" hidden>${fr ? "Aperçu" : "Preview"}</button>
-          <a ${productLink(product, lang, "plans")}>${fr ? "Découvrir" : "Explore"} ${e(name)}</a>
-        </div>
-        <div id="preview-${id}" hidden>${product === liquidArtwork ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${id}">${scene(product, lang)}</div>`}</div>
-      </section>`;
-  });
+  const title = fr ? "Logiciels et tarifs" : "Software and pricing";
+  const lead = fr ? "14 jours d’essai sans carte bancaire. Tarifs par galerie garantis 12 mois, avec deux mois offerts en paiement annuel." : "Try for 14 days without a card. Prices per gallery are locked for 12 months, with two months free on annual plans.";
+  const rows = products.map(product => `<article class="rate-row">
+      <div>
+        <a ${productLink(product, lang, "plans")}><img src="${product.logo}" alt="${e(product.name)}"></a>
+        <p>${e(product[lang])}${product.id === liquidArtwork.id ? (fr ? " Intégration seule, hors inventaire." : " Integration only, excluding inventory.") : ""}</p>
+      </div>
+      <div>
+        <strong>${priceLabel(product.id,lang)}</strong>
+        <span>${money(selection([product.id],"annual").total,lang)}${fr ? "/an" : "/year"}</span>
+      </div>
+      ${trialLink(product, lang, "directory_trial")}
+    </article>`);
   return `<!doctype html>
 <html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${fr ? "Logiciels pour galeries et tarifs" : "Gallery software and pricing"} — R.R Studio</title>
+  <title>${title} — R.R Studio</title>
   <meta name="description" content="${lead}">
   <link rel="canonical" href="${origin + planRoutes[lang]}">
   <link rel="alternate" hreflang="fr" href="${origin + planRoutes.fr}">
@@ -224,51 +221,53 @@ export function renderPlans({ lang, header, footer }) {
 </head>
 <body>
 ${header}
-<main class="plans">
-  <header>
-    <p class="eyebrow">${fr ? "Logiciels et tarifs" : "Software and pricing"}</p>
-    <h1>${title}</h1>
-    <p>${lead}</p>
-    <noscript><style>.plans .plan-period,.plans input,.plans .plan-summary > :not(noscript){display:none}</style></noscript>
-    <div class="plan-period" role="group" aria-label="${fr ? "Période" : "Period"}">
-      <button type="button" value="monthly" aria-pressed="true">${fr ? "Mensuel" : "Monthly"}</button>
-      <button type="button" value="annual" aria-pressed="false">${fr ? "Annuel" : "Yearly"}</button>
-    </div>
-  </header>
-  <div class="plan-layout">
-    <div class="plan-list">
-      ${rows.join("\n")}
-      <a class="plan-jump" href="#summary" hidden>${fr ? "Voir ma sélection" : "View selection"}<span></span></a>
-    </div>
-    <aside class="plan-summary" id="summary" tabindex="-1">
-      <div class="service-estimate">
-        <div class="invoice-top">
-          <div><h2 class="invoice-brand">R.R Studio</h2><span>${fr ? "Logiciels pour galeries" : "Gallery software"}</span></div>
-          <div class="invoice-id"><strong>${fr ? "Estimation" : "Estimate"}</strong><span data-date></span></div>
-        </div>
-        <div class="invoice-meta">
-          <div><span>${fr ? "Abonnement" : "Subscription"}</span><strong data-period></strong></div>
-          <div><span>${fr ? "Durée" : "Term"}</span><strong data-term></strong></div>
-        </div>
-        <div class="invoice-table">
-          <div class="invoice-row invoice-row--head">
-            <span>Description</span><span>${fr ? "Tarif mensuel" : "Monthly rate"}</span><span>${fr ? "Montant" : "Amount"}</span>
-          </div>
-          <ul class="invoice-items"></ul>
-          <p class="invoice-empty" data-empty>${fr ? "Sélectionnez un logiciel pour commencer." : "Select a product to get started."}</p>
-        </div>
-        <div class="invoice-totals">
-          <div class="invoice-total plan-total" aria-live="polite" aria-atomic="true"><span>${fr ? "Total indicatif" : "Estimated total"}</span><strong></strong></div>
-        </div>
-        <div class="invoice-footer"><span>${fr ? "Sans engagement" : "No commitment"}</span><strong>${fr ? "Abonnement logiciel" : "Software subscription"}</strong></div>
-      </div>
-      <a class="plan-link" aria-disabled="true">${fr ? "Demander un devis" : "Request a quote"}</a>
-      <p>${fr ? "Le studio confirme le tarif et les éventuels frais de mise en place par e-mail." : "The studio will confirm pricing and any setup fees by email."}</p>
-      <noscript><a href="${home(lang)}contact/?interest=tools">${fr ? "Contacter le studio" : "Contact the studio"}</a></noscript>
-    </aside>
-  </div>
+<main class="software-page price-directory">
+  <h1>${title}</h1>
+  <p class="launch-note">${lead}</p>
+  ${rows.join("\n  ")}
+  <p class="launch-note">${fr ? "Installation accompagnée pour les 10 premières galeries." : "Guided setup for the first 10 galleries."}</p>
+  <a class="membership-invite" href="${home(lang)}#membership">
+    <strong>Studio Membership →</strong>
+    <span>${fr ? "Besoin de relier votre inventaire, votre site et vos outils d’IA ? Découvrez le suivi technique avec Raphaël." : "Need to connect your inventory, website and AI tools? Explore ongoing support with Raphaël."}</span>
+  </a>
 </main>
 ${footer}
 </body>
-</html>`;
+</html>\n`;
+}
+
+export function membership(lang) {
+  const fr = lang === "fr";
+  const services = [
+    ["ai", fr ? "Claude et ChatGPT" : "Claude and ChatGPT",
+      fr ? "Configuration et connexion aux données que vous autorisez." : "Setup and connection to the data you approve."],
+    ["tools", fr ? "Connexions et automatisations" : "Integrations and automation",
+      fr ? "Inventaire, site internet, Gmail, WhatsApp et Google Drive." : "Inventory, website, Gmail, WhatsApp and Google Drive."],
+    ["support", fr ? "Assistance technique" : "Technical support",
+      fr ? "Maintenance, corrections et mises à jour." : "Maintenance, fixes and updates."],
+    ["advice", fr ? "Conseil et accompagnement" : "Advice and guidance",
+      fr ? "Un rendez-vous mensuel avec Raphaël." : "A monthly meeting with Raphaël."],
+  ];
+  const marks = {
+    ai: '<img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt="">',
+    tools: '<img src="/logos/gmail.png" alt=""><img src="/logos/whatsapp.svg" alt="">',
+    support: icon({ icon: "wrench" }),
+    advice: '<img class="support-photo" src="/images/raphael.jpg" alt="">',
+  };
+  return `<section class="membership" id="membership" aria-labelledby="membership-title">
+        <div class="membership-card" id="ways">
+          <div>
+            <p class="eyebrow">Studio Membership</p>
+            <h2 id="membership-title">${fr ? "On s’occupe de la tech de votre galerie." : "We look after your gallery’s technology."}</h2>
+            <p class="membership-lead">${fr ? "Vous travaillez déjà avec plusieurs outils ? Nous les connectons et les faisons évoluer avec votre équipe." : "Already using several tools? We connect them and keep them working as your team’s needs change."}</p>
+            <p class="membership-rate">${fr ? "Mise en place et suivi mensuel sur devis" : "Setup and monthly support quoted separately"}</p>
+            <a class="plan-link" href="${home(lang)}contact/?interest=membership">${fr ? "Rencontrer le studio" : "Meet the studio"}</a>
+          </div>
+          <ul>${services.map(([key, title, description]) => `
+            <li><span class="service-mark" aria-hidden="true">${marks[key]}</span>
+              <div><strong>${title}</strong><p>${description}</p></div>
+            </li>`).join("")}
+          </ul>
+        </div>
+      </section>`;
 }

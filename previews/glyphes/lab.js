@@ -3,31 +3,23 @@ import { section, sets } from './sets.js';
 import '../../src/styles/tokens.css';
 import '../../src/styles/base.css';
 import '../../src/styles/sections.css';
+import '../../src/styles/studio-scenes.css';
 import '../../src/styles/product-scenes.css';
 import '../../src/styles/software.css';
+import '../../src/styles/category.css';
 import '../logiciels/lab.css';
 import './styles.css';
 
 let above = false;
 
-function sample(part, layout, index) {
+function sample(part, layout) {
   const component = part.node.cloneNode(true);
   const frame = document.createElement('div');
   frame.className = 'sample ' + layout;
   if (part.node.closest('.history-profile') && layout === 'strip') frame.classList.add('history-profile');
+  if (part.node.closest('.cat-task')) frame.classList.add('cat-task');
   frame.inert = true;
-  if (layout === 'detail') {
-    // Keep the original example's copy, replacing only the artwork.
-    const row = section.querySelectorAll('.studio-options__example')[index].cloneNode(true);
-    const slot = document.createElement('div');
-    slot.className = 'detail-slot';
-    if (part.node.parentElement.matches('.history-name')) slot.classList.add('history-name');
-    slot.append(component);
-    row.querySelector('img').replaceWith(slot);
-    frame.append(row);
-  } else {
-    frame.append(component);
-  }
+  frame.append(component);
   return frame;
 }
 
@@ -35,7 +27,7 @@ function build(n, mini) {
   const view = document.createElement('div');
   const {parts, layout} = sets[n - 1];
   view.className = 'view';
-  const samples = parts.map((part, i) => sample(part, layout, i));
+  const samples = parts.map(part => sample(part, layout));
   if (mini) {
     view.append(...samples);
     return view;
@@ -60,7 +52,7 @@ function build(n, mini) {
     above = top;
     copy.classList.toggle('above', top);
     [...control.children].forEach((btn, i) => btn.setAttribute('aria-pressed', i === Number(top)));
-    cards.forEach((card, i) => card.insertBefore(samples[i], card.querySelector(top ? 'h3' : 'a')));
+    cards.forEach((card, i) => card.insertBefore(samples[i], card.querySelector(top ? ':scope > h3' : ':scope > a')));
   }
   control.children[0].onclick = () => place(false);
   control.children[1].onclick = () => place(true);

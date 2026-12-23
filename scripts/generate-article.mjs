@@ -10,8 +10,8 @@ import frGuides from '../content/guides/fr.mjs';
 import enGuides from '../content/guides/en.mjs';
 import {renderGuide, comparisonCsv, updated} from './lib/guide-template.mjs';
 import {products, hosted, liquidArtwork, legacyMailRoutes, productUrl} from '../content/software/catalogue.mjs';
-import {planRoutes} from "../content/software/plans.mjs";
-import {renderPlans, portfolio, softwareFooter, renderSoftware} from './lib/software-template.mjs';
+import {legacyPersonalRoutes, planRoutes} from "../content/software/plans.mjs";
+import {renderPlans, membership, portfolio, softwareFooter, renderSoftware} from './lib/software-template.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = [french, english, ...galleryArticles];
@@ -26,14 +26,48 @@ function fill(html, name, content, indent) {
   return html.replace(marker, () => `<!-- ${name} -->\n${indent}${content}\n${indent}<!-- /${name} -->`);
 }
 
+function studioFooter(lang) {
+  const fr = lang === 'fr';
+  const home = fr ? '/fr/' : '/';
+  const article = fr ? french : english;
+  const links = [
+    [home + 'approach/', fr ? 'Notre approche' : 'Our approach'],
+    [home + 'what-we-do/', fr ? 'Tous les services' : 'All services'],
+    [home + 'use-cases/', fr ? 'Cas d’usage' : 'Use cases'],
+    [guideRoutes.index[lang], fr ? 'Tous les guides' : 'All guides'],
+    [guideRoutes.website[lang], fr ? 'Prix d’un site de galerie' : 'Gallery website costs'],
+    [guideRoutes.inventory[lang], fr ? 'Alternatives à Artlogic' : 'Artlogic alternatives'],
+    [article.path, fr ? 'ChatGPT et les galeries d’art' : 'ChatGPT and art galleries'],
+  ];
+  return `<div>
+          <p class="big-footer__group">${fr ? 'Studio et guides' : 'Studio and guides'}</p>
+          ${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('\n          ')}
+        </div>`;
+}
+
 for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
   const route = new URL(url).pathname;
   const lang = route.startsWith('/fr/') ? 'fr' : 'en';
   const file = path.join(root, route, 'index.html');
   const before = await readFile(file, 'utf8');
   let html = fill(before, 'software-links', softwareFooter(lang), '            ');
+  html = fill(html, 'studio-links', studioFooter(lang), '        ');
+  const fr = lang === 'fr';
+  const home = fr ? '/fr/' : '/';
+  const links = [
+    [home + '#products', fr ? 'Logiciels' : 'Software'],
+    [home + '#membership', 'Membership'],
+    [fr ? '/fr/creation-site-galerie-art/' : '/art-gallery-websites/', fr ? 'Sites web' : 'Websites'],
+    [fr ? '/fr/taches/' : '/tasks/', fr ? 'À la carte' : 'Tasks'],
+    [home + 'contact/', 'Contact'],
+  ];
+  html = html.replace(/(<nav class="(nav|mobile-menu__nav)"[^>]*>)[\s\S]*?<\/nav>/g, (_, start, type) =>
+    start + links.map(([url, label]) =>
+      `<a${type === 'nav' ? '' : ' class="mm-row"'} href="${url}"${url === route ? ' aria-current="page"' : ''}>${label}</a>`
+    ).join('') + '</nav>');
   if (route === '/' || route === '/fr/') {
     html = fill(html, 'portfolio', portfolio(lang), '      ');
+    html = fill(html, 'membership', membership(lang), '      ');
     const options = products.map(({name}) =>
       `<label class="access-tool"><input type="checkbox" name="tools" value="${name}" /><span>${name}</span></label>`);
     html = fill(html, 'software-options', options.join('\n          '), '          ');
@@ -72,7 +106,12 @@ for (const article of [french, english]) {
     }
   }
   await writePage(planRoutes[lang], renderPlans({lang, ...chrome(planRoutes)}));
-  pages.push({path: planRoutes[lang], updated: '2026-12-14'});
+  const destination = (fr ? '/fr/' : '/') + '#membership';
+  await writePage(legacyPersonalRoutes[lang], `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0;url=${destination}"><title>Studio Membership</title></head>
+<body><a href="${destination}">Studio Membership</a></body></html>\n`);
+  pages.push({path: planRoutes[lang], updated: '2026-12-23'});
   for (const product of hosted) {
     const translations = {en: productUrl(product, 'en'), fr: productUrl(product, 'fr')};
     await writePage(translations[lang], renderSoftware({product, lang, ...chrome(translations)}));

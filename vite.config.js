@@ -4,7 +4,10 @@ import galleryArticles from "./content/articles/guides.fr.mjs";
 import { guideRoutes } from "./content/guides/routes.mjs";
 import { hosted, legacyMailRoutes, productUrl } from "./content/software/catalogue.mjs";
 
+import { taskRoutes } from "./content/software/plans.mjs";
+
 const generatedInputs = [
+  ...Object.values(taskRoutes),
   "/fr/logiciels/", "/software/",
   ...galleryArticles.map(article => article.path),
   ...Object.values(guideRoutes).flatMap(routes => Object.values(routes)),
