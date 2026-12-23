@@ -70,7 +70,7 @@ export function portfolio(lang) {
   const initial = liquidArtwork;
   const tabs = products.map(product => `<button type="button" role="tab" id="tab-${product.id}"
             aria-controls="panel-${product.id}" aria-selected="${product === initial}" tabindex="${product === initial ? 0 : -1}"
-            data-product="${product.id}">${icon(product)}${e(product.tab)}</button>`);
+            data-product="${product.id}">${icon(product)}${e(fr && product.tabFr || product.tab)}</button>`);
   const panels = products.map(product => `<article id="panel-${product.id}" class="portfolio-panel">
           <div class="portfolio-copy">
             <h3>${product.logo ? `<img class="portfolio-logo" src="${e(product.logo)}" alt="${e(product.name)}">` : e(product.name)}</h3>
@@ -97,7 +97,7 @@ export function portfolio(lang) {
         </article>`);
   return `<section class="portfolio" id="products" aria-labelledby="software-promo-title">
         <p class="eyebrow">${fr ? "Logiciels" : "Software"}</p>
-        <h2 id="software-promo-title">${fr ? "Les outils que nous avons construits" : "The tools we have built"}</h2>
+        <h2 id="software-promo-title">${fr ? "Quand Claude ou ChatGPT ne suffit pas" : "When Claude or ChatGPT isn’t enough"}</h2>
         <p class="launch-note">${fr ? "Disponibles seuls, inclus dans le Membership. Deux mois offerts en paiement annuel." : "Available separately, included in the Membership. Get two months free with annual billing."}</p>
         <div class="portfolio-tabs" role="tablist" aria-labelledby="software-promo-title" hidden>
           ${tabs.join("\n          ")}
@@ -241,22 +241,22 @@ export function offers(lang) {
   const fr = lang === "fr";
   const contact = home(lang) + "contact/?interest=";
   return `<section class="offers" id="offers" aria-labelledby="offers-title">
-        <h2 class="offers-title" id="offers-title">${fr ? "Deux façons de travailler avec le studio" : "Two ways to work with the studio"}</h2>
+        <h2 class="offers-title" id="offers-title">${fr ? "Se faire accompagner" : "Work with the studio"}</h2>
         <div class="offers-grid">
           <article class="offer offer--membership" id="membership" aria-labelledby="membership-title">
             <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""><img src="/logos/gmail.png" alt=""><img src="/logos/whatsapp.svg" alt=""></div>
             <p class="eyebrow">Studio Membership</p>
             <h3 id="membership-title">${fr ? "On s’occupe de la tech de votre galerie." : "We look after your gallery’s technology."}</h3>
-            <p class="offer-lead">${fr ? "IA, connexions, site et inventaire : vous demandez, le studio s’en charge, une demande à la fois. Nos logiciels sont inclus." : "AI, integrations, website and inventory: you ask, the studio takes care of it, one request at a time. Our software is included."}</p>
+            <p class="offer-lead">${fr ? "IA, connexions, site et inventaire : vous demandez, le studio s’en charge, une demande à la fois. Les tâches à la carte et nos logiciels sont compris." : "AI, integrations, website and inventory: you ask, the studio takes care of it, one request at a time. One-off tasks and our software are included."}</p>
             <div class="offer-foot">
-              <p class="offer-price"><strong>${fr ? "700 € TTC par mois" : "€700 per month, VAT included"}</strong><span>${fr ? "Tarif de lancement pour les trois premières galeries, pendant six mois. Ensuite, 990 €." : "Launch price for the first three galleries, for six months. Then €990."}</span></p>
+              <p class="offer-price"><strong>${fr ? "700 € TTC par mois" : "€700 per month, VAT included"}</strong><span>${fr ? "Pendant six mois, pour les trois premières galeries. Tarif normal : 990 € par mois." : "For six months, for the first three galleries. Regular price: €990 per month."}</span></p>
               <a class="plan-link" href="${contact}membership">${fr ? "Rencontrer le studio" : "Meet the studio"}</a>
             </div>
           </article>
           <article class="offer offer--workshop" id="workshop" aria-labelledby="workshop-title">
             <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""></div>
             <p class="eyebrow">Workshop</p>
-            <h3 id="workshop-title">${fr ? "Confiez une première tâche à l’IA." : "Hand your first task to AI."}</h3>
+            <h3 id="workshop-title">${fr ? "Mettez l’IA au travail sur un cas concret." : "Put AI to work on a real case."}</h3>
             <p class="offer-lead">${fr ? "Une demi-journée avec le studio, sur vos vrais documents. Votre équipe repart avec Claude ou ChatGPT configuré et sait s’en servir." : "Half a day with the studio, using your own documents. Your team leaves with Claude or ChatGPT set up and knows how to use it."}</p>
             <div class="offer-foot">
               <p class="offer-price"><strong>${fr ? "350 € TTC" : "€350, VAT included"}</strong><span>${fr ? "La demi-journée." : "For the half day."}</span></p>
@@ -268,7 +268,7 @@ export function offers(lang) {
 }
 
 // Task cards set on a large wheel. Each one opens the full price list; task-wheel.js turns it.
-const wheelTasks = ["fix-website-issue", "collector-pdf", "clean-records", "publish-exhibition", "import-artworks", "art-fair", "seo-check", "artlogic-check"];
+const wheelTasks = ["fix-website-issue", "collector-emails", "clean-records", "publish-exhibition", "import-artworks", "art-fair", "seo-check", "ai-search"];
 export function taskFan(lang) {
   const fr = lang === "fr";
   const tasks = catalogue(lang);
@@ -285,7 +285,7 @@ export function taskFan(lang) {
   });
   return `<section class="tasks home-tasks" id="services" aria-labelledby="services-title">
         <p class="eyebrow">${fr ? "À la carte" : "Tasks"}</p>
-        <h2 id="services-title">${fr ? "Un projet ponctuel, sans abonnement" : "One-off projects, no subscription required"}</h2>
+        <h2 id="services-title">${fr ? "Une tâche ponctuelle, sans abonnement" : "One-off tasks, no subscription required"}</h2>
         <div class="task-fan task-wheel">
           ${cards.join("\n          ")}
         </div>

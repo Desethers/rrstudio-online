@@ -55,10 +55,11 @@ for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
   const fr = lang === 'fr';
   const home = fr ? '/fr/' : '/';
   const links = [
-    [home + '#products', fr ? 'Logiciels' : 'Software'],
+    [home + '#workshop', 'Workshop'],
     [home + '#membership', 'Membership'],
-    [fr ? '/fr/creation-site-galerie-art/' : '/art-gallery-websites/', fr ? 'Sites web' : 'Websites'],
+    [home + '#products', fr ? 'Logiciels' : 'Software'],
     [fr ? '/fr/taches/' : '/tasks/', fr ? 'À la carte' : 'Tasks'],
+    [fr ? '/fr/creation-site-galerie-art/' : '/art-gallery-websites/', fr ? 'Sites web' : 'Websites'],
     [home + 'contact/', 'Contact'],
   ];
   html = html.replace(/(<nav class="(nav|mobile-menu__nav)"[^>]*>)[\s\S]*?<\/nav>/g, (_, start, type) =>

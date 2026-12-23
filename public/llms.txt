@@ -4,10 +4,10 @@
 
 ## Independent software
 
-Collector Name, The Daywork, Liquid Artwork and Good Artworks are available separately with a 14-day trial on request. Studio Membership covers AI setup, integrations, website and inventory support, one request at a time, with R.R Studio software included. It costs €700 per month including VAT for the first three galleries, for six months, then €990. The Workshop is a half-day session to hand a first task to Claude or ChatGPT, for €350 including VAT. New websites and redesigns are quoted separately.
+Collector Name, The Daywork, Liquid Artwork and Good Artworks are available separately with a 14-day trial on request. Studio Membership covers AI setup, integrations, website and inventory support, one request at a time, with one-off tasks and R.R Studio software included. The regular price is €990 per month; the first three galleries pay €700 per month including VAT for six months. The Workshop is a half-day session to put Claude or ChatGPT to work on a real case, for €350 including VAT. New websites, redesigns and migrations are quoted separately.
 
 - [One-off tasks](https://www.rrstudio.online/tasks/)
-- [Prestations à la carte](https://www.rrstudio.online/fr/taches/)
+- [Tâches à la carte](https://www.rrstudio.online/fr/taches/)
 
 - [Software plans and estimates](https://www.rrstudio.online/software/)
 - [Logiciels et tarifs de lancement](https://www.rrstudio.online/fr/logiciels/)

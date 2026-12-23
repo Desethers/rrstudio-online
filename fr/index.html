@@ -69,7 +69,7 @@
         "itemOffered": {
           "@type": "Service",
           "name": "Studio Membership",
-          "description": "Accompagnement technique de votre galerie : IA, connexions, site et inventaire. Logiciels inclus."
+          "description": "Accompagnement technique de votre galerie : IA, connexions, site et inventaire. Tâches à la carte et logiciels compris."
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
@@ -91,7 +91,7 @@
         "itemOffered": {
           "@type": "Service",
           "name": "Workshop",
-          "description": "Une demi-journée pour confier une première tâche à Claude ou ChatGPT, sur vos documents."
+          "description": "Une demi-journée pour mettre Claude ou ChatGPT au travail sur un cas concret, avec vos documents."
         }
       },
       {
@@ -117,7 +117,7 @@
         "url": "https://www.rrstudio.online/fr/taches/",
         "itemOffered": {
           "@type": "Service",
-          "name": "Prestations à la carte",
+          "name": "Tâches à la carte",
           "description": "Une exposition à publier, des œuvres à importer ou une fiche à corriger ? Choisissez une tâche et estimez son coût."
         }
       }
@@ -157,10 +157,10 @@
     },
     {
       "@type": "Question",
-      "name": "Un nouveau site est-il compris dans le Membership ?",
+      "name": "Les tâches à la carte sont-elles comprises dans le Membership ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. Les grands projets, comme un nouveau site ou une migration complète, font l’objet d’un devis séparé."
+        "text": "Oui, une à la fois. Un nouveau site ou une migration font l’objet d’un devis séparé."
       }
     },
     {
@@ -181,10 +181,10 @@
     },
     {
       "@type": "Question",
-      "name": "Puis-je commander une prestation sans abonnement ?",
+      "name": "Puis-je commander une tâche sans abonnement ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. Sélectionnez une ou plusieurs tâches à la carte. Le studio confirme le prix et le délai avant de commencer."
+        "text": "Oui. Choisissez une ou plusieurs tâches à la carte. Le studio confirme le prix et le délai avant de commencer."
       }
     }
   ]
@@ -253,11 +253,11 @@
     <header class="header">
       <div class="header__inner">
         <a class="brand" href="#top">R.R <span>Studio</span></a>
-        <nav class="nav" aria-label="Navigation principale"><a href="/fr/#products">Logiciels</a><a href="/fr/#membership">Membership</a><a href="/fr/creation-site-galerie-art/">Sites web</a><a href="/fr/taches/">À la carte</a><a href="/fr/contact/">Contact</a></nav>
+        <nav class="nav" aria-label="Navigation principale"><a href="/fr/#workshop">Workshop</a><a href="/fr/#membership">Membership</a><a href="/fr/#products">Logiciels</a><a href="/fr/taches/">À la carte</a><a href="/fr/creation-site-galerie-art/">Sites web</a><a href="/fr/contact/">Contact</a></nav>
         <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span><span></span></button>
       </div>
       <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-        <nav class="mobile-menu__nav" aria-label="Menu principal"><a class="mm-row" href="/fr/#products">Logiciels</a><a class="mm-row" href="/fr/#membership">Membership</a><a class="mm-row" href="/fr/creation-site-galerie-art/">Sites web</a><a class="mm-row" href="/fr/taches/">À la carte</a><a class="mm-row" href="/fr/contact/">Contact</a></nav>
+        <nav class="mobile-menu__nav" aria-label="Menu principal"><a class="mm-row" href="/fr/#workshop">Workshop</a><a class="mm-row" href="/fr/#membership">Membership</a><a class="mm-row" href="/fr/#products">Logiciels</a><a class="mm-row" href="/fr/taches/">À la carte</a><a class="mm-row" href="/fr/creation-site-galerie-art/">Sites web</a><a class="mm-row" href="/fr/contact/">Contact</a></nav>
         <div class="mobile-menu__foot">
           <p class="mobile-menu__lang"><span class="lang-current">FR</span><i aria-hidden="true">·</i><a href="/" hreflang="en" aria-label="View the site in English">EN</a></p>
           <a href="mailto:studio@rrstudio.online">studio@rrstudio.online</a>
@@ -300,22 +300,22 @@
       </section>
       <!-- offers -->
       <section class="offers" id="offers" aria-labelledby="offers-title">
-        <h2 class="offers-title" id="offers-title">Deux façons de travailler avec le studio</h2>
+        <h2 class="offers-title" id="offers-title">Se faire accompagner</h2>
         <div class="offers-grid">
           <article class="offer offer--membership" id="membership" aria-labelledby="membership-title">
             <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""><img src="/logos/gmail.png" alt=""><img src="/logos/whatsapp.svg" alt=""></div>
             <p class="eyebrow">Studio Membership</p>
             <h3 id="membership-title">On s’occupe de la tech de votre galerie.</h3>
-            <p class="offer-lead">IA, connexions, site et inventaire : vous demandez, le studio s’en charge, une demande à la fois. Nos logiciels sont inclus.</p>
+            <p class="offer-lead">IA, connexions, site et inventaire : vous demandez, le studio s’en charge, une demande à la fois. Les tâches à la carte et nos logiciels sont compris.</p>
             <div class="offer-foot">
-              <p class="offer-price"><strong>700 € TTC par mois</strong><span>Tarif de lancement pour les trois premières galeries, pendant six mois. Ensuite, 990 €.</span></p>
+              <p class="offer-price"><strong>700 € TTC par mois</strong><span>Pendant six mois, pour les trois premières galeries. Tarif normal : 990 € par mois.</span></p>
               <a class="plan-link" href="/fr/contact/?interest=membership">Rencontrer le studio</a>
             </div>
           </article>
           <article class="offer offer--workshop" id="workshop" aria-labelledby="workshop-title">
             <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""></div>
             <p class="eyebrow">Workshop</p>
-            <h3 id="workshop-title">Confiez une première tâche à l’IA.</h3>
+            <h3 id="workshop-title">Mettez l’IA au travail sur un cas concret.</h3>
             <p class="offer-lead">Une demi-journée avec le studio, sur vos vrais documents. Votre équipe repart avec Claude ou ChatGPT configuré et sait s’en servir.</p>
             <div class="offer-foot">
               <p class="offer-price"><strong>350 € TTC</strong><span>La demi-journée.</span></p>
@@ -326,7 +326,7 @@
       </section>
       <!-- /offers -->
       <section class="first-tasks" aria-labelledby="first-tasks-title">
-        <h2 id="first-tasks-title">Par quoi commencer ?</h2>
+        <h2 id="first-tasks-title">Que faire pendant un Workshop ?</h2>
         <ul>
           <li><h3>Préparer une foire</h3><p>La liste d’œuvres, avec les prix et les visuels.</p></li>
           <li><h3>Répondre à un collectionneur</h3><p>Un brouillon avec les bonnes œuvres, à relire avant l’envoi.</p></li>
@@ -348,7 +348,7 @@
       <!-- portfolio -->
       <section class="portfolio" id="products" aria-labelledby="software-promo-title">
         <p class="eyebrow">Logiciels</p>
-        <h2 id="software-promo-title">Les outils que nous avons construits</h2>
+        <h2 id="software-promo-title">Quand Claude ou ChatGPT ne suffit pas</h2>
         <p class="launch-note">Disponibles seuls, inclus dans le Membership. Deux mois offerts en paiement annuel.</p>
         <div class="portfolio-tabs" role="tablist" aria-labelledby="software-promo-title" hidden>
           <button type="button" role="tab" id="tab-assistant"
@@ -359,10 +359,10 @@
             data-product="crm"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/><path d="M7 21v-2a2 2 0 012-2h6a2 2 0 012 2v2"/><path d="M8 2v2"/><circle cx="12" cy="10" r="3"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>CRM</button>
           <button type="button" role="tab" id="tab-good-artworks"
             aria-controls="panel-good-artworks" aria-selected="true" tabindex="0"
-            data-product="good-artworks"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>Mailing/Chat</button>
+            data-product="good-artworks"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>Messagerie</button>
           <button type="button" role="tab" id="tab-inventory"
             aria-controls="panel-inventory" aria-selected="false" tabindex="-1"
-            data-product="inventory"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10"/><path d="M5 6h14"/><rect width="18" height="12" x="3" y="10" rx="2"/></svg>Inventory</button>
+            data-product="inventory"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10"/><path d="M5 6h14"/><rect width="18" height="12" x="3" y="10" rx="2"/></svg>Inventaire</button>
         </div>
         <article id="panel-assistant" class="portfolio-panel">
           <div class="portfolio-copy">
@@ -551,7 +551,7 @@
       <!-- tasks -->
       <section class="tasks home-tasks" id="services" aria-labelledby="services-title">
         <p class="eyebrow">À la carte</p>
-        <h2 id="services-title">Un projet ponctuel, sans abonnement</h2>
+        <h2 id="services-title">Une tâche ponctuelle, sans abonnement</h2>
         <div class="task-fan task-wheel">
           <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="fix-website-issue" style="--wheel-index:-3" draggable="false">
             <div class="task-card__body">
@@ -561,12 +561,12 @@
               <p class="task-description">Quelque chose s’affiche mal ou ne fonctionne plus ? Le studio cherche et corrige un problème défini.</p>
             </div>
           </a>
-          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="collector-pdf" style="--wheel-index:-2" draggable="false">
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="collector-emails" style="--wheel-index:-2" draggable="false">
             <div class="task-card__body">
               <p class="task-category">Supports de vente</p>
-              <h3>PDF collectionneur</h3>
-              <p class="task-price">80 €</p>
-              <p class="task-description">Un PDF des œuvres sélectionnées, aux couleurs de la galerie et prêt à envoyer.</p>
+              <h3>Préparer vos e-mails aux collectionneurs</h3>
+              <p class="task-price">290 €</p>
+              <p class="task-description">Transformer les informations sur vos œuvres en modèles d’e-mails prêts à utiliser pour les demandes et les relances.</p>
             </div>
           </a>
           <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="clean-records" style="--wheel-index:-1" draggable="false">
@@ -609,12 +609,12 @@
               <p class="task-description">Améliorer le SEO de votre site pour que les collectionneurs vous trouvent. Sans promesse de classement.</p>
             </div>
           </a>
-          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="artlogic-check" style="--wheel-index:4" draggable="false">
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="ai-search" style="--wheel-index:4" draggable="false">
             <div class="task-card__body">
-              <p class="task-category">Inventaire</p>
-              <h3>Vérifier votre inventaire Artlogic</h3>
-              <p class="task-price">120 €</p>
-              <p class="task-description">Repérer les doublons et champs manquants dans un export Artlogic ; recevoir une liste de corrections, sans modifier les données.</p>
+              <p class="task-category">Visibilité</p>
+              <h3>Préparer votre galerie à la recherche par IA</h3>
+              <p class="task-price">390 €</p>
+              <p class="task-description">Aider les outils de recherche par IA à mieux découvrir et comprendre votre galerie, vos artistes et vos expositions.</p>
             </div>
           </a>
         </div>
@@ -639,8 +639,8 @@
             <p>Le studio termine une demande avant de commencer la suivante. Vous choisissez l’ordre.</p>
           </details>
           <details>
-            <summary><span>Un nouveau site est-il compris dans le Membership ?</span></summary>
-            <p>Non. Les grands projets, comme un nouveau site ou une migration complète, font l’objet d’un devis séparé.</p>
+            <summary><span>Les tâches à la carte sont-elles comprises dans le Membership ?</span></summary>
+            <p>Oui, une à la fois. Un nouveau site ou une migration font l’objet d’un devis séparé.</p>
           </details>
           <details>
             <summary><span>Peut-on arrêter le Membership ?</span></summary>
@@ -651,15 +651,15 @@
             <p>Oui. Chaque logiciel est disponible séparément, au mois ou à l’année, avec 14 jours d’essai sans carte bancaire. Ils sont tous inclus dans le Membership.</p>
           </details>
           <details>
-            <summary><span>Puis-je commander une prestation sans abonnement ?</span></summary>
-            <p>Oui. Sélectionnez une ou plusieurs tâches à la carte. Le studio confirme le prix et le délai avant de commencer.</p>
+            <summary><span>Puis-je commander une tâche sans abonnement ?</span></summary>
+            <p>Oui. Choisissez une ou plusieurs tâches à la carte. Le studio confirme le prix et le délai avant de commencer.</p>
           </details>
         </div>
       </section>
     </main>
     <footer class="big-footer big-footer--statement">
       <div class="big-footer__hero">
-        <p class="big-footer__headline">Confiez la tech <br />à quelqu’un qui connaît l’art.</p>
+        <p class="big-footer__headline">Faites entrer l’IA <br />dans votre galerie.</p>
         <p class="big-footer__sub">Quelle tâche prend trop de temps à votre galerie ? <br />Parlons-en.</p>
       </div>
       <div class="big-footer__contact-row big-footer__contact-row--glyph">
@@ -674,7 +674,7 @@
               <input type="email" name="email" placeholder="Votre e-mail" aria-label="Votre e-mail" autocomplete="email" required />
               <button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
-              <p class="big-footer__status" role="status">J’utilise votre e‑mail uniquement pour vous répondre.</p>
+              <p class="big-footer__status" role="status">Nous utilisons votre e‑mail uniquement pour vous répondre.</p>
             </form>
           </div>
         </div>
@@ -700,7 +700,7 @@
           </div>
           <div>
             <p class="big-footer__group">Services</p>
-            <a href="/fr/taches/">Prestations et tarifs</a>
+            <a href="/fr/taches/">Tâches et tarifs</a>
             <a href="/fr/#membership">Studio Membership</a>
             <a href="/fr/creation-site-galerie-art/">Création de sites web pour galeries d’art</a>
             <a href="/fr/referencement-galerie-art/">SEO pour galeries d’art</a>
@@ -738,7 +738,7 @@
         <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <p class="access-eyebrow">En parler</p>
         <h2 id="access-title">Parlons de votre galerie</h2>
-        <p class="access-lead">Chaque galerie fonctionne différemment : on commence par un court échange sur votre façon de travailler. Parlez‑moi un peu de votre galerie.</p>
+        <p class="access-lead">Chaque galerie fonctionne différemment : nous commençons par un court échange sur votre façon de travailler. Parlez‑nous un peu de votre galerie.</p>
         <fieldset class="access-tools">
           <legend>Les logiciels qui vous intéressent</legend>
           <!-- software-options -->
@@ -755,13 +755,13 @@
         <p class="access-error" id="access-error" role="alert" hidden></p>
         <div class="access-actions">
           <button class="button" type="submit">Demander un échange</button>
-          <p class="access-note">Je vous réponds par e‑mail pour fixer un court échange. On voit ensemble si c’est adapté.</p>
+          <p class="access-note">Nous vous répondons par e‑mail pour fixer un court échange et voir ensemble si c’est adapté.</p>
         </div>
       </form>
       <div class="access-done" id="access-done" hidden tabindex="-1">
         <p class="access-eyebrow">En parler</p>
         <h2>Merci.</h2>
-        <p class="access-lead">Je vous réponds par e‑mail pour vous proposer un moment d’échange.</p>
+        <p class="access-lead">Nous vous répondons par e‑mail pour vous proposer un moment d’échange.</p>
         <button class="button" type="button" data-access-close>Fermer</button>
       </div>
     </dialog>

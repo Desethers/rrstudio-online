@@ -44,7 +44,7 @@ for (const lang of ["en", "fr"]) {
     for (const product of products) {
       assert.ok(portfolio.includes(`aria-controls="panel-${product.id}"`));
       const tab = portfolio.split(`id="tab-${product.id}"`)[1].split("</button>")[0];
-      assert.ok(tab.endsWith("</svg>" + product.tab));
+      assert.ok(tab.endsWith("</svg>" + (lang === "fr" && product.tabFr || product.tab)));
       const panel = portfolio.split(`<article id="panel-${product.id}"`)[1].split("</article>")[0];
       assert.ok(panel.includes(productLink(product, lang, "portfolio")));
       assert.ok(panel.includes(`data-scene="${product.id}"`));

@@ -15474,3 +15474,10 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
 .gallery-back strong { font-weight: 500; }
 .gallery-back span { color: #346c4b; }
 .gallery-back > div + div { border-top: 1px solid var(--border); }
+
+/* Six links in the header: keep the name on one line and tighten the menu on tablets. */
+.brand { white-space: nowrap; }
+@media (min-width: 641px) and (max-width: 900px) {
+  .header__inner { grid-template-columns: 1fr auto; }
+  .nav { gap: 18px; justify-self: end; }
+}
