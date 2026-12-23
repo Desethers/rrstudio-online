@@ -133,11 +133,14 @@ for (const lang of ["fr", "en"]) {
     const home = read(root + "index.html");
     const main = home.split("<main")[1].split("</main>")[0];
     const membership = main.split('id="membership"')[1].split("</section>")[0];
-    assert.ok(main.indexOf('id="products"') < main.indexOf('id="membership"'));
-    assert.ok(main.indexOf('id="membership"') < main.indexOf('id="services"'));
+    assert.ok(main.indexOf('id="membership"') < main.indexOf('id="workshop"'));
+    assert.ok(main.indexOf('id="workshop"') < main.indexOf('id="products"'));
     assert.doesNotMatch(main, /task-grid|Studio Partner|Personal Software|partner-chat|custom-link/);
-    assert.match(membership, /Claude.*ChatGPT/);
-    assert.match(membership, /Gmail.*WhatsApp/);
+    assert.match(membership, /700/);
+    assert.match(membership, /990/);
+    assert.match(membership, /350/);
+    assert.ok(membership.includes(root + "contact/?interest=workshop"));
+    assert.doesNotMatch(main, /Raphaël/);
     assert.doesNotMatch(membership, /249|four products|quatre logiciels/);
     assert.ok(membership.includes(root + "contact/?interest=membership"));
     for (const product of products) {

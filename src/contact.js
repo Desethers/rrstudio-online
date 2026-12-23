@@ -17,7 +17,7 @@ if (form) {
   const lang = form.dataset.lang;
   const copy = JSON.parse(form.dataset.msgs);
 
-  // Preserve the topic of legacy project and workshop links.
+  // Preserve the topic of legacy project links.
   const params = new URLSearchParams(location.search);
   if (params.get("product") === "mail") {
     location.replace(productUrl(liquidArtwork, lang));
@@ -26,13 +26,13 @@ if (form) {
   const wanted = legacyCustom ? "membership" : params.get("interest");
   const preset = wanted && form.querySelector(`input[name="interest"][data-key="${CSS.escape(wanted)}"]`);
   if (preset) preset.checked = true;
-  if (wanted === "larger" || wanted === "workshop") {
+  if (wanted === "larger") {
     const legacy = document.createElement("input");
     legacy.type = "checkbox";
     legacy.hidden = true;
     legacy.checked = true;
     legacy.name = "interest";
-    legacy.value = wanted === "larger" ? "Custom project" : "AI setup";
+    legacy.value = "Custom project";
     form.append(legacy);
   }
 
@@ -47,23 +47,28 @@ if (form) {
   const hasPlan = !hasQuote && !product && plan.items.length > 0;
   const trial = hasPlan && params.get("intent") === "trial";
   const membership = wanted === "membership";
-  const service = !hasQuote && !hasPlan && !product && (membership || wanted === "website");
+  const workshop = wanted === "workshop";
+  const service = !hasQuote && !hasPlan && !product && (membership || workshop || wanted === "website");
   if (service) {
-    const title = membership ? "Studio Membership" : (fr ? "Votre projet de site web" : "Your website project");
+    const title = membership ? "Studio Membership" : workshop ? "Workshop" : (fr ? "Votre projet de site web" : "Your website project");
     document.title = title + " — R.R Studio";
     document.querySelector("h1").textContent = title;
     document.querySelector(".cat-lead").textContent = membership
-      ? (fr ? "Parlons de votre façon de travailler. Après un premier échange, je vous proposerai un devis distinguant la mise en place et le suivi mensuel." : "Let’s discuss how your gallery works. After our first conversation, I’ll quote initial setup and monthly support separately.")
-      : (fr ? "Décrivez votre projet de création ou de refonte. Je vous contacterai pour préparer un devis." : "Tell me about your new website or redesign. I’ll get in touch to prepare a quote.");
+      ? (fr ? "Parlons de votre façon de travailler. 700 € TTC par mois pour les trois premières galeries, pendant six mois. Ensuite, 990 €." : "Let’s discuss how your gallery works. €700 per month including VAT for the first three galleries, for six months. Then €990.")
+      : workshop
+      ? (fr ? "Une demi-journée sur vos vrais documents, 350 € TTC. Indiquez la tâche à confier à l’IA : le studio vous écrira pour fixer la date." : "Half a day using your own documents, €350 including VAT. Tell us which task to hand to AI and the studio will email you to set a date.")
+      : (fr ? "Décrivez votre projet de création ou de refonte. Le studio vous contactera pour préparer un devis." : "Tell us about your new website or redesign. The studio will get in touch to prepare a quote.");
     form.querySelector(".access-tools").hidden = true;
     form.message.placeholder = membership
       ? (fr ? "Quelle tâche vous oblige à passer d’un outil à l’autre ?" : "Which task has you switching between tools?")
+      : workshop
+      ? (fr ? "Préparer une liste d’œuvres, répondre à un collectionneur…" : "Prepare a list of works, reply to a collector…")
       : (fr ? "Contenus, langues, calendrier…" : "Content, languages, timeline…");
     if (membership) {
       form.message.required = false;
       form.message.closest("label").querySelector("span").textContent = fr ? "Votre besoin (facultatif)" : "Your needs (optional)";
     }
-    submit.textContent = membership ? (fr ? "Demander un rendez-vous" : "Request a meeting") : (fr ? "Demander un devis" : "Request a quote");
+    submit.textContent = membership ? (fr ? "Demander un rendez-vous" : "Request a meeting") : workshop ? (fr ? "Demander une date" : "Request a date") : (fr ? "Demander un devis" : "Request a quote");
     for (const link of document.querySelectorAll("a[hreflang]")) link.search = "?interest=" + wanted;
   }
   if (hasPlan) {
@@ -101,13 +106,13 @@ if (form) {
     document.title = title + " — R.R Studio";
     document.querySelector(".cat-lead").textContent = price
       ? (fr ? "Laissez vos coordonnées pour recevoir le tarif de ce logiciel." : "Leave your details to get pricing for this product.")
-      : (fr ? "Je vous écrirai pour convenir d’une démonstration de " + product.name + "." : "I’ll email you to arrange a demo of " + product.name + ".");
+      : (fr ? "Le studio vous écrira pour convenir d’une démonstration de " + product.name + "." : "The studio will email you to arrange a demo of " + product.name + ".");
     form.querySelector(".access-tools").hidden = true;
     form.message.required = false;
     form.message.closest("label").querySelector("span").textContent = fr ? "Votre besoin (facultatif)" : "Your needs (optional)";
     form.message.placeholder = fr ? "Décrivez votre configuration actuelle" : "Tell us about your current setup";
     submit.textContent = price ? (fr ? "Recevoir le tarif" : "Request pricing") : (fr ? "Demander une démo" : "Request a demo");
-    form.querySelector(".access-note").textContent = fr ? "Réponse par e-mail." : "I’ll reply by email.";
+    form.querySelector(".access-note").textContent = fr ? "Réponse par e-mail." : "We’ll reply by email.";
     done.querySelector(".cat-lead").textContent = fr ? "Votre demande pour " + product.name + " a bien été envoyée." : "Your request for " + product.name + " has been sent.";
     document.querySelector('.cat-note a[href^="mailto:"]').href = "mailto:studio@rrstudio.online?subject=" + encodeURIComponent(title);
     for (const alternate of document.querySelectorAll("a[hreflang]")) {
@@ -138,8 +143,8 @@ if (form) {
     }
     document.querySelector("h1").textContent = fr ? "Votre demande de devis" : "Your estimate request";
     document.querySelector(".cat-lead").textContent = fr
-      ? "Vérifiez votre sélection et laissez vos coordonnées. Je vous confirme le périmètre et le prix avant de commencer."
-      : "Review your selection and leave your contact details. I’ll confirm the scope and price before starting.";
+      ? "Vérifiez votre sélection et laissez vos coordonnées. Le studio confirme le périmètre et le prix avant de commencer."
+      : "Review your selection and leave your contact details. The studio will confirm the scope and price before starting.";
     saveSelection(quote.items.map(task => task.id));
   }
 

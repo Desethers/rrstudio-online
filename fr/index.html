@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="R.R Studio, partenaire technologique des galeries d’art à Paris. Logiciels, sites, inventaires et intégration de Claude et ChatGPT."
+      content="R.R Studio aide les galeries d’art à utiliser Claude et ChatGPT. Workshop d’une demi-journée, accompagnement mensuel, logiciels et sites web."
     />
     <link rel="canonical" href="https://www.rrstudio.online/fr/" />
     <link rel="alternate" hreflang="en" href="https://www.rrstudio.online" />
@@ -13,20 +13,20 @@
     <link rel="alternate" hreflang="x-default" href="https://www.rrstudio.online" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="R.R Studio" />
-    <meta property="og:title" content="Logiciels et services pour galeries d’art — R.R Studio" />
+    <meta property="og:title" content="IA, logiciels et services pour galeries d’art — R.R Studio" />
     <meta
       property="og:description"
-      content="R.R Studio, partenaire technologique des galeries d’art à Paris. Logiciels, sites, inventaires et intégration de Claude et ChatGPT."
+      content="R.R Studio aide les galeries d’art à utiliser Claude et ChatGPT. Workshop d’une demi-journée, accompagnement mensuel, logiciels et sites web."
     />
     <meta property="og:url" content="https://www.rrstudio.online/fr/" />
     <meta property="og:image" content="https://www.rrstudio.online/images/og-image-fr.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Logiciels et services pour galeries d’art — R.R Studio" />
+    <meta name="twitter:title" content="IA, logiciels et services pour galeries d’art — R.R Studio" />
     <meta
       name="twitter:description"
-      content="R.R Studio, partenaire technologique des galeries d’art à Paris. Logiciels, sites, inventaires et intégration de Claude et ChatGPT."
+      content="R.R Studio aide les galeries d’art à utiliser Claude et ChatGPT. Workshop d’une demi-journée, accompagnement mensuel, logiciels et sites web."
     />
     <meta name="twitter:image" content="https://www.rrstudio.online/images/og-image-fr.png" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -36,7 +36,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
-    <title>Logiciels et services pour galeries d’art — R.R Studio</title>
+    <title>IA, logiciels et services pour galeries d’art — R.R Studio</title>
     <script type="module" src="/src/main.js"></script>
     <script type="application/ld+json">
 {
@@ -45,7 +45,7 @@
   "name": "R.R Studio",
   "url": "https://www.rrstudio.online/fr/",
   "email": "studio@rrstudio.online",
-  "description": "R.R Studio, partenaire technologique des galeries d’art à Paris. Logiciels, sites, inventaires et intégration de Claude et ChatGPT.",
+  "description": "R.R Studio aide les galeries d’art à utiliser Claude et ChatGPT. Workshop d’une demi-journée, accompagnement mensuel, logiciels et sites web.",
   "areaServed": "Worldwide",
   "address": {
     "@type": "PostalAddress",
@@ -65,20 +65,42 @@
     "itemListElement": [
       {
         "@type": "Offer",
+        "url": "https://www.rrstudio.online/fr/#membership",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Studio Membership",
+          "description": "Accompagnement technique de votre galerie : IA, connexions, site et inventaire. Logiciels inclus."
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 700,
+          "priceCurrency": "EUR",
+          "unitCode": "MON",
+          "valueAddedTaxIncluded": true
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://www.rrstudio.online/fr/#workshop",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 350,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": true
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Workshop",
+          "description": "Une demi-journée pour confier une première tâche à Claude ou ChatGPT, sur vos documents."
+        }
+      },
+      {
+        "@type": "Offer",
         "url": "https://www.rrstudio.online/fr/#products",
         "itemOffered": {
           "@type": "Service",
           "name": "Logiciels",
           "description": "Abonnements individuels"
-        }
-      },
-      {
-        "@type": "Offer",
-        "url": "https://www.rrstudio.online/fr/#membership",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Studio Membership",
-          "description": "Accompagnement technique de votre galerie, de la mise en place au suivi mensuel."
         }
       },
       {
@@ -109,37 +131,52 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Dois-je utiliser les logiciels de R.R Studio ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Nous partons de votre inventaire, de vos fichiers et des outils que votre équipe utilise déjà. Vous pouvez rejoindre le studio sans souscrire à nos logiciels."}},
+    {
+      "@type": "Question",
+      "name": "Faut-il déjà utiliser Claude ou ChatGPT ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non, nous l’installons ensemble."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que deviennent nos données ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vous choisissez ce que l’IA peut consulter. Rien n’est connecté sans votre accord."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que veut dire « une demande à la fois » ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le studio termine une demande avant de commencer la suivante. Vous choisissez l’ordre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un nouveau site est-il compris dans le Membership ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Les grands projets, comme un nouveau site ou une migration complète, font l’objet d’un devis séparé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on arrêter le Membership ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, avec un mois de préavis."
+      }
+    },
     {
       "@type": "Question",
       "name": "Puis-je choisir un seul logiciel ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. Chaque logiciel est disponible séparément, au mois ou à l’année. Les tarifs de lancement sont garantis 12 mois par galerie. Le paiement annuel inclut deux mois offerts."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Comment fonctionne l’essai gratuit ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Choisissez un logiciel et envoyez votre demande. Le studio vous contacte pour activer les 14 jours d’essai, sans carte bancaire. Vous décidez ensuite si vous souhaitez vous abonner."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Que comprend le Studio Membership ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Raphaël assure le suivi de votre site, connecte vos outils et met en place les automatisations convenues avec vous. Vous faites le point chaque mois. Le devis distingue la mise en place initiale et l’abonnement mensuel. Les licences logicielles sont facturées séparément."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "La création d’un site est-elle incluse ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le Membership couvre le suivi de votre site existant. La création ou la refonte d’un site fait l’objet d’un devis séparé. Pour une mise à jour ponctuelle, choisissez une prestation à la carte."
+        "text": "Oui. Chaque logiciel est disponible séparément, au mois ou à l’année, avec 14 jours d’essai sans carte bancaire. Ils sont tous inclus dans le Membership."
       }
     },
     {
@@ -232,9 +269,9 @@
         <div class="hero__layout">
           <div class="hero__content">
             <div class="hero-stage">
-            <h1 id="hero-title" aria-label="Mettre la technologie au service du monde de l’art.">
-              <span class="hero-line"><span class="hero-line__l">Mettre</span><span class="hero-gap" aria-hidden="true"></span><span class="hero-line__r">la technologie</span></span>
-              <span class="hero-line"><span class="hero-line__l">au service</span><span class="hero-gap hero-gap--invoice" aria-hidden="true"></span><span class="hero-line__r">du monde de l’art.</span></span>
+            <h1 id="hero-title" aria-label="L’IA entre dans votre galerie. Le studio vous accompagne.">
+              <span class="hero-line"><span class="hero-line__l">L’IA entre</span><span class="hero-gap" aria-hidden="true"></span><span class="hero-line__r">dans votre galerie.</span></span>
+              <span class="hero-line"><span class="hero-line__l">Le studio</span><span class="hero-gap hero-gap--invoice" aria-hidden="true"></span><span class="hero-line__r">vous accompagne.</span></span>
             </h1>
             <aside class="service-estimate gallery-fold" tabindex="0" aria-label="Exemple de réservation reliée au site et à la messagerie">
               <div class="gallery-front">
@@ -248,10 +285,10 @@
               </div>
             </aside>
             </div>
-            <p class="hero__copy hero__copy--connected">Utilisez nos logiciels en autonomie ou travaillez directement avec Raphaël pour les adapter à votre galerie.</p>
+            <p class="hero__copy hero__copy--connected">Une demi-journée pour commencer, ou toute l’année à vos côtés.</p>
             <div class="hero__actions">
-              <a class="button" href="#products">Essayer nos logiciels</a>
-              <a class="hero-project" href="#membership">Studio Membership</a>
+              <a class="button" href="/fr/contact/?interest=workshop">Réserver un workshop</a>
+              <a class="hero-project" href="#membership">Découvrir le Membership</a>
             </div>
             <ul class="reassurances" aria-label="Avantages du service">
               <li><i data-lucide="badge-euro" aria-hidden="true"></i>Tarifs clairs</li>
@@ -261,13 +298,49 @@
           </div>
         </div>
       </section>
+      <!-- offers -->
+      <section class="offers" id="offers" aria-labelledby="offers-title">
+        <h2 class="offers-title" id="offers-title">Deux façons de travailler avec le studio</h2>
+        <div class="offers-grid">
+          <article class="offer offer--membership" id="membership" aria-labelledby="membership-title">
+            <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""><img src="/logos/gmail.png" alt=""><img src="/logos/whatsapp.svg" alt=""></div>
+            <p class="eyebrow">Studio Membership</p>
+            <h3 id="membership-title">On s’occupe de la tech de votre galerie.</h3>
+            <p class="offer-lead">IA, connexions, site et inventaire : vous demandez, le studio s’en charge, une demande à la fois. Nos logiciels sont inclus.</p>
+            <div class="offer-foot">
+              <p class="offer-price"><strong>700 € TTC par mois</strong><span>Tarif de lancement pour les trois premières galeries, pendant six mois. Ensuite, 990 €.</span></p>
+              <a class="plan-link" href="/fr/contact/?interest=membership">Rencontrer le studio</a>
+            </div>
+          </article>
+          <article class="offer offer--workshop" id="workshop" aria-labelledby="workshop-title">
+            <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""></div>
+            <p class="eyebrow">Workshop</p>
+            <h3 id="workshop-title">Confiez une première tâche à l’IA.</h3>
+            <p class="offer-lead">Une demi-journée avec le studio, sur vos vrais documents. Votre équipe repart avec Claude ou ChatGPT configuré et sait s’en servir.</p>
+            <div class="offer-foot">
+              <p class="offer-price"><strong>350 € TTC</strong><span>La demi-journée.</span></p>
+              <a class="plan-link" href="/fr/contact/?interest=workshop">Réserver un workshop</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- /offers -->
+      <section class="first-tasks" aria-labelledby="first-tasks-title">
+        <h2 id="first-tasks-title">Par quoi commencer ?</h2>
+        <ul>
+          <li><h3>Préparer une foire</h3><p>La liste d’œuvres, avec les prix et les visuels.</p></li>
+          <li><h3>Répondre à un collectionneur</h3><p>Un brouillon avec les bonnes œuvres, à relire avant l’envoi.</p></li>
+          <li><h3>Remplir l’inventaire</h3><p>Des PDF transformés en fiches d’œuvres.</p></li>
+          <li><h3>Rédiger une exposition</h3><p>Une première version du texte, à partir de vos notes.</p></li>
+        </ul>
+      </section>
       <section class="studio-statement personal" id="studio" aria-label="À propos de R.R Studio">
         <div class="studio-card">
         <p class="eyebrow">Le studio</p>
-        <p class="studio-statement__text" id="studio-lead" data-reveal>Une œuvre est réservée. Combien de fois votre équipe doit-elle le signaler ?</p>
+        <p class="studio-statement__text" id="studio-lead" data-reveal>Un studio, pas une agence.</p>
         <div class="studio-statement__notes" id="studio-notes">
-          <p data-reveal>Je suis <span class="intro-name"><img src="/images/raphael.jpg" alt="" width="40" height="40" />Raphaël</span>. Je pars de vos gestes quotidiens. Si vous réservez une œuvre dans votre inventaire, votre site peut afficher son nouveau statut et un brouillon de confirmation peut vous attendre dans Gmail.</p>
-          <p data-reveal>Je regarde d’abord ce que permettent vos outils actuels. Si Claude ou ChatGPT peut préparer la réponse à partir des données que vous autorisez, inutile d’ajouter un logiciel. Vous gardez la main sur l’envoi.</p>
+          <p data-reveal>Vous parlez directement au studio qui construit vos outils. Nous suivons peu de galeries, pour bien connaître la vôtre.</p>
+          <p data-reveal>Nous regardons d’abord ce que permettent vos outils actuels. Si Claude ou ChatGPT peut préparer une réponse à partir des données que vous autorisez, inutile d’ajouter un logiciel. Vous gardez la main sur l’envoi.</p>
         </div>
           <button class="studio-card__more" type="button" aria-expanded="false" aria-controls="studio-notes"><span class="studio-card__label">Lire la suite</span><svg class="i-expand" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><svg class="i-collapse" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
         </div>
@@ -275,8 +348,8 @@
       <!-- portfolio -->
       <section class="portfolio" id="products" aria-labelledby="software-promo-title">
         <p class="eyebrow">Logiciels</p>
-        <h2 id="software-promo-title">Un logiciel pour un besoin précis</h2>
-        <p class="launch-note">Chaque logiciel est disponible séparément. Deux mois offerts en paiement annuel.</p>
+        <h2 id="software-promo-title">Les outils que nous avons construits</h2>
+        <p class="launch-note">Disponibles seuls, inclus dans le Membership. Deux mois offerts en paiement annuel.</p>
         <div class="portfolio-tabs" role="tablist" aria-labelledby="software-promo-title" hidden>
           <button type="button" role="tab" id="tab-assistant"
             aria-controls="panel-assistant" aria-selected="false" tabindex="-1"
@@ -475,71 +548,107 @@
         </article>
       </section>
       <!-- /portfolio -->
-      <!-- membership -->
-      <section class="membership" id="membership" aria-labelledby="membership-title">
-        <div class="membership-card" id="ways">
-          <div>
-            <p class="eyebrow">Studio Membership</p>
-            <h2 id="membership-title">On s’occupe de la tech de votre galerie.</h2>
-            <p class="membership-lead">Vous travaillez déjà avec plusieurs outils ? Nous les connectons et les faisons évoluer avec votre équipe.</p>
-            <p class="membership-rate">Mise en place et suivi mensuel sur devis</p>
-            <a class="plan-link" href="/fr/contact/?interest=membership">Rencontrer le studio</a>
-          </div>
-          <ul>
-            <li><span class="service-mark" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""></span>
-              <div><strong>Claude et ChatGPT</strong><p>Configuration et connexion aux données que vous autorisez.</p></div>
-            </li>
-            <li><span class="service-mark" aria-hidden="true"><img src="/logos/gmail.png" alt=""><img src="/logos/whatsapp.svg" alt=""></span>
-              <div><strong>Connexions et automatisations</strong><p>Inventaire, site internet, Gmail, WhatsApp et Google Drive.</p></div>
-            </li>
-            <li><span class="service-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span>
-              <div><strong>Assistance technique</strong><p>Maintenance, corrections et mises à jour.</p></div>
-            </li>
-            <li><span class="service-mark" aria-hidden="true"><img class="support-photo" src="/images/raphael.jpg" alt=""></span>
-              <div><strong>Conseil et accompagnement</strong><p>Un rendez-vous mensuel avec Raphaël.</p></div>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <!-- /membership -->
-      <section class="studio-services-grid" id="services" aria-labelledby="services-title">
-        <p class="eyebrow">Services du studio</p>
+      <!-- tasks -->
+      <section class="tasks home-tasks" id="services" aria-labelledby="services-title">
+        <p class="eyebrow">À la carte</p>
         <h2 id="services-title">Un projet ponctuel, sans abonnement</h2>
-        <div>
-          <a href="/fr/creation-site-galerie-art/" id="website-offer">
-            <span>Projet sur devis</span>
-            <h3>Création de sites web</h3>
-            <p>Un nouveau site ou une refonte complète pour présenter vos artistes, vos œuvres et vos expositions.</p>
-            <strong>Découvrir les sites web <span aria-hidden="true">→</span></strong>
+        <div class="task-fan task-wheel">
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="fix-website-issue" style="--wheel-index:-3" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Site web</p>
+              <h3>Corriger un problème sur le site</h3>
+              <p class="task-price">190 €</p>
+              <p class="task-description">Quelque chose s’affiche mal ou ne fonctionne plus ? Le studio cherche et corrige un problème défini.</p>
+            </div>
           </a>
-          <a href="/fr/taches/" id="tasks">
-            <span>Paiement à la prestation</span>
-            <h3>Prestations à la carte</h3>
-            <p>Une exposition à publier, des œuvres à importer ou une fiche à corriger ? Choisissez une tâche et estimez son coût.</p>
-            <strong>Voir les prestations et tarifs <span aria-hidden="true">→</span></strong>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="collector-pdf" style="--wheel-index:-2" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Supports de vente</p>
+              <h3>PDF collectionneur</h3>
+              <p class="task-price">80 €</p>
+              <p class="task-description">Un PDF des œuvres sélectionnées, aux couleurs de la galerie et prêt à envoyer.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="clean-records" style="--wheel-index:-1" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Inventaire</p>
+              <h3>Nettoyer 50 fiches d’œuvres</h3>
+              <p class="task-price">380 €</p>
+              <p class="task-description">Corriger les champs incohérents de 50 fiches d’œuvres existantes au maximum.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="publish-exhibition" style="--wheel-index:0" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Site web</p>
+              <h3>Publier une exposition</h3>
+              <p class="task-price">250 €</p>
+              <p class="task-description">Textes, images et dates transformés en page d’exposition publiée.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="import-artworks" style="--wheel-index:1" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Inventaire</p>
+              <h3>Importer 50 œuvres</h3>
+              <p class="task-price">490 €</p>
+              <p class="task-description">Importer jusqu’à 50 lignes structurées depuis un tableur dans votre inventaire existant.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="art-fair" style="--wheel-index:2" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Supports de vente</p>
+              <h3>Préparer ma galerie pour une foire</h3>
+              <p class="task-price">490 €</p>
+              <p class="task-description">Mettre à jour les œuvres de la foire, publier la page, vérifier les prix et préparer un e-mail aux collectionneurs.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="seo-check" style="--wheel-index:3" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Visibilité</p>
+              <h3>Améliorer votre visibilité sur Google</h3>
+              <p class="task-price">350 €</p>
+              <p class="task-description">Améliorer le SEO de votre site pour que les collectionneurs vous trouvent. Sans promesse de classement.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="artlogic-check" style="--wheel-index:4" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Inventaire</p>
+              <h3>Vérifier votre inventaire Artlogic</h3>
+              <p class="task-price">120 €</p>
+              <p class="task-description">Repérer les doublons et champs manquants dans un export Artlogic ; recevoir une liste de corrections, sans modifier les données.</p>
+            </div>
           </a>
         </div>
+        <a class="task-catalogue-toggle" href="/fr/taches/">Voir toutes les tâches <span aria-hidden="true">→</span></a>
+        <p class="home-tasks__website">Un nouveau site ?<br>Le studio le conçoit sur devis. <a href="/fr/creation-site-galerie-art/">Découvrir les sites web</a></p>
       </section>
+      <!-- /tasks -->
       <section class="faq" aria-labelledby="faq-title">
         <p class="eyebrow">FAQ</p>
         <h2 id="faq-title">Questions.</h2>
         <div class="faq__items">
-          <details><summary><span>Dois-je utiliser les logiciels de R.R Studio ?</span></summary><p>Non. Nous partons de votre inventaire, de vos fichiers et des outils que votre équipe utilise déjà. Vous pouvez rejoindre le studio sans souscrire à nos logiciels.</p></details>
+          <details>
+            <summary><span>Faut-il déjà utiliser Claude ou ChatGPT ?</span></summary>
+            <p>Non, nous l’installons ensemble.</p>
+          </details>
+          <details>
+            <summary><span>Que deviennent nos données ?</span></summary>
+            <p>Vous choisissez ce que l’IA peut consulter. Rien n’est connecté sans votre accord.</p>
+          </details>
+          <details>
+            <summary><span>Que veut dire « une demande à la fois » ?</span></summary>
+            <p>Le studio termine une demande avant de commencer la suivante. Vous choisissez l’ordre.</p>
+          </details>
+          <details>
+            <summary><span>Un nouveau site est-il compris dans le Membership ?</span></summary>
+            <p>Non. Les grands projets, comme un nouveau site ou une migration complète, font l’objet d’un devis séparé.</p>
+          </details>
+          <details>
+            <summary><span>Peut-on arrêter le Membership ?</span></summary>
+            <p>Oui, avec un mois de préavis.</p>
+          </details>
           <details>
             <summary><span>Puis-je choisir un seul logiciel ?</span></summary>
-            <p>Oui. Chaque logiciel est disponible séparément, au mois ou à l’année. Les tarifs de lancement sont garantis 12 mois par galerie. Le paiement annuel inclut deux mois offerts.</p>
-          </details>
-          <details>
-            <summary><span>Comment fonctionne l’essai gratuit ?</span></summary>
-            <p>Choisissez un logiciel et envoyez votre demande. Le studio vous contacte pour activer les 14 jours d’essai, sans carte bancaire. Vous décidez ensuite si vous souhaitez vous abonner.</p>
-          </details>
-          <details>
-            <summary><span>Que comprend le Studio Membership ?</span></summary>
-            <p>Raphaël assure le suivi de votre site, connecte vos outils et met en place les automatisations convenues avec vous. Vous faites le point chaque mois. Le devis distingue la mise en place initiale et l’abonnement mensuel. Les licences logicielles sont facturées séparément.</p>
-          </details>
-          <details>
-            <summary><span>La création d’un site est-elle incluse ?</span></summary>
-            <p>Le Membership couvre le suivi de votre site existant. La création ou la refonte d’un site fait l’objet d’un devis séparé. Pour une mise à jour ponctuelle, choisissez une prestation à la carte.</p>
+            <p>Oui. Chaque logiciel est disponible séparément, au mois ou à l’année, avec 14 jours d’essai sans carte bancaire. Ils sont tous inclus dans le Membership.</p>
           </details>
           <details>
             <summary><span>Puis-je commander une prestation sans abonnement ?</span></summary>

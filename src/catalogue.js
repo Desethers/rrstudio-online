@@ -34,7 +34,7 @@ const TASK_COPY = {
       label: "Website",
       title: "Fix a website issue",
       description:
-        "Something looks wrong or stopped working? I investigate and fix one defined issue.",
+        "Something looks wrong or stopped working? We investigate and fix one defined issue.",
     },
     "organise-database": {
       label: "Inventory",
@@ -141,7 +141,7 @@ const TASK_COPY = {
       label: "Site web",
       title: "Corriger un problème sur le site",
       description:
-        "Quelque chose s’affiche mal ou ne fonctionne plus ? Je cherche et je corrige un problème défini.",
+        "Quelque chose s’affiche mal ou ne fonctionne plus ? Le studio cherche et corrige un problème défini.",
     },
     "organise-database": {
       label: "Inventaire",

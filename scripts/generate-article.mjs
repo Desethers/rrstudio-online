@@ -11,7 +11,7 @@ import enGuides from '../content/guides/en.mjs';
 import {renderGuide, comparisonCsv, updated} from './lib/guide-template.mjs';
 import {products, hosted, liquidArtwork, legacyMailRoutes, productUrl} from '../content/software/catalogue.mjs';
 import {legacyPersonalRoutes, planRoutes} from "../content/software/plans.mjs";
-import {renderPlans, membership, portfolio, softwareFooter, renderSoftware} from './lib/software-template.mjs';
+import {renderPlans, offers, portfolio, taskFan, softwareFooter, renderSoftware} from './lib/software-template.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = [french, english, ...galleryArticles];
@@ -67,7 +67,8 @@ for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
     ).join('') + '</nav>');
   if (route === '/' || route === '/fr/') {
     html = fill(html, 'portfolio', portfolio(lang), '      ');
-    html = fill(html, 'membership', membership(lang), '      ');
+    html = fill(html, 'offers', offers(lang), '      ');
+    html = fill(html, 'tasks', taskFan(lang), '      ');
     const options = products.map(({name}) =>
       `<label class="access-tool"><input type="checkbox" name="tools" value="${name}" /><span>${name}</span></label>`);
     html = fill(html, 'software-options', options.join('\n          '), '          ');

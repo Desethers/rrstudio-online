@@ -10,6 +10,7 @@ import "./software-preview.js";
 import { ACCESS_ENDPOINT } from "./endpoint.js";
 import "./footer-form.js";
 import "./mobile-menu.js";
+import { initTaskWheel } from "./task-wheel.js";
 import {
   BadgeCheck,
   BadgeEuro,
@@ -1239,6 +1240,12 @@ function toggleCardPreview(task, card) {
 }
 
 if (grid) initCatalogue();
+
+// Home page: draw the same illustrations on the wheel of cards that link to the price list.
+for (const card of document.querySelectorAll(".home-tasks .task-card")) {
+  card.insertAdjacentHTML("beforeend", TASK_GLYPHS[card.dataset.previewId] || "");
+}
+initTaskWheel(document.querySelector(".task-wheel"));
 
 
 createIcons({ icons: { BadgeCheck, BadgeEuro, Plug } });

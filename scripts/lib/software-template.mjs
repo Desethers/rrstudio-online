@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { Contact, Sunrise, GalleryVerticalEnd, MessagesSquare, Wrench } from "lucide";
 import { liquidArtwork, products, productUrl } from "../../content/software/catalogue.mjs";
-import { planRoutes, money, priceLabel, selection } from "../../content/software/plans.mjs";
+import { planRoutes, taskRoutes, money, priceLabel, selection } from "../../content/software/plans.mjs";
+import { catalogue, cost } from "../../src/catalogue.js";
 import english from "../../content/software/en.mjs";
 import french from "../../content/software/fr.mjs";
 import { escapeHtml as e } from "./article-template.mjs";
@@ -96,8 +97,8 @@ export function portfolio(lang) {
         </article>`);
   return `<section class="portfolio" id="products" aria-labelledby="software-promo-title">
         <p class="eyebrow">${fr ? "Logiciels" : "Software"}</p>
-        <h2 id="software-promo-title">${fr ? "Un logiciel pour un besoin précis" : "One tool for the task at hand"}</h2>
-        <p class="launch-note">${fr ? "Chaque logiciel est disponible séparément. Deux mois offerts en paiement annuel." : "Each product is available separately. Get two months free with annual billing."}</p>
+        <h2 id="software-promo-title">${fr ? "Les outils que nous avons construits" : "The tools we have built"}</h2>
+        <p class="launch-note">${fr ? "Disponibles seuls, inclus dans le Membership. Deux mois offerts en paiement annuel." : "Available separately, included in the Membership. Get two months free with annual billing."}</p>
         <div class="portfolio-tabs" role="tablist" aria-labelledby="software-promo-title" hidden>
           ${tabs.join("\n          ")}
         </div>
@@ -228,7 +229,7 @@ ${header}
   <p class="launch-note">${fr ? "Installation accompagnée pour les 10 premières galeries." : "Guided setup for the first 10 galleries."}</p>
   <a class="membership-invite" href="${home(lang)}#membership">
     <strong>Studio Membership →</strong>
-    <span>${fr ? "Besoin de relier votre inventaire, votre site et vos outils d’IA ? Découvrez le suivi technique avec Raphaël." : "Need to connect your inventory, website and AI tools? Explore ongoing support with Raphaël."}</span>
+    <span>${fr ? "Besoin de relier votre inventaire, votre site et vos outils d’IA ? Découvrez le suivi technique du studio." : "Need to connect your inventory, website and AI tools? Explore ongoing support from the studio."}</span>
   </a>
 </main>
 ${footer}
@@ -236,38 +237,59 @@ ${footer}
 </html>\n`;
 }
 
-export function membership(lang) {
+export function offers(lang) {
   const fr = lang === "fr";
-  const services = [
-    ["ai", fr ? "Claude et ChatGPT" : "Claude and ChatGPT",
-      fr ? "Configuration et connexion aux données que vous autorisez." : "Setup and connection to the data you approve."],
-    ["tools", fr ? "Connexions et automatisations" : "Integrations and automation",
-      fr ? "Inventaire, site internet, Gmail, WhatsApp et Google Drive." : "Inventory, website, Gmail, WhatsApp and Google Drive."],
-    ["support", fr ? "Assistance technique" : "Technical support",
-      fr ? "Maintenance, corrections et mises à jour." : "Maintenance, fixes and updates."],
-    ["advice", fr ? "Conseil et accompagnement" : "Advice and guidance",
-      fr ? "Un rendez-vous mensuel avec Raphaël." : "A monthly meeting with Raphaël."],
-  ];
-  const marks = {
-    ai: '<img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt="">',
-    tools: '<img src="/logos/gmail.png" alt=""><img src="/logos/whatsapp.svg" alt="">',
-    support: icon({ icon: "wrench" }),
-    advice: '<img class="support-photo" src="/images/raphael.jpg" alt="">',
-  };
-  return `<section class="membership" id="membership" aria-labelledby="membership-title">
-        <div class="membership-card" id="ways">
-          <div>
+  const contact = home(lang) + "contact/?interest=";
+  return `<section class="offers" id="offers" aria-labelledby="offers-title">
+        <h2 class="offers-title" id="offers-title">${fr ? "Deux façons de travailler avec le studio" : "Two ways to work with the studio"}</h2>
+        <div class="offers-grid">
+          <article class="offer offer--membership" id="membership" aria-labelledby="membership-title">
+            <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""><img src="/logos/gmail.png" alt=""><img src="/logos/whatsapp.svg" alt=""></div>
             <p class="eyebrow">Studio Membership</p>
-            <h2 id="membership-title">${fr ? "On s’occupe de la tech de votre galerie." : "We look after your gallery’s technology."}</h2>
-            <p class="membership-lead">${fr ? "Vous travaillez déjà avec plusieurs outils ? Nous les connectons et les faisons évoluer avec votre équipe." : "Already using several tools? We connect them and keep them working as your team’s needs change."}</p>
-            <p class="membership-rate">${fr ? "Mise en place et suivi mensuel sur devis" : "Setup and monthly support quoted separately"}</p>
-            <a class="plan-link" href="${home(lang)}contact/?interest=membership">${fr ? "Rencontrer le studio" : "Meet the studio"}</a>
-          </div>
-          <ul>${services.map(([key, title, description]) => `
-            <li><span class="service-mark" aria-hidden="true">${marks[key]}</span>
-              <div><strong>${title}</strong><p>${description}</p></div>
-            </li>`).join("")}
-          </ul>
+            <h3 id="membership-title">${fr ? "On s’occupe de la tech de votre galerie." : "We look after your gallery’s technology."}</h3>
+            <p class="offer-lead">${fr ? "IA, connexions, site et inventaire : vous demandez, le studio s’en charge, une demande à la fois. Nos logiciels sont inclus." : "AI, integrations, website and inventory: you ask, the studio takes care of it, one request at a time. Our software is included."}</p>
+            <div class="offer-foot">
+              <p class="offer-price"><strong>${fr ? "700 € TTC par mois" : "€700 per month, VAT included"}</strong><span>${fr ? "Tarif de lancement pour les trois premières galeries, pendant six mois. Ensuite, 990 €." : "Launch price for the first three galleries, for six months. Then €990."}</span></p>
+              <a class="plan-link" href="${contact}membership">${fr ? "Rencontrer le studio" : "Meet the studio"}</a>
+            </div>
+          </article>
+          <article class="offer offer--workshop" id="workshop" aria-labelledby="workshop-title">
+            <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""></div>
+            <p class="eyebrow">Workshop</p>
+            <h3 id="workshop-title">${fr ? "Confiez une première tâche à l’IA." : "Hand your first task to AI."}</h3>
+            <p class="offer-lead">${fr ? "Une demi-journée avec le studio, sur vos vrais documents. Votre équipe repart avec Claude ou ChatGPT configuré et sait s’en servir." : "Half a day with the studio, using your own documents. Your team leaves with Claude or ChatGPT set up and knows how to use it."}</p>
+            <div class="offer-foot">
+              <p class="offer-price"><strong>${fr ? "350 € TTC" : "€350, VAT included"}</strong><span>${fr ? "La demi-journée." : "For the half day."}</span></p>
+              <a class="plan-link" href="${contact}workshop">${fr ? "Réserver un workshop" : "Book a workshop"}</a>
+            </div>
+          </article>
         </div>
+      </section>`;
+}
+
+// Task cards set on a large wheel. Each one opens the full price list; task-wheel.js turns it.
+const wheelTasks = ["fix-website-issue", "collector-pdf", "clean-records", "publish-exhibition", "import-artworks", "art-fair", "seo-check", "artlogic-check"];
+export function taskFan(lang) {
+  const fr = lang === "fr";
+  const tasks = catalogue(lang);
+  const cards = wheelTasks.map((id, position) => {
+    const task = tasks.find(item => item.id === id);
+    return `<a class="task-card has-glyph" href="${taskRoutes[lang]}" data-preview-id="${id}" style="--wheel-index:${position - 3}" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">${e(task.label)}</p>
+              <h3>${e(task.title)}</h3>
+              <p class="task-price">${cost(task, lang)}</p>
+              <p class="task-description">${e(task.description)}</p>
+            </div>
+          </a>`;
+  });
+  return `<section class="tasks home-tasks" id="services" aria-labelledby="services-title">
+        <p class="eyebrow">${fr ? "À la carte" : "Tasks"}</p>
+        <h2 id="services-title">${fr ? "Un projet ponctuel, sans abonnement" : "One-off projects, no subscription required"}</h2>
+        <div class="task-fan task-wheel">
+          ${cards.join("\n          ")}
+        </div>
+        <a class="task-catalogue-toggle" href="${taskRoutes[lang]}">${fr ? "Voir toutes les tâches" : "Explore all tasks"} <span aria-hidden="true">→</span></a>
+        <p class="home-tasks__website">${fr ? "Un nouveau site ?<br>Le studio le conçoit sur devis." : "Need a new website?<br>The studio designs it, quoted per project."} <a href="${fr ? "/fr/creation-site-galerie-art/" : "/art-gallery-websites/"}">${fr ? "Découvrir les sites web" : "Explore websites"}</a></p>
       </section>`;
 }
