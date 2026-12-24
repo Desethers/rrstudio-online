@@ -427,8 +427,9 @@
   align-items: center;
   font-weight: 500;
 }
-.plan-more:hover span { text-decoration: underline; text-underline-offset: 4px; }
-.portfolio-pricing { margin-top: 28px; width: max-content; max-width: 100%; }
+.portfolio-copy .plan-more:hover { opacity: 1; }
+.portfolio-pricing { margin-top: 60px; width: 308px; max-width: 100%; }
+.portfolio-pricing > small { display: block; margin-top: 12px; }
 .portfolio-pricing .plan-link { width: 100%; padding: 14px 23px; line-height: 1.4; font-weight: 500; }
 .portfolio-purchase {
   display: flex;
@@ -462,7 +463,7 @@
 }
 .portfolio-cycle [aria-pressed=true] { background: white; box-shadow: 0 2px 6px #0001; }
 @media (max-width: 760px) {
-  .portfolio-pricing { width: 100%; }
+  .portfolio-pricing { width: 100%; margin-top: 36px; }
   .portfolio-purchase strong { font-size: 25px; }
   .portfolio-purchase { font-size: 14px; }
 }
@@ -586,7 +587,7 @@ body:has(.task-wheel) { overflow-x: clip; }
 .home-tasks .task-wheel.is-dragging .task-card { pointer-events: none; }
 .tasks.home-tasks .task-catalogue-toggle { display: flex !important; width: fit-content; gap: 16px; padding: 20px 36px; font-size: 16px; }
 .home-tasks__website { margin: 0; text-align: center; font-size: 16px; line-height: 1.5; color: #575751; text-wrap: balance; }
-.home-tasks__website a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.home-tasks__website a { display: inline-block; margin-top: 6px; color: var(--ink); white-space: nowrap; }
 @media (max-width: 640px) {
   .home-tasks .task-wheel { --wheel-radius: 1200px; --wheel-step: 13.1deg; height: 440px; }
   .home-tasks .task-wheel > .task-card,

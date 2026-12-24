@@ -290,6 +290,6 @@ export function taskFan(lang) {
           ${cards.join("\n          ")}
         </div>
         <a class="task-catalogue-toggle" href="${taskRoutes[lang]}">${fr ? "Voir toutes les tâches" : "Explore all tasks"} <span aria-hidden="true">→</span></a>
-        <p class="home-tasks__website">${fr ? "Un nouveau site ?<br>Le studio le conçoit sur devis." : "Need a new website?<br>The studio designs it, quoted per project."} <a href="${fr ? "/fr/creation-site-galerie-art/" : "/art-gallery-websites/"}">${fr ? "Découvrir les sites web" : "Explore websites"}</a></p>
+        <p class="home-tasks__website">${fr ? "Un nouveau site ?<br>Le studio le conçoit sur devis." : "Need a new website?<br>The studio designs it, quoted per project."}<br><a href="${fr ? "/fr/creation-site-galerie-art/" : "/art-gallery-websites/"}">${fr ? "Découvrir les sites web" : "Explore websites"}<img src="/mockups/gallery-website.webp" alt="" width="840" height="525" loading="lazy" decoding="async" /></a></p>
       </section>`;
 }

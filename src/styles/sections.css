@@ -15080,6 +15080,10 @@ main > .studio-statement.personal {
 .cg--mail .big-footer__field > svg { color: rgba(255, 255, 255, .7); }
 .cg--mail .big-footer__field input { color: #fff; font-size: 17px; padding: 12px 0; }
 .cg--mail .big-footer__field input::placeholder { color: rgba(255, 255, 255, .5); }
+/* One notch narrower at rest; a click opens it, and it stays open while it holds an address. */
+.cg--mail .big-footer__field { width: min(300px, 100%); transition: width .5s cubic-bezier(.22, 1, .36, 1), box-shadow .2s ease; }
+.cg--mail .big-footer__field:is(:focus-within, :active, :has(input[type="email"]:not(:placeholder-shown))) { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .cg--mail .big-footer__field { transition: none; } }
 .cg--mail .big-footer__field button { background: #fff; color: var(--ink); width: 46px; height: 46px; }
 /* Mail pill stays straight. */
 .cg--mail .cg__card, .cg--mail:hover .cg__card, .cg--mail:focus-within .cg__card { transform: none; }

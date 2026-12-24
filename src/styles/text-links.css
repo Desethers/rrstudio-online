@@ -1,0 +1,43 @@
+/* Home text links: a thin line that leaves on the right and redraws from the left on hover. */
+.home-tasks__website a,
+.portfolio .portfolio-copy .plan-more {
+  padding: 4px 0;
+  border-radius: 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-tasks__website a:hover,
+  .portfolio .portfolio-copy .plan-more:hover { animation: line-redraw .7s cubic-bezier(.65, 0, .35, 1); }
+}
+@keyframes line-redraw {
+  0% { background-size: 100% 1px; background-position: 100% 100%; }
+  45% { background-size: 0 1px; background-position: 100% 100%; }
+  45.01% { background-size: 0 1px; background-position: 0 100%; }
+  100% { background-size: 100% 1px; background-position: 0 100%; }
+}
+/* The websites link also shows a gallery website underneath. Mouse and keyboard only. */
+.home-tasks__website a { position: relative; }
+.home-tasks__website img { display: none; }
+@media (hover: hover) {
+  .home-tasks__website img {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: calc(100% + 12px);
+    left: 50%;
+    width: 280px;
+    height: auto;
+    max-width: none;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #11111014, 0 18px 40px -18px #1111104d;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -10px) scale(.94);
+    transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .25s;
+  }
+  .home-tasks__website a:is(:hover, :focus-visible) img { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .home-tasks__website img { transition: none; } }

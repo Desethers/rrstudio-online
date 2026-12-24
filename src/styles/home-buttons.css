@@ -1,0 +1,26 @@
+/* Home: every main button shares the large format of "Explore all tasks". */
+main:has(> .offers) {
+  & > .hero .hero__actions a.button,
+  & > .hero .hero__actions a.hero-project,
+  & > .offers .offer-foot .plan-link,
+  & > .portfolio .portfolio-pricing .plan-link,
+  & > .studio-statement .studio-card button.studio-card__more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 60px;
+    padding: 14px 36px;
+    border-radius: 99px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  & > .studio-statement .studio-card button.studio-card__more { display: flex; width: fit-content; margin-inline: auto; gap: 14px; }
+  @media (max-width: 640px) {
+    /* Two large buttons no longer fit side by side. */
+    & > .hero .hero__actions { flex-direction: column; align-items: stretch; width: min(100%, 300px); margin-inline: auto; }
+  }
+}

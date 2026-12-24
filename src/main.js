@@ -5,6 +5,8 @@ import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/sections.css";
 import "./styles/studio-scenes.css";
+import "./styles/home-buttons.css";
+import "./styles/text-links.css";
 import "./styles/component-mode.css";
 import "./software-preview.js";
 import { ACCESS_ENDPOINT } from "./endpoint.js";
