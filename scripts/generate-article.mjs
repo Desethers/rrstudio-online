@@ -55,15 +55,16 @@ for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
   const fr = lang === 'fr';
   const home = fr ? '/fr/' : '/';
   const links = [
-    [home + '#workshop', 'Workshop'],
     [home + '#membership', 'Membership'],
+    [home + '#workshop', 'Workshop'],
     [home + '#products', fr ? 'Logiciels' : 'Software'],
     [fr ? '/fr/taches/' : '/tasks/', fr ? 'À la carte' : 'Tasks'],
     [fr ? '/fr/creation-site-galerie-art/' : '/art-gallery-websites/', fr ? 'Sites web' : 'Websites'],
     [home + 'contact/', 'Contact'],
   ];
   html = html.replace(/(<nav class="(nav|mobile-menu__nav)"[^>]*>)[\s\S]*?<\/nav>/g, (_, start, type) =>
-    start + links.map(([url, label]) =>
+    // The bar itself only keeps Contact; every section folds into the menu.
+    start + (type === 'nav' ? links.slice(-1) : links).map(([url, label]) =>
       `<a${type === 'nav' ? '' : ' class="mm-row"'} href="${url}"${url === route ? ' aria-current="page"' : ''}>${label}</a>`
     ).join('') + '</nav>');
   if (route === '/' || route === '/fr/') {

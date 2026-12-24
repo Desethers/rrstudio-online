@@ -25,7 +25,7 @@ test("Every public page links to the directory and individual products in the co
     const lang = route.startsWith("/fr/") ? "fr" : "en";
     const directory = lang === "fr" ? '/fr/#products">Logiciels' : '/#products">Software';
     const header = html.split("</header>")[0];
-    assert.equal(header.split(directory).length - 1, 2, route);
+    assert.equal(header.split(directory).length - 1, 1, route);
     const footer = html.slice(html.lastIndexOf("<footer"));
     for (const product of products) {
       assert.ok(footer.includes(productLink(product, lang, "footer") + ">" + product.name + "</a>"), route + product.id);
@@ -155,8 +155,9 @@ for (const lang of ["fr", "en"]) {
     assert.ok(read(website + "index.html").includes("contact/?interest=website"));
     for (const url of sitemap.filter(url => url.startsWith("/fr/") === (lang === "fr"))) {
       const header = read(url + "index.html").split("</header>")[0];
-      for (const href of [root + "#membership", tasks, website, root + "contact/"]) {
-        assert.equal(header.split('href="' + href + '"').length - 1, 2, url + " → " + href);
+      // Sections live in the burger menu; Contact is also in the bar.
+      for (const [href, times] of [[root + "#membership", 1], [root + "#workshop", 1], [tasks, 1], [website, 1], [root + "contact/", 2]]) {
+        assert.equal(header.split('href="' + href + '"').length - 1, times, url + " → " + href);
       }
     }
   });
