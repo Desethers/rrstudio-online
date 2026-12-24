@@ -12,6 +12,7 @@ import "./footer-form.js";
 import "./mobile-menu.js";
 import { initTaskWheel } from "./task-wheel.js";
 import { initWorkshopList } from "./workshop-list.js";
+import { initSiteGlyph } from "./site-glyph.js";
 import {
   BadgeCheck,
   BadgeEuro,
@@ -1614,62 +1615,7 @@ if (heroStage) {
   window.addEventListener("resize", centreHero);
 }
 
-/* Hero invoice, folded in two like a sheet of paper. The real invoice goes into a sheet that
- * shows only its top half; a blank flap hinged on the crease is the folded bottom half. Opening
- * swings the flap down, then it fades out over the sheet (.is-flat) so the text never moves.
- * Hover (or keyboard focus, or a tap) opens it; a click on it or anywhere else closes it. */
-const heroInvoice = document.querySelector(".hero-stage .service-estimate");
-if (heroInvoice) {
-  const stage = heroInvoice.closest(".hero-stage");
-  const sheet = document.createElement("div");
-  sheet.className = "fold-sheet";
-  sheet.append(...heroInvoice.childNodes);
-  const flap = document.createElement("div");
-  flap.className = "fold-flap";
-  flap.innerHTML = '<div class="fold-flap__front"></div><div class="fold-flap__back"></div>';
-  const front = sheet.querySelector(".gallery-front");
-  if (front) flap.lastElementChild.append(front.cloneNode(true));
-  flap.setAttribute("aria-hidden", "true");
-  heroInvoice.append(sheet, flap);
-  heroInvoice.dataset.fold = "";
-
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const isOpen = () => stage.classList.contains("is-unfolded");
-  const open = () => {
-    if (isOpen()) return;
-    stage.classList.add("is-unfolded");
-    if (reduce.matches) stage.classList.add("is-flat");
-  };
-  const close = () => stage.classList.remove("is-flat", "is-unfolded");
-  flap.addEventListener("transitionend", (event) => {
-    if (event.target === flap && event.propertyName === "transform" && isOpen()) {
-      stage.classList.add("is-flat");
-    }
-  });
-
-  heroInvoice.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") open();
-  });
-  heroInvoice.addEventListener("focus", () => {
-    if (heroInvoice.matches(":focus-visible")) open();
-  });
-  heroInvoice.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") close();
-  });
-  heroInvoice.addEventListener("click", (event) => {
-    event.stopPropagation();
-    /* A mouse opened it on hover, so its click closes it (and drops the focus it gave). */
-    if (event.pointerType === "mouse" || matchMedia("(hover: hover)").matches) {
-      heroInvoice.blur();
-      close();
-      return;
-    }
-    /* Touch: tap to open, tap again (or anywhere else) to close. */
-    if (isOpen()) close();
-    else open();
-  });
-  document.addEventListener("click", close);
-}
+initSiteGlyph(document.querySelector(".site-glyph"));
 
 /* Reveal the second paragraph of the studio presentation. */
 (() => {

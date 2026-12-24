@@ -1,0 +1,101 @@
+/* Home title: a miniature gallery website. On hover the title parts in two and the site
+ * tilts and lifts off its technical layers in the space between. */
+.hero-stage { --site-open: calc(var(--fs) * 6.2px); --site-scale: 1; }
+@media (min-width: 641px) {
+  .hero-stage h1 .hero-line .hero-gap.hero-gap--site { width: 2.75em; }
+}
+@media (min-width: 1200px) {
+  .hero-stage h1 .hero-line .hero-gap { transition: width .8s cubic-bezier(.22, 1, .36, 1); }
+  .hero-stage:has(.site-glyph:hover, .site-glyph.is-open) h1 .hero-line .hero-gap.hero-gap { width: calc(var(--site-open) * var(--site-scale) + .3em); }
+}
+/* The title is at its largest here with little margin: open a smaller site. */
+@media (min-width: 1281px) and (max-width: 1439px) { .hero-stage { --site-scale: .76; } }
+/* Tablets have no room to part the title: it steps back instead. */
+@media (max-width: 1199px) {
+  .hero-stage h1 { transition: opacity .45s ease; }
+  .hero-stage:has(.site-glyph:hover, .site-glyph.is-open) h1 { opacity: .1; }
+}
+
+.site-glyph {
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  position: absolute;
+  z-index: 3;
+  left: calc(50% + var(--shift, 0px));
+  top: 75%;
+  width: calc(var(--fs) * 2.22px);
+  height: calc(var(--fs) * 1.25px);
+  translate: -50% -50%;
+  perspective: 2400px;
+  color: var(--ink);
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  text-align: left;
+  cursor: default;
+
+  /* 40 x 22.5em is the open size; the glyph in the title is the same drawing scaled down. */
+  .sg-stack {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 40em;
+    height: 22.5em;
+    margin: -11.25em 0 0 -20em;
+    font-size: calc(var(--site-open) / 48);
+    pointer-events: none;
+    transform-style: preserve-3d;
+    transform: scale(.43);
+    transition: transform .8s var(--ease);
+  }
+  .sg-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: .9em;
+    background: white;
+    box-shadow: 0 0 0 .2em #11111012;
+    transform: translateZ(calc(var(--i) * -1px));
+    transition: transform .8s var(--ease), opacity .3s ease, box-shadow .5s ease;
+  }
+  .sg-layer:not(.sg-site) { opacity: 0; }
+  .sg-layer svg { display: block; width: 100%; height: 100%; fill: none; stroke: #bdbdb8; stroke-width: .8; }
+  .sg-layer svg .guide { stroke: #dcdcd8; stroke-dasharray: 4 5; }
+  .sg-layer svg .name { stroke: #85857f; stroke-width: 1.4; }
+  .sg-layer svg .solid { fill: var(--ink); stroke: none; }
+  .sg-host { background: #111110; }
+  .sg-host svg { stroke: #4a4a47; }
+
+  .sg-site { display: grid; grid-template-rows: auto auto 1fr; padding: 1.1em 1.3em 0; }
+  .sg-bar { display: flex; justify-content: space-between; align-items: baseline; font-size: .85em; color: #6b6b66; }
+  .sg-bar b { font-size: 1.15em; font-weight: 500; color: var(--ink); }
+  .sg-bar span span { margin-left: 1.6em; }
+  .sg-show { display: flex; justify-content: space-between; align-items: baseline; margin: 1.5em 0 .8em; }
+  .sg-show b { font-size: 2.7em; font-weight: 400; letter-spacing: -.05em; line-height: 1; }
+  .sg-show span { font-size: .85em; white-space: nowrap; color: #6b6b66; }
+  .sg-site img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 58%; }
+
+  .sg-label {
+    position: absolute;
+    left: 2.1em;
+    bottom: 1.8em;
+    padding: .15em .4em .15em 0;
+    background: white;
+    font-size: 1.25em;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+  .sg-host .sg-label { background: none; color: #ffffffd9; }
+
+  &:is(:hover, .is-open) {
+    /* Lifted so the last layer stays clear of the subtitle. */
+    .sg-stack { transform: translateY(calc(var(--fs) * -1.2px)) scale3d(var(--site-scale), var(--site-scale), var(--site-scale)) rotateX(50deg) rotateZ(-28deg); }
+    .sg-layer { opacity: 1; transform: translateZ(calc((1.5 - var(--i)) * 6.2em)); box-shadow: 0 0 0 .5px #1111101f, -.8em 1.6em 3em -.8em #0000001a; }
+    .sg-label { opacity: 1; transition-delay: .25s; }
+  }
+}
+@media (max-width: 640px) { .site-glyph { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-glyph :is(.sg-stack, .sg-layer, .sg-label), .hero-stage h1, .hero-stage h1 .hero-line .hero-gap { transition: none; }
+}
