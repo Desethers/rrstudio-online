@@ -54,7 +54,7 @@ if (form) {
     document.title = title + " — R.R Studio";
     document.querySelector("h1").textContent = title;
     document.querySelector(".cat-lead").textContent = membership
-      ? (fr ? "Parlons de votre façon de travailler. 700 € TTC par mois pendant six mois, pour les trois premières galeries. Tarif normal : 990 € par mois." : "Let’s discuss how your gallery works. €700 per month including VAT for six months, for the first three galleries. Regular price: €990 per month.")
+      ? (fr ? "Parlons de votre façon de travailler. Deux journées du studio par mois, 700 € TTC." : "Let’s discuss how your gallery works. Two studio days a month, €700 including VAT.")
       : workshop
       ? (fr ? "Une demi-journée sur vos vrais documents, 350 € TTC. Indiquez le cas concret à confier à l’IA : le studio vous écrira pour fixer la date." : "Half a day using your own documents, €350 including VAT. Tell us which real case to hand to AI and the studio will email you to set a date.")
       : (fr ? "Décrivez votre projet de création ou de refonte. Le studio vous contactera pour préparer un devis." : "Tell us about your new website or redesign. The studio will get in touch to prepare a quote.");

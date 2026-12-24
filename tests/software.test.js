@@ -137,7 +137,8 @@ for (const lang of ["fr", "en"]) {
     assert.ok(main.indexOf('id="workshop"') < main.indexOf('id="products"'));
     assert.doesNotMatch(main, /task-grid|Studio Partner|Personal Software|partner-chat|custom-link/);
     assert.match(membership, /700/);
-    assert.match(membership, /990/);
+    assert.doesNotMatch(membership, /990/);
+    assert.match(membership, /Deux journées par mois|Two days a month/);
     assert.match(membership, /350/);
     assert.ok(membership.includes(root + "contact/?interest=workshop"));
     assert.doesNotMatch(main, /Raphaël/);
