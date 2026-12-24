@@ -1,0 +1,38 @@
+/* Test page: ten ways for the black footer to arrive. Everything follows the scroll, both ways. */
+html { scroll-behavior: auto !important; }
+body { margin: 0; overflow-x: clip; background: #fff; }
+.fx-page { position: relative; z-index: 1; background: #fff; padding-top: 110px; }
+.fx-slot { position: relative; background: #fff; }
+.fx-slot > .big-footer { box-sizing: border-box; width: 100%; margin: 0; }
+.fx-slot > .big-footer > * { opacity: var(--content, 1); }
+
+/* The footer waits in place, under the page or over it. */
+.is-pinned > .big-footer { position: fixed; left: 0; bottom: 0; }
+.is-pinned.is-tall > .big-footer { top: 0; bottom: auto; }
+.is-pinned.is-tall.is-done > .big-footer { position: absolute; }
+.is-pinned.is-away > .big-footer { visibility: hidden; }
+.is-over { z-index: 2; background: none; }
+.is-under { z-index: 0; }
+
+/* Picker */
+.fx-bar { position: fixed; z-index: 10; top: 16px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 14px; padding: 5px 20px 5px 5px; background: #fff; border-radius: 99px; box-shadow: 0 0 0 1px #0000000f, 0 10px 30px -12px #00000038; font-size: 14px; letter-spacing: -.02em; white-space: nowrap; }
+.fx-list { display: flex; }
+.fx-list button { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; font: inherit; color: #6b6b66; background: none; cursor: pointer; transition: background .2s, color .2s; }
+.fx-list button:hover { background: #f3f3f1; color: #111110; }
+.fx-list button[aria-pressed="true"] { background: #111110; color: #fff; }
+.fx-list button:focus-visible { outline: 2px solid #111110; outline-offset: 2px; }
+.fx-name { margin: 0; min-width: 190px; color: #111110; }
+
+/* 1 */
+[data-fx="1"] .fx-page { border-radius: 0 0 40px 40px; box-shadow: 0 30px 60px -30px #000; }
+/* 10: words light up one after the other */
+.fx-word { display: inline-block; }
+[data-fx="10"] .fx-word { opacity: var(--lit, 1); }
+/* 6: the page shrinks into a card on black */
+[data-fx="6"] .fx-page { will-change: transform; }
+
+@media (max-width: 640px) {
+  .fx-bar { flex-direction: column; gap: 0; padding: 5px 5px 9px; border-radius: 24px; }
+  .fx-list button { width: 32px; height: 32px; }
+  .fx-name { min-width: 0; font-size: 13px; }
+}

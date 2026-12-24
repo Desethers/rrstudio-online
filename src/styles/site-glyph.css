@@ -57,12 +57,12 @@
     transition: transform .8s var(--ease), opacity .3s ease, box-shadow .5s ease;
   }
   .sg-layer:not(.sg-site) { opacity: 0; }
-  .sg-layer svg { display: block; width: 100%; height: 100%; fill: none; stroke: #bdbdb8; stroke-width: .8; }
-  .sg-layer svg .guide { stroke: #dcdcd8; stroke-dasharray: 4 5; }
-  .sg-layer svg .name { stroke: #85857f; stroke-width: 1.4; }
+  .sg-layer svg { display: block; width: 100%; height: 100%; fill: none; stroke: #9c9c96; stroke-width: .8; }
+  .sg-layer svg .guide { stroke: #cfcfca; stroke-dasharray: 4 5; }
+  .sg-layer svg .name { stroke: #55554f; stroke-width: 1.4; }
   .sg-layer svg .solid { fill: var(--ink); stroke: none; }
   .sg-host { background: #111110; }
-  .sg-host svg { stroke: #4a4a47; }
+  .sg-host svg { stroke: #7a7a75; }
 
   .sg-site { display: grid; grid-template-rows: auto auto 1fr; padding: 1.1em 1.3em 0; }
   .sg-bar { display: flex; justify-content: space-between; align-items: baseline; font-size: .85em; color: #6b6b66; }
@@ -90,8 +90,8 @@
 
   &:is(:hover, .is-open) {
     /* Lifted so the last layer stays clear of the subtitle. */
-    .sg-stack { transform: translateY(calc(var(--fs) * -1.2px)) scale3d(var(--site-scale), var(--site-scale), var(--site-scale)) rotateX(50deg) rotateZ(-28deg); }
-    .sg-layer { opacity: 1; transform: translateZ(calc((1.5 - var(--i)) * 6.2em)); box-shadow: 0 0 0 .5px #1111101f, -.8em 1.6em 3em -.8em #0000001a; }
+    .sg-stack { transform: translateY(calc(var(--fs) * -1.4px)) scale3d(var(--site-scale), var(--site-scale), var(--site-scale)) rotateX(58deg) rotateZ(-28deg); }
+    .sg-layer { opacity: 1; transform: translateZ(calc((1.5 - var(--i)) * 8.8em)); box-shadow: 0 0 0 .5px #1111101f, -.8em 1.6em 3em -.8em #0000001a; }
     .sg-label { opacity: 1; transition-delay: .25s; }
   }
 }

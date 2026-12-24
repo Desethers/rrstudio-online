@@ -15,6 +15,7 @@ import "./mobile-menu.js";
 import { initTaskWheel } from "./task-wheel.js";
 import { initWorkshopList } from "./workshop-list.js";
 import { initSiteGlyph } from "./site-glyph.js";
+import { initFooterCurtain } from "./footer-curtain.js";
 import {
   BadgeCheck,
   BadgeEuro,
@@ -1618,6 +1619,7 @@ if (heroStage) {
 }
 
 initSiteGlyph(document.querySelector(".site-glyph"));
+initFooterCurtain();
 
 /* Reveal the second paragraph of the studio presentation. */
 (() => {

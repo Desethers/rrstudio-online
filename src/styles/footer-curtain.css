@@ -1,0 +1,24 @@
+/* Home: the page lifts like a curtain and uncovers the black footer waiting underneath.
+ * footer-curtain.js adds the class; without it the footer simply follows the page. */
+.has-curtain {
+  .header,
+  main {
+    position: relative;
+    z-index: 1;
+    background: white;
+  }
+  /* The white page runs the full width so the footer never shows at its sides; the content keeps its column. */
+  main {
+    box-sizing: border-box;
+    max-width: none;
+    padding-inline: max(10px, calc(50% - 630px));
+    border-radius: 0 0 40px 40px;
+  }
+  /* A footer taller than the screen is held by its top edge, then scrolls on as usual. */
+  .big-footer {
+    position: sticky;
+    z-index: 0;
+    bottom: min(0px, calc(100svh - var(--footer-height)));
+  }
+  @media (max-width: 640px) { main { padding-inline: 18px; border-radius: 0 0 28px 28px; } }
+}
