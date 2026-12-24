@@ -60,8 +60,9 @@ function liquidArtworkExample(lang) {
           </div>`;
 }
 
-function trialLink(product, lang, placement) {
-  const label = lang === "fr" ? "Essayer gratuitement" : "Try for free";
+function trialLink(product, lang, placement, price = "") {
+  const text = lang === "fr" ? "Essayer gratuitement" : "Try for free";
+  const label = price ? `<span>${text}</span>${price}` : text;
   return `<a class="plan-link" href="${home(lang)}contact/?plan=${product.id}&amp;intent=trial" data-inquiry="trial" data-product="${product.id}" data-placement="${placement}">${label}</a>`;
 }
 
@@ -74,22 +75,10 @@ export function portfolio(lang) {
   const panels = products.map(product => `<article id="panel-${product.id}" class="portfolio-panel">
           <div class="portfolio-copy">
             <h3>${product.logo ? `<img class="portfolio-logo" src="${e(product.logo)}" alt="${e(product.name)}">` : e(product.name)}</h3>
-            <p>${fr && product.id === liquidArtwork.id
-              ? e(product.fr).replace(/réponses .+$/, '<span class="portfolio-line">$&</span>')
-              : e(product[lang])}</p>
-            <a class="plan-more" ${productLink(product, lang, "portfolio")} target="_blank" rel="noopener"><span>${fr ? "Découvrir" : "Explore"} ${e(product.name)}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <p>${e(product[lang])}</p>
+            <a class="plan-more" ${productLink(product, lang, "portfolio")} target="_blank" rel="noopener" aria-label="${fr ? "Découvrir" : "Explore"} ${e(product.name)}"><span>${fr ? "Découvrir" : "Explore"}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             <div class="portfolio-pricing">
-              <div class="portfolio-purchase">
-                <div aria-live="polite" aria-atomic="true">
-                  <span data-plan-price="monthly"><strong>${money(selection([product.id]).total,lang)}</strong> / ${fr ? "mois" : "month"}</span>
-                  <span data-plan-price="annual" hidden><strong>${money(selection([product.id],"annual").total,lang)}</strong> / ${fr ? "an" : "year"}</span>
-                </div>
-                <div class="portfolio-cycle" role="group" aria-label="${fr ? "Période de facturation" : "Billing period"}" hidden>
-                  <button type="button" value="monthly" aria-pressed="true">${fr ? "Mensuel" : "Monthly"}</button>
-                  <button type="button" value="annual" aria-pressed="false">${fr ? "Annuel" : "Annual"}</button>
-                </div>
-              </div>
-              ${trialLink(product, lang, "portfolio_trial")}
+              ${trialLink(product, lang, "portfolio_trial", `<span class="portfolio-price">${fr ? "puis" : "then"} ${money(selection([product.id]).total, lang)} / ${fr ? "mois" : "month"}</span>`)}
               <small>${fr ? "14 jours sans carte bancaire" : "14 days, no card required"}</small>
             </div>
           </div>
@@ -290,6 +279,6 @@ export function taskFan(lang) {
           ${cards.join("\n          ")}
         </div>
         <a class="task-catalogue-toggle" href="${taskRoutes[lang]}">${fr ? "Voir toutes les tâches" : "Explore all tasks"} <span aria-hidden="true">→</span></a>
-        <p class="home-tasks__website">${fr ? "Un nouveau site ?<br>Le studio le conçoit sur devis." : "Need a new website?<br>The studio designs it, quoted per project."}<br><a href="${fr ? "/fr/creation-site-galerie-art/" : "/art-gallery-websites/"}">${fr ? "Découvrir les sites web" : "Explore websites"}<img src="/mockups/gallery-website.webp" alt="" width="840" height="525" loading="lazy" decoding="async" /></a></p>
+        <p class="home-tasks__website">${fr ? "Un nouveau site ?<br>Le studio le conçoit sur devis." : "Need a new website?<br>The studio designs it, quoted per project."}<br><a href="${fr ? "/fr/creation-site-galerie-art/" : "/art-gallery-websites/"}">${fr ? "Découvrir les sites web" : "Explore websites"}<span class="site-fan" aria-hidden="true"><img src="/mockups/website/hilma-af-klint.webp" alt="" width="520" height="390" loading="lazy" decoding="async" /><img src="/mockups/website/galerie.webp" alt="" width="520" height="390" loading="lazy" decoding="async" /><img src="/mockups/website/caillebotte.webp" alt="" width="520" height="390" loading="lazy" decoding="async" /></span></a></p>
       </section>`;
 }

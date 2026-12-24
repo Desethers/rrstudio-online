@@ -58,27 +58,22 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: min(3vw, 44px);
+  gap: clamp(32px, 4.3vw, 56px);
   margin-top: 30px;
-  padding: clamp(30px, 3vw, 54px) min(7vw, 100px);
+  padding: 48px 48px 48px clamp(48px, 5.5vw, 72px);
   text-align: left;
   border-radius: 28px;
 }
 /* One height for the four tabs, so the page does not jump between them. */
-@media (min-width: 960px) {
-  .portfolio-panel:not([hidden]) { min-height: 600px; }
+@media (min-width: 961px) {
+  .portfolio-panel:not([hidden]) { min-height: 596px; }
+}
+@media (max-width: 960px) {
+  .portfolio-panel:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 40px; }
 }
 #panel-assistant { background: #f5eddb; }
 #panel-crm { background: #e8e4ee; }
 #panel-good-artworks { background: #e1ece1; }
-@media (min-width: 960px) {
-  #panel-good-artworks {
-    padding-right: min(4vw, 54px);
-    grid-template-columns: min(61%, max(396px, 37vw)) minmax(0, 1fr);
-  }
-  #panel-good-artworks .portfolio-copy p { max-width: none; }
-  .portfolio-line { display: block; }
-}
 #panel-inventory { background: #f5e1d8; }
 .portfolio-panel .software-example {
   background: transparent;
@@ -87,7 +82,8 @@
   pointer-events: none;
 }
 .portfolio-panel .software-example .product-scene {
-  max-width: clamp(260px, 24vw, 390px);
+  width: min(100%, 400px);
+  max-width: none;
   border-radius: clamp(8px, 1vw, 18px);
   box-shadow: 0 12px 40px -16px #23201e30, 0 1px 5px #221f1c09;
 }
@@ -131,18 +127,16 @@
   letter-spacing: -.063em;
 }
 .portfolio-logo {
-  display: inline-block;
-  width: min(100%, 6.5em);
+  display: block;
+  width: 340px;
+  max-width: 100%;
   height: auto;
-  vertical-align: middle;
 }
-#panel-inventory .portfolio-logo {
-  width: min(100%, clamp(124px, 3.25em, 220px));
-}
+#panel-inventory .portfolio-logo { width: 170px; }
 .portfolio-copy p {
-  margin: 24px 0 10px;
-  max-width: 32ch;
-  font-size: clamp(17px, 1.5vw, 24px);
+  margin: 22px 0 10px;
+  max-width: 29ch;
+  font-size: clamp(18px, 1.77vw, 23px);
   line-height: 1.38;
   letter-spacing: -.033em;
   color: #494944;
@@ -390,8 +384,10 @@
     margin-top: 22px;
   }
   .portfolio-copy h3 { font-size: 31px; }
+  .portfolio-logo { width: 230px; }
+  #panel-inventory .portfolio-logo { width: 124px; }
   .portfolio-copy { text-align: left; min-width: 0; }
-  .portfolio-copy p { margin: 20px 0 10px; font-size: 17px; }
+  .portfolio-copy p { margin: 20px 0 10px; font-size: 18px; }
   .portfolio-copy a { font-size: 13px; padding: 12px 20px; }
   .software-lead { font-size: 18px; }
   .software-page .button, .software-page .svc-pill { padding: 12px 15px; font-size: 14px; }
@@ -428,44 +424,39 @@
   font-weight: 500;
 }
 .portfolio-copy .plan-more:hover { opacity: 1; }
-.portfolio-pricing { margin-top: 60px; width: 308px; max-width: 100%; }
-.portfolio-pricing > small { display: block; margin-top: 12px; }
-.portfolio-pricing .plan-link { width: 100%; padding: 14px 23px; line-height: 1.4; font-weight: 500; }
-.portfolio-purchase {
+/* At rest, the trial button alone. On hover the block widens to show the price. */
+.portfolio-pricing { --rest: 12.9em; margin-top: 44px; width: 100%; font-size: clamp(16px, 1.46vw, 19px); letter-spacing: -.035em; }
+.portfolio-pricing .plan-link {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 18px;
-  color: #575751;
-  font-size: 15px;
-  line-height: 1.15;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 76px;
+  padding: 0 1.8em;
+  font-size: inherit;
+  letter-spacing: inherit;
   white-space: nowrap;
+  overflow: hidden;
 }
-.portfolio-purchase strong { color: var(--ink); font-size: 28px; font-weight: 500; letter-spacing: -.055em; }
-.portfolio-cycle:not([hidden]) {
-  display: inline-flex;
-  align-self: stretch;
-  background: #ffffffa6;
-  border-radius: var(--radius-pill);
-  padding: 2px;
+.portfolio-pricing .plan-link:hover { opacity: 1; }
+.portfolio-price { color: #ffffffb3; }
+.portfolio-pricing small { display: block; text-align: center; margin-top: 16px; font-size: 13px; letter-spacing: -.02em; color: #494944; white-space: nowrap; }
+@media (hover: hover) and (min-width: 761px) {
+  .portfolio-pricing { width: var(--rest); transition: width .7s cubic-bezier(.22, 1, .36, 1); }
+  .portfolio-pricing:lang(en) { --rest: 9.7em; }
+  .portfolio-pricing:lang(en) .plan-link { padding-inline: 2.4em; }
+  .portfolio-price { opacity: 0; transform: translateX(16px); transition: opacity .2s, transform .7s cubic-bezier(.22, 1, .36, 1); }
+  .portfolio-pricing:has(.plan-link:is(:hover, :focus-visible)) { width: 100%; }
+  .plan-link:is(:hover, :focus-visible) > .portfolio-price { opacity: 1; transform: none; transition-delay: .16s, 0s; transition-duration: .35s, .7s; }
 }
-.portfolio-cycle button {
-  font: inherit;
-  font-size: 12px;
-  min-height: 24px;
-  padding: 0 7px;
-  border: none;
-  background: transparent;
-  border-radius: var(--radius-pill);
-  color: var(--ink);
-  cursor: pointer;
-}
-.portfolio-cycle [aria-pressed=true] { background: white; box-shadow: 0 2px 6px #0001; }
+@media (max-width: 960px) { .portfolio-pricing { max-width: 460px; } }
 @media (max-width: 760px) {
-  .portfolio-pricing { width: 100%; margin-top: 36px; }
-  .portfolio-purchase strong { font-size: 25px; }
-  .portfolio-purchase { font-size: 14px; }
+  .portfolio-pricing { max-width: none; margin-top: 32px; font-size: 16px; }
+  .portfolio-pricing .plan-link { min-height: 68px; padding: 0 22px; font-size: inherit; }
+  .portfolio-price { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-pricing, .portfolio-price { transition: none !important; }
 }
 .software-actions .button { background: var(--surface-soft); border-color: transparent; color: var(--ink); }
 

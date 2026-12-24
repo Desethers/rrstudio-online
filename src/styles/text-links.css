@@ -15,29 +15,26 @@
   45.01% { background-size: 0 1px; background-position: 0 100%; }
   100% { background-size: 100% 1px; background-position: 0 100%; }
 }
-/* The websites link also shows a gallery website underneath. Mouse and keyboard only. */
+/* The websites link also fans out three overlapping website projects. Mouse and keyboard only. */
 .home-tasks__website a { position: relative; }
-.home-tasks__website img { display: none; }
-@media (hover: hover) {
-  .home-tasks__website img {
-    display: block;
+.site-fan { display: none; }
+@media (hover: hover) and (min-width: 641px) {
+  .site-fan { display: block; position: absolute; z-index: 2; top: calc(100% + 16px); left: 50%; pointer-events: none; }
+  .site-fan img {
     position: absolute;
-    z-index: 2;
-    top: calc(100% + 12px);
-    left: 50%;
-    width: 280px;
-    height: auto;
+    top: 0;
+    left: -80px;
+    width: 160px;
     max-width: none;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 10px;
-    box-shadow: 0 0 0 1px #11111014, 0 18px 40px -18px #1111104d;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px #11111014, 0 18px 36px -20px #1111104d;
     opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -10px) scale(.94);
-    transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .25s;
+    transform: translateY(-10px) scale(.94);
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .25s;
   }
-  .home-tasks__website a:is(:hover, :focus-visible) img { opacity: 1; transform: translate(-50%, 0); }
+  .home-tasks__website a:is(:hover, :focus-visible) .site-fan img { opacity: 1; transform: none; }
+  .home-tasks__website a:is(:hover, :focus-visible) .site-fan img:nth-child(1) { transform: translate(-84px, 8px) rotate(-8deg); }
+  .home-tasks__website a:is(:hover, :focus-visible) .site-fan img:nth-child(3) { transform: translate(84px, 8px) rotate(8deg); }
 }
-@media (prefers-reduced-motion: reduce) { .home-tasks__website img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .site-fan img { transition: none; } }

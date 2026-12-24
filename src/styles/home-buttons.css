@@ -3,7 +3,6 @@ main:has(> .offers) {
   & > .hero .hero__actions a.button,
   & > .hero .hero__actions a.hero-project,
   & > .offers .offer-foot .plan-link,
-  & > .portfolio .portfolio-pricing .plan-link,
   & > .studio-statement .studio-card button.studio-card__more {
     display: inline-flex;
     align-items: center;

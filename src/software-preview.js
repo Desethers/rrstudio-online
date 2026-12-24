@@ -33,27 +33,6 @@ if (tablist) {
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
 
-  function setPeriod(period) {
-    for (const panel of panels) {
-      for (const price of panel.querySelectorAll("[data-plan-price]")) price.hidden = price.dataset.planPrice !== period;
-      for (const button of panel.querySelectorAll(".portfolio-cycle button")) {
-        button.setAttribute("aria-pressed", String(button.value === period));
-      }
-      const link = panel.querySelector(".plan-link");
-      const url = new URL(link.href);
-      url.searchParams.set("period", period);
-      link.href = url.href;
-    }
-  }
-
-  for (const panel of panels) {
-    const cycle = panel.querySelector(".portfolio-cycle");
-    for (const button of cycle.querySelectorAll("button")) {
-      button.addEventListener("click", () => setPeriod(button.value));
-    }
-    cycle.hidden = false;
-  }
-
   function activate(selected) {
     tabs.forEach((tab, i) => {
       const active = tab === selected;
