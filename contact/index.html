@@ -77,38 +77,35 @@
     </div>
     </header>
     <main class="cat">
-      <section class="cat-hero">
-        <h1>Let’s talk.</h1>
-        <p class="cat-lead">Tell us about your gallery and what you’d like to do. We reply by email to plan a short call, and we see together what makes sense.</p>
-      </section>
-      <section class="cat-section contact-form-wrap" id="contact">
-        <form class="contact-form" id="contact-form" novalidate data-lang="en" data-msgs='{"errName": "Enter your name.", "errEmail": "Enter a valid email address.", "errGallery": "Enter your gallery name.", "errMessage": "Tell us a little about what you’d like to do.", "failed": "The message couldn’t be sent. Try again, or write to studio@rrstudio.online.", "subject": "Contact", "greeting": "Hello R.R Studio,", "labels": ["Interested in", "Name", "Email", "Gallery", "Website"], "message": "How can we help?"}'>
+      <section class="contact-card" id="contact">
+        <header class="contact-head">
+          <h1>Let’s talk.</h1>
+          <p class="cat-lead">Tell us what you’d like to do. We reply by email.</p>
+        </header>
+        <form class="contact-form" id="contact-form" novalidate data-lang="en" data-msgs='{"errName": "Enter your name.", "errEmail": "Enter a valid email address.", "errGallery": "Enter your gallery name.", "errMessage": "Tell us a little about what you’d like to do.", "failed": "The message couldn’t be sent. Try again, or write to studio@rrstudio.online.", "subject": "Contact", "greeting": "Hello R.R Studio,", "labels": ["Interested in", "Name", "Email", "Gallery"], "message": "How can we help?"}'>
           <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <fieldset class="access-tools">
             <legend>I’m interested in</legend>
+            <label class="access-tool"><input type="checkbox" name="interest" value="Studio Membership" data-key="membership" /><span>Membership</span></label>
+            <label class="access-tool"><input type="checkbox" name="interest" value="Workshop" data-key="workshop" /><span>Workshop</span></label>
             <label class="access-tool"><input type="checkbox" name="interest" value="Software" data-key="tools" /><span>Software</span></label>
             <label class="access-tool"><input type="checkbox" name="interest" value="Tasks" data-key="tasks" /><span>Tasks</span></label>
-            <label class="access-tool"><input type="checkbox" name="interest" value="Workshop" data-key="workshop" /><span>Workshop</span></label>
-            <label class="access-tool"><input type="checkbox" name="interest" value="Studio Membership" data-key="membership" /><span>Studio Membership</span></label>
             <label class="access-tool"><input type="checkbox" name="interest" value="Website" data-key="website" /><span>Website</span></label>
           </fieldset>
           <div class="contact-row">
             <label class="access-field"><span>Name</span><input name="name" type="text" autocomplete="name" required /></label>
-            <label class="access-field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+            <label class="access-field"><span>Gallery</span><input name="gallery" type="text" autocomplete="organization" required /></label>
           </div>
-          <label class="access-field"><span>Gallery name</span><input name="gallery" type="text" autocomplete="organization" required /></label>
-          <label class="access-field"><span>Website <em>optional</em></span><input name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourgallery.com" /></label>
-          <label class="access-field"><span>How can we help?</span><textarea name="message" rows="4" placeholder="What you’d like to do, and the tools you use today (Artlogic, a spreadsheet, Gmail, WhatsApp…)" required></textarea></label>
+          <label class="access-field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label class="access-field"><span>Your message</span><textarea name="message" rows="3" placeholder="Prepare a catalogue, redo our website…" required></textarea></label>
           <p class="access-error" id="contact-error" role="alert" hidden></p>
-          <!-- TODO (R.R): add how quickly you usually reply, if you want to commit to it. -->
-          <button class="button contact-submit" type="submit">Send message</button>
-          <p class="access-note">We reply by email to plan a short call.</p>
+          <button class="button contact-submit" type="submit">Send</button>
+          <p class="cat-note">Or directly by <a href="mailto:studio@rrstudio.online">Email</a> · <a href="https://wa.me/33645642843?text=Hi%2C%20I%E2%80%99d%20like%20to%20talk%20about%20working%20together." target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
         </form>
         <div class="contact-done" id="contact-done" hidden tabindex="-1">
           <h2>Thank you.</h2>
-          <p class="cat-lead">We’ll reply by email to suggest a time to talk.</p>
+          <p class="cat-lead">We’ll reply by email to plan a short call.</p>
         </div>
-        <p class="cat-note">Prefer to write directly? <a href="mailto:studio@rrstudio.online">Email</a> · <a href="https://wa.me/33645642843?text=Hi%2C%20I%E2%80%99d%20like%20to%20talk%20about%20working%20together." target="_blank" rel="noopener noreferrer">WhatsApp</a> · Based in Paris, France. We work with galleries anywhere.</p>
       </section>
     </main>
     <footer class="big-footer big-footer--statement">

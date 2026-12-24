@@ -77,38 +77,35 @@
     </div>
     </header>
     <main class="cat">
-      <section class="cat-hero">
-        <h1>Parlons‑en.</h1>
-        <p class="cat-lead">Parlez‑nous de votre galerie et de ce que vous aimeriez faire. Nous vous répondons par e‑mail pour fixer un court échange, et nous voyons ensemble ce qui a du sens.</p>
-      </section>
-      <section class="cat-section contact-form-wrap" id="contact">
-        <form class="contact-form" id="contact-form" novalidate data-lang="fr" data-msgs='{"errName": "Indiquez votre nom.", "errEmail": "Indiquez une adresse e-mail valide.", "errGallery": "Indiquez le nom de votre galerie.", "errMessage": "Dites-nous en quelques mots ce que vous aimeriez faire.", "failed": "Le message n’a pas pu être envoyé. Réessayez, ou écrivez à studio@rrstudio.online.", "subject": "Contact", "greeting": "Bonjour R.R Studio,", "labels": ["Ce qui m’intéresse", "Nom", "E-mail", "Galerie", "Site"], "message": "Comment pouvons-nous vous aider ?"}'>
+      <section class="contact-card" id="contact">
+        <header class="contact-head">
+          <h1>Parlons‑en.</h1>
+          <p class="cat-lead">Dites‑nous ce que vous aimeriez faire. Nous vous répondons par e‑mail.</p>
+        </header>
+        <form class="contact-form" id="contact-form" novalidate data-lang="fr" data-msgs='{"errName": "Indiquez votre nom.", "errEmail": "Indiquez une adresse e-mail valide.", "errGallery": "Indiquez le nom de votre galerie.", "errMessage": "Dites-nous en quelques mots ce que vous aimeriez faire.", "failed": "Le message n’a pas pu être envoyé. Réessayez, ou écrivez à studio@rrstudio.online.", "subject": "Contact", "greeting": "Bonjour R.R Studio,", "labels": ["Ce qui m’intéresse", "Nom", "E-mail", "Galerie"], "message": "Comment pouvons-nous vous aider ?"}'>
           <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <fieldset class="access-tools">
             <legend>Ce qui m’intéresse</legend>
+            <label class="access-tool"><input type="checkbox" name="interest" value="Studio Membership" data-key="membership" /><span>Membership</span></label>
+            <label class="access-tool"><input type="checkbox" name="interest" value="Workshop" data-key="workshop" /><span>Workshop</span></label>
             <label class="access-tool"><input type="checkbox" name="interest" value="Logiciels" data-key="tools" /><span>Logiciels</span></label>
             <label class="access-tool"><input type="checkbox" name="interest" value="Tâches" data-key="tasks" /><span>À la carte</span></label>
-            <label class="access-tool"><input type="checkbox" name="interest" value="Workshop" data-key="workshop" /><span>Workshop</span></label>
-            <label class="access-tool"><input type="checkbox" name="interest" value="Studio Membership" data-key="membership" /><span>Studio Membership</span></label>
             <label class="access-tool"><input type="checkbox" name="interest" value="Website" data-key="website" /><span>Site web</span></label>
           </fieldset>
           <div class="contact-row">
             <label class="access-field"><span>Nom</span><input name="name" type="text" autocomplete="name" required /></label>
-            <label class="access-field"><span>E‑mail</span><input name="email" type="email" autocomplete="email" required /></label>
+            <label class="access-field"><span>Galerie</span><input name="gallery" type="text" autocomplete="organization" required /></label>
           </div>
-          <label class="access-field"><span>Nom de la galerie</span><input name="gallery" type="text" autocomplete="organization" required /></label>
-          <label class="access-field"><span>Site web <em>facultatif</em></span><input name="website" type="text" inputmode="url" autocomplete="url" placeholder="votregalerie.com" /></label>
-          <label class="access-field"><span>Comment pouvons‑nous vous aider ?</span><textarea name="message" rows="4" placeholder="Ce que vous aimeriez faire, et les outils que vous utilisez aujourd’hui (Artlogic, un tableur, Gmail, WhatsApp…)" required></textarea></label>
+          <label class="access-field"><span>E‑mail</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label class="access-field"><span>Votre message</span><textarea name="message" rows="3" placeholder="Préparer un catalogue, refaire notre site…" required></textarea></label>
           <p class="access-error" id="contact-error" role="alert" hidden></p>
-          <!-- TODO (R.R): ajouter ton délai de réponse habituel, si tu veux t’y engager. -->
-          <button class="button contact-submit" type="submit">Envoyer le message</button>
-          <p class="access-note">Nous vous répondons par e‑mail pour fixer un court échange.</p>
+          <button class="button contact-submit" type="submit">Envoyer</button>
+          <p class="cat-note">Ou directement par <a href="mailto:studio@rrstudio.online">E‑mail</a> · <a href="https://wa.me/33645642843?text=Bonjour%2C%20j%E2%80%99aimerais%20parler%20d%E2%80%99une%20collaboration." target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
         </form>
         <div class="contact-done" id="contact-done" hidden tabindex="-1">
           <h2>Merci.</h2>
-          <p class="cat-lead">Nous vous répondons par e‑mail pour vous proposer un moment d’échange.</p>
+          <p class="cat-lead">Nous vous répondons par e‑mail pour fixer un court échange.</p>
         </div>
-        <p class="cat-note">Vous préférez écrire directement ? <a href="mailto:studio@rrstudio.online">E‑mail</a> · <a href="https://wa.me/33645642843?text=Bonjour%2C%20j%E2%80%99aimerais%20parler%20d%E2%80%99une%20collaboration." target="_blank" rel="noopener noreferrer">WhatsApp</a> · Basé à Paris. Nous travaillons avec des galeries partout.</p>
       </section>
     </main>
     <footer class="big-footer big-footer--statement">

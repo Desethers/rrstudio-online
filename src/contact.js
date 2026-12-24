@@ -95,7 +95,6 @@ if (form) {
     form.message.closest("label").querySelector("span").textContent = fr ? "Votre besoin (facultatif)" : "Your needs (optional)";
     form.message.placeholder = fr ? "Quels outils utilisez-vous déjà ?" : "Which tools do you use today?";
     submit.textContent = trial ? (fr ? "Demander mon essai gratuit" : "Request my free trial") : fr ? "Demander mon devis" : "Request my quote";
-    form.querySelector(".access-note").textContent = fr ? "Sans engagement." : "No commitment.";
     done.querySelector(".cat-lead").textContent = trial ? (fr ? "Demande envoyée. Le studio vous écrira pour activer votre essai." : "Request sent. The studio will email you to activate your trial.") : fr ? "Votre demande de devis a été envoyée." : "Your quote request has been sent.";
     for (const link of document.querySelectorAll("a[hreflang]")) link.search = query;
   }
@@ -112,7 +111,6 @@ if (form) {
     form.message.closest("label").querySelector("span").textContent = fr ? "Votre besoin (facultatif)" : "Your needs (optional)";
     form.message.placeholder = fr ? "Décrivez votre configuration actuelle" : "Tell us about your current setup";
     submit.textContent = price ? (fr ? "Recevoir le tarif" : "Request pricing") : (fr ? "Demander une démo" : "Request a demo");
-    form.querySelector(".access-note").textContent = fr ? "Réponse par e-mail." : "We’ll reply by email.";
     done.querySelector(".cat-lead").textContent = fr ? "Votre demande pour " + product.name + " a bien été envoyée." : "Your request for " + product.name + " has been sent.";
     document.querySelector('.cat-note a[href^="mailto:"]').href = "mailto:studio@rrstudio.online?subject=" + encodeURIComponent(title);
     for (const alternate of document.querySelectorAll("a[hreflang]")) {
@@ -127,7 +125,7 @@ if (form) {
     list.textContent = text;
     const edit = document.createElement("a");
     edit.href = taskRoutes[lang];
-    edit.textContent = fr ? "Voir les autres logiciels" : "See other products";
+    edit.textContent = fr ? "Voir les autres tâches" : "See other tasks";
     summary.append(list, edit);
     const interests = form.querySelector(".access-tools");
     interests.hidden = true;
@@ -170,7 +168,6 @@ if (form) {
       name: form.name.value.trim(),
       email: form.email.value.trim(),
       gallery: form.gallery.value.trim(),
-      website: form.website.value.trim(),
       message: form.message.value.trim(),
     };
     if (!data.name) return showError(copy.errName, form.name);
@@ -180,8 +177,8 @@ if (form) {
 
     const subject = service ? `[${wanted}] ${data.gallery}` : trial ? "[trial] " + data.interest.join(", ") : product ? `[${product.id}/${intent}] ${product.name} — ${data.gallery}` : `${copy.subject} — ${data.gallery}`;
     if (!ACCESS_ENDPOINT) {
-      const [interestLabel, nameLabel, emailLabel, galleryLabel, websiteLabel] = copy.labels;
-      const body = `${copy.greeting}\n\n${hasPlan ? planText(plan, lang) + "\n" : hasQuote ? estimateText(quote, lang) + "\n" : ""}${data.message}\n\n${nameLabel}: ${data.name}\n${emailLabel}: ${data.email}\n${galleryLabel}: ${data.gallery}\n${websiteLabel}: ${data.website || "—"}\n${interestLabel}: ${data.interest.join(", ") || "—"}`;
+      const [interestLabel, nameLabel, emailLabel, galleryLabel] = copy.labels;
+      const body = `${copy.greeting}\n\n${hasPlan ? planText(plan, lang) + "\n" : hasQuote ? estimateText(quote, lang) + "\n" : ""}${data.message}\n\n${nameLabel}: ${data.name}\n${emailLabel}: ${data.email}\n${galleryLabel}: ${data.gallery}\n${interestLabel}: ${data.interest.join(", ") || "—"}`;
       window.location.href = `mailto:studio@rrstudio.online?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     } else {
       submit.disabled = true;
@@ -214,8 +211,16 @@ if (form) {
       saveSelection([]);
       history.replaceState(history.state, "", location.pathname);
     }
+    // The card folds down around the thank-you.
+    const card = form.closest(".contact-card");
+    const before = card.offsetHeight;
+    card.querySelector(".contact-head").hidden = true;
     form.hidden = true;
     done.hidden = false;
-    done.focus();
+    done.focus({ preventScroll: true });
+    if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "center" });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      card.animate([{ height: before + "px" }, { height: card.offsetHeight + "px" }], { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    }
   });
 }

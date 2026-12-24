@@ -52,7 +52,7 @@
   border-top: 1px solid var(--line);
   padding-block: var(--section-half-gap);
 }
-.cat-hero:has(+ .cat-section:not(.contact-form-wrap)) { padding-bottom: var(--section-half-gap); }
+.cat-hero:has(+ .cat-section) { padding-bottom: var(--section-half-gap); }
 .cat-section + .cat-cta { margin-top: var(--section-half-gap); }
 .cat-section h2,
 .cat-cta h2 {
@@ -322,80 +322,137 @@
 .cat-section .cat-list {
   margin-bottom: 0;
 }
-.contact-form-wrap {
-  border-top: 0;
-  padding-block: 8px 36px;
+/* One card holds the whole request: title, topics, four fields, one button. */
+.contact-card {
+  background: var(--surface-soft);
+  border-radius: 36px;
+  box-sizing: border-box;
+  margin: 24px auto 0;
+  max-width: 600px;
+  overflow: hidden;
+  padding: 44px 40px 32px;
+}
+.contact-head { margin-bottom: 28px; }
+.contact-card h1,
+.contact-done h2 {
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0;
+}
+.contact-card .cat-lead {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  margin-top: 12px;
+  text-wrap: balance;
 }
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 .contact-row {
   display: grid;
-  gap: 18px;
+  gap: 8px;
   grid-template-columns: 1fr 1fr;
 }
-.contact-form .access-field span {
-  margin-bottom: 6px;
+.contact-card .access-tools {
+  gap: 6px;
+  margin-bottom: 12px;
 }
-.contact-form .access-field input,
-.contact-form .access-field textarea {
-  /* 16px keeps iOS from zooming into the field on focus. */
+.contact-card .access-tools legend {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+.contact-card .access-tool span {
   background: #fff;
-  border-color: var(--line);
-  font-size: 16px;
-  padding: 9px 14px;
+  box-shadow: none;
+  font-size: 14px;
+  padding: 10px 15px;
 }
+.contact-card .access-tool:hover span { background: #ebebe9; }
+.contact-card .access-tool input:checked + span { background: var(--ink); }
+/* A field is a white block with its name inside; the whole block is clickable. */
+.contact-card .access-field {
+  background: #fff;
+  border-radius: 18px;
+  cursor: text;
+  min-width: 0;
+  padding: 12px 18px 13px;
+  transition: box-shadow 0.2s ease;
+}
+.contact-card .access-field:focus-within { box-shadow: 0 0 0 1.5px var(--ink); }
+.contact-card .access-field:has([aria-invalid="true"]) { box-shadow: 0 0 0 1.5px #c4352b; }
+.contact-card .access-field > span {
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.contact-card .access-field input,
+.contact-card .access-field textarea {
+  /* 16px keeps iOS from zooming into the field on focus. */
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  min-width: 0;
+  padding: 0;
+  resize: none;
+}
+.contact-card .access-field textarea {
+  field-sizing: content;
+  max-height: 320px;
+  min-height: 70px;
+}
+.contact-card .access-field input:autofill { box-shadow: inset 0 0 0 40px #fff; }
+.contact-card .access-error { margin: 4px 4px 0; }
 .contact-submit {
   align-self: stretch;
-  border-radius: 14px;
+  border-radius: 99px;
   cursor: pointer;
-  font-size: 15px;
-  padding: 16px 20px;
+  font-size: 16px;
+  margin-top: 8px;
+  padding: 19px 24px;
 }
-.contact-submit[disabled] {
-  opacity: 0.5;
+.contact-submit[disabled] { opacity: 0.5; }
+.contact-card .cat-note {
+  color: var(--muted);
+  margin-top: 14px;
+  text-align: center;
 }
-.contact-done {
-  padding: 8px 0 4px;
+.contact-card .cat-note a {
+  color: var(--ink);
+  text-underline-offset: 3px;
 }
-.contact-done h2 {
-  font-size: 28px;
-}
+.contact-done { outline: none; padding-bottom: 12px; }
+.contact-head[hidden],
 .contact-done[hidden],
 .contact-form[hidden] {
   display: none;
 }
-.contact-form-wrap .cat-note a {
-  color: var(--ink);
-  text-underline-offset: 3px;
-}
 @media (max-width: 640px) {
-  .contact-row {
-    grid-template-columns: 1fr;
+  .contact-card {
+    border-radius: 28px;
+    margin-inline: -8px;
+    margin-top: 0;
+    padding: 30px 16px 24px;
   }
-}
-/* Phones: the four interest pills fit on one line. */
-@media (max-width: 640px) {
-  .contact-form .access-tools {
-    gap: 6px;
-  }
-  .contact-form .access-tool span {
-    font-size: 12.5px;
-    padding: 7px 11px;
-  }
-}
-/* The dialog sizes its note with flex-basis; in this column form that became 180px of height. */
-.contact-form .access-note {
-  flex: none;
+  .contact-head,
+  .contact-done { padding-inline: 6px; }
+  .contact-card h1,
+  .contact-done h2 { font-size: 36px; }
 }
 
 .contact-form .access-tools[hidden] { display: none; }
 .contact-quote {
-  background: var(--surface-soft);
-  border-radius: 16px;
-  padding: 20px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 18px;
   font-size: 15px;
   line-height: 1.55;
 }
