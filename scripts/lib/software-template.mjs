@@ -249,7 +249,7 @@ export function offers(lang) {
             <h3 id="membership-title">${fr ? "On s’occupe de la tech de votre galerie." : "We look after your gallery’s technology."}</h3>
             <p class="offer-lead">${fr ? "IA, connexions, site et inventaire : vous demandez, le studio s’en charge, une demande à la fois. Les tâches à la carte et nos logiciels sont compris." : "AI, integrations, website and inventory: you ask, the studio takes care of it, one request at a time. One-off tasks and our software are included."}</p>
             <div class="offer-foot">
-              <p class="offer-price"><strong>${fr ? "700 € TTC par mois" : "€700 per month, VAT included"}</strong><span>${fr ? "Pendant six mois, pour les trois premières galeries. Tarif normal : 990 € par mois." : "For six months, for the first three galleries. Regular price: €990 per month."}</span></p>
+              <p class="offer-price"><strong>${fr ? "700 € TTC par mois" : "€700 per month, VAT included"}</strong><span>${fr ? "Puis 990 € après six mois." : "Then €990 after six months."}</span></p>
               <a class="plan-link" href="${contact}membership">${fr ? "Rencontrer le studio" : "Meet the studio"}</a>
             </div>
           </article>

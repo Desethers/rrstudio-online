@@ -11,6 +11,7 @@ import { ACCESS_ENDPOINT } from "./endpoint.js";
 import "./footer-form.js";
 import "./mobile-menu.js";
 import { initTaskWheel } from "./task-wheel.js";
+import { initWorkshopList } from "./workshop-list.js";
 import {
   BadgeCheck,
   BadgeEuro,
@@ -1246,6 +1247,7 @@ for (const card of document.querySelectorAll(".home-tasks .task-card")) {
   card.insertAdjacentHTML("beforeend", TASK_GLYPHS[card.dataset.previewId] || "");
 }
 initTaskWheel(document.querySelector(".task-wheel"));
+initWorkshopList(document.querySelector(".workshop-list"));
 
 
 createIcons({ icons: { BadgeCheck, BadgeEuro, Plug } });

@@ -10,7 +10,7 @@
     <link rel="alternate" hreflang="x-default" href="https://www.rrstudio.online" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="R.R Studio" />
-    <meta property="og:title" content="AI, software and services for art galleries — R.R Studio" />
+    <meta property="og:title" content="AI &amp; Technology for Art Galleries and Art Dealers | R.R Studio" />
     <meta
       property="og:description"
       content="R.R Studio helps art galleries use Claude and ChatGPT. Half-day workshop, monthly support, software and websites."
@@ -20,7 +20,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="AI, software and services for art galleries — R.R Studio" />
+    <meta name="twitter:title" content="AI &amp; Technology for Art Galleries and Art Dealers | R.R Studio" />
     <meta
       name="twitter:description"
       content="R.R Studio helps art galleries use Claude and ChatGPT. Half-day workshop, monthly support, software and websites."
@@ -33,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
-    <title>AI, software and services for art galleries — R.R Studio</title>
+    <title>AI &amp; Technology for Art Galleries and Art Dealers | R.R Studio</title>
     <script type="module" src="/src/main.js"></script>
     <!-- Site name for Google results (WebSite structured data, read from the home page). -->
     <script type="application/ld+json">
@@ -175,6 +175,14 @@
     },
     {
       "@type": "Question",
+      "name": "Who gets the launch price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first three galleries, for six months. The regular price is €990 per month."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Can we stop the Membership?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -237,7 +245,7 @@
               </div>
             </aside>
             </div>
-            <p class="hero__copy hero__copy--connected">Half a day to get started, or all year round.</p>
+            <p class="hero__copy hero__copy--connected">We work alongside art dealers and galleries to help them make the most of AI and digital tools in their everyday work.</p>
             <div class="hero__actions">
               <a class="button" href="/contact/?interest=workshop">Book a workshop</a>
               <a class="hero-project" href="#membership">Explore the Membership</a>
@@ -260,7 +268,7 @@
             <h3 id="membership-title">We look after your gallery’s technology.</h3>
             <p class="offer-lead">AI, integrations, website and inventory: you ask, the studio takes care of it, one request at a time. One-off tasks and our software are included.</p>
             <div class="offer-foot">
-              <p class="offer-price"><strong>€700 per month, VAT included</strong><span>For six months, for the first three galleries. Regular price: €990 per month.</span></p>
+              <p class="offer-price"><strong>€700 per month, VAT included</strong><span>Then €990 after six months.</span></p>
               <a class="plan-link" href="/contact/?interest=membership">Meet the studio</a>
             </div>
           </article>
@@ -279,12 +287,48 @@
       <!-- /offers -->
       <section class="first-tasks" aria-labelledby="first-tasks-title">
         <h2 id="first-tasks-title">What can you do in a Workshop?</h2>
-        <ul>
-          <li><h3>Prepare for a fair</h3><p>The list of works, with prices and images.</p></li>
-          <li><h3>Reply to a collector</h3><p>A draft with the right works, for you to review before sending.</p></li>
-          <li><h3>Fill in the inventory</h3><p>PDFs turned into artwork records.</p></li>
-          <li><h3>Write about an exhibition</h3><p>A first version of the text, based on your notes.</p></li>
-        </ul>
+        <div class="workshop-list">
+          <article>
+            <div class="wl-head">
+              <h3><button type="button" aria-expanded="true" aria-controls="workshop-topic-1"><span>Make AI your daily assistant</span><span class="wl-disc" aria-hidden="true"><span class="wl-plus"></span></span></button></h3>
+              <p>Bring artificial intelligence into your gallery’s everyday work.</p>
+            </div>
+            <div class="wl-fold" id="workshop-topic-1"><div>
+              <div class="wl-scene" aria-hidden="true"><img class="wl-wash" src="/mockups/paintings/ia-orana-maria-gauguin.jpg" alt="" loading="lazy" /><div class="wl-stage"><div class="wl-brief"><b>Your briefing</b><p>Claire Martin would like to see the exhibition on Thursday.</p><p>The shipper has confirmed the collection.</p><p>Two files to send before noon.</p></div></div></div>
+              <small>E.g. a daily briefing based on your emails.</small>
+            </div></div>
+          </article>
+          <article>
+            <div class="wl-head">
+              <h3><button type="button" aria-expanded="false" aria-controls="workshop-topic-2"><span>Automate repetitive tasks</span><span class="wl-disc" aria-hidden="true"><span class="wl-plus"></span></span></button></h3>
+              <p>Spend less time on administrative and operational work.</p>
+            </div>
+            <div class="wl-fold" id="workshop-topic-2"><div>
+              <div class="wl-scene" aria-hidden="true"><img class="wl-wash" src="/mockups/paintings/still-life-apples-primroses-cezanne.jpg" alt="" loading="lazy" /><div class="wl-stage"><div class="wl-pdf"><b>PDF</b><i></i><i></i><i></i><i></i><i></i></div><div class="wl-record"><img src="/mockups/paintings/still-life-apples-primroses-cezanne.jpg" alt="" loading="lazy" /><b>Still Life with Apples and Primroses</b><p>Paul Cézanne, c. 1890</p><p>Oil on canvas, 73 × 92.4 cm</p></div></div></div>
+              <small>E.g. artwork records created automatically from PDFs.</small>
+            </div></div>
+          </article>
+          <article>
+            <div class="wl-head">
+              <h3><button type="button" aria-expanded="false" aria-controls="workshop-topic-3"><span>Get more from your existing tools</span><span class="wl-disc" aria-hidden="true"><span class="wl-plus"></span></span></button></h3>
+              <p>Do more with your software without changing the way you work.</p>
+            </div>
+            <div class="wl-fold" id="workshop-topic-3"><div>
+              <div class="wl-scene" aria-hidden="true"><img class="wl-wash" src="/mockups/paintings/boating-manet.jpg" alt="" loading="lazy" /><div class="wl-stage"><div class="wl-talk"><div class="wl-query">Claire Martin</div><div class="wl-line"><img src="/logos/gmail.png" alt="" loading="lazy" /><p>Is the Manet painting still available?</p></div><div class="wl-line"><img src="/logos/whatsapp.svg" alt="" loading="lazy" /><p>I’ll stop by the gallery on Saturday.</p></div></div></div></div>
+              <small>E.g. finding past conversations with a collector from your CRM.</small>
+            </div></div>
+          </article>
+          <article>
+            <div class="wl-head">
+              <h3><button type="button" aria-expanded="false" aria-controls="workshop-topic-4"><span>Create your own workflows</span><span class="wl-disc" aria-hidden="true"><span class="wl-plus"></span></span></button></h3>
+              <p>Build ways of working that suit your team.</p>
+            </div>
+            <div class="wl-fold" id="workshop-topic-4"><div>
+              <div class="wl-scene" aria-hidden="true"><img class="wl-wash" src="/mockups/paintings/wheat-field-with-cypresses-van-gogh.jpg" alt="" loading="lazy" /><div class="wl-stage"><div class="wl-pick"><img src="/mockups/paintings/cypresses-van-gogh.jpg" alt="" loading="lazy" /><img src="/mockups/paintings/wheat-field-with-cypresses-van-gogh.jpg" alt="" loading="lazy" /><img src="/mockups/paintings/ia-orana-maria-gauguin.jpg" alt="" loading="lazy" /><b>Selection for Claire Martin</b></div></div></div>
+              <small>E.g. a personalised selection of works for a collector.</small>
+            </div></div>
+          </article>
+        </div>
       </section>
       <section class="studio-statement personal" id="studio" aria-label="About R.R Studio">
         <div class="studio-card">
@@ -593,6 +637,10 @@
           <details>
             <summary><span>Are one-off tasks included in the Membership?</span></summary>
             <p>Yes, one at a time. A new website or a migration is quoted separately.</p>
+          </details>
+          <details>
+            <summary><span>Who gets the launch price?</span></summary>
+            <p>The first three galleries, for six months. The regular price is €990 per month.</p>
           </details>
           <details>
             <summary><span>Can we stop the Membership?</span></summary>

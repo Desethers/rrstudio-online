@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="R.R Studio aide les galeries d’art à utiliser Claude et ChatGPT. Workshop d’une demi-journée, accompagnement mensuel, logiciels et sites web."
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="alternate" hreflang="en" href="https://www.rrstudio.online" />
+    <link rel="alternate" hreflang="fr" href="https://www.rrstudio.online/fr/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.rrstudio.online" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="R.R Studio" />
+    <meta property="og:title" content="IA, logiciels et services pour galeries d’art — R.R Studio" />
+    <meta
+      property="og:description"
+      content="R.R Studio aide les galeries d’art à utiliser Claude et ChatGPT. Workshop d’une demi-journée, accompagnement mensuel, logiciels et sites web."
+    />
+    <meta property="og:url" content="https://www.rrstudio.online/fr/" />
+    <meta property="og:image" content="https://www.rrstudio.online/images/og-image-fr.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IA, logiciels et services pour galeries d’art — R.R Studio" />
+    <meta
+      name="twitter:description"
+      content="R.R Studio aide les galeries d’art à utiliser Claude et ChatGPT. Workshop d’une demi-journée, accompagnement mensuel, logiciels et sites web."
+    />
+    <meta name="twitter:image" content="https://www.rrstudio.online/images/og-image-fr.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>IA, logiciels et services pour galeries d’art — R.R Studio</title>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "R.R Studio",
+  "url": "https://www.rrstudio.online/fr/",
+  "email": "studio@rrstudio.online",
+  "description": "R.R Studio aide les galeries d’art à utiliser Claude et ChatGPT. Workshop d’une demi-journée, accompagnement mensuel, logiciels et sites web.",
+  "areaServed": "Worldwide",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Paris",
+    "addressCountry": "FR"
+  },
+  "sameAs": [
+    "https://www.instagram.com/r.r.studio.paris/"
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": "R.R Studio"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "R.R Studio",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "url": "https://www.rrstudio.online/fr/#membership",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Studio Membership",
+          "description": "Accompagnement technique de votre galerie : IA, connexions, site et inventaire. Tâches à la carte et logiciels compris."
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 700,
+          "priceCurrency": "EUR",
+          "unitCode": "MON",
+          "valueAddedTaxIncluded": true
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://www.rrstudio.online/fr/#workshop",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 350,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": true
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Workshop",
+          "description": "Une demi-journée pour mettre Claude ou ChatGPT au travail sur un cas concret, avec vos documents."
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://www.rrstudio.online/fr/#products",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Logiciels",
+          "description": "Abonnements individuels"
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://www.rrstudio.online/fr/creation-site-galerie-art/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Création de sites web",
+          "description": "Un nouveau site ou une refonte complète pour présenter vos artistes, vos œuvres et vos expositions."
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://www.rrstudio.online/fr/taches/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Tâches à la carte",
+          "description": "Une exposition à publier, des œuvres à importer ou une fiche à corriger ? Choisissez une tâche et estimez son coût."
+        }
+      }
+    ]
+  },
+  "@id": "https://www.rrstudio.online/#organization"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Faut-il déjà utiliser Claude ou ChatGPT ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non, nous l’installons ensemble."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que deviennent nos données ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vous choisissez ce que l’IA peut consulter. Rien n’est connecté sans votre accord."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que veut dire « une demande à la fois » ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le studio termine une demande avant de commencer la suivante. Vous choisissez l’ordre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les tâches à la carte sont-elles comprises dans le Membership ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, une à la fois. Un nouveau site ou une migration font l’objet d’un devis séparé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qui bénéficie du tarif de lancement ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les trois premières galeries, pendant six mois. Le tarif normal est de 990 € par mois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on arrêter le Membership ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, avec un mois de préavis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je choisir un seul logiciel ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Chaque logiciel est disponible séparément, au mois ou à l’année, avec 14 jours d’essai sans carte bancaire. Ils sont tous inclus dans le Membership."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je commander une tâche sans abonnement ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Choisissez une ou plusieurs tâches à la carte. Le studio confirme le prix et le délai avant de commencer."
+      }
+    }
+  ]
+}
+    </script>
+    <style>
+      .faq details:first-child {
+        border-top: 0;
+      }
+      .quote {
+        border-top: 0;
+      }
+      .category-strip {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .category-link {
+        width: 100%;
+        grid-template-columns: 28px minmax(0, 1fr);
+        justify-content: stretch;
+        padding-right: 48px;
+        padding-left: 48px;
+      }
+      .category-link[data-category="website"] {
+        padding-left: 0;
+      }
+      .category-link:last-child {
+        padding-right: 0;
+      }
+      .category-link + .category-link {
+        border-left: 1px solid var(--border);
+      }
+      .category-link span {
+        max-width: none;
+      }
+      @media (max-width: 800px) {
+        .category-strip {
+          grid-template-columns: 1fr;
+        }
+        .category-link + .category-link {
+          border-left: 0;
+        }
+        .category-link:last-child {
+          padding-right: 0;
+        }
+        .category-link {
+          grid-template-columns: 28px minmax(0, 1fr);
+          justify-content: stretch;
+          padding-right: 0;
+          padding-left: 0;
+        }
+      }
+    </style>
+    <style>
+      .site-footer__nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      @media (max-width: 640px) {
+        .site-footer__nav {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/previews/workshop/home.css" />
+    <script type="module" src="/previews/workshop/home.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner">
+        <a class="brand" href="#top">R.R <span>Studio</span></a>
+        <nav class="nav" aria-label="Navigation principale"><a href="/fr/#workshop">Workshop</a><a href="/fr/#membership">Membership</a><a href="/fr/#products">Logiciels</a><a href="/fr/taches/">À la carte</a><a href="/fr/creation-site-galerie-art/">Sites web</a><a href="/fr/contact/">Contact</a></nav>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span><span></span></button>
+      </div>
+      <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <nav class="mobile-menu__nav" aria-label="Menu principal"><a class="mm-row" href="/fr/#workshop">Workshop</a><a class="mm-row" href="/fr/#membership">Membership</a><a class="mm-row" href="/fr/#products">Logiciels</a><a class="mm-row" href="/fr/taches/">À la carte</a><a class="mm-row" href="/fr/creation-site-galerie-art/">Sites web</a><a class="mm-row" href="/fr/contact/">Contact</a></nav>
+        <div class="mobile-menu__foot">
+          <p class="mobile-menu__lang"><span class="lang-current">FR</span><i aria-hidden="true">·</i><a href="/" hreflang="en" aria-label="View the site in English">EN</a></p>
+          <a href="mailto:studio@rrstudio.online">studio@rrstudio.online</a>
+        </div>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__layout">
+          <div class="hero__content">
+            <div class="hero-stage">
+            <h1 id="hero-title" aria-label="L’IA entre dans votre galerie. Le studio vous accompagne.">
+              <span class="hero-line"><span class="hero-line__l">L’IA entre</span><span class="hero-gap" aria-hidden="true"></span><span class="hero-line__r">dans votre galerie.</span></span>
+              <span class="hero-line"><span class="hero-line__l">Le studio</span><span class="hero-gap hero-gap--invoice" aria-hidden="true"></span><span class="hero-line__r">vous accompagne.</span></span>
+            </h1>
+            <aside class="service-estimate gallery-fold" tabindex="0" aria-label="Exemple de réservation reliée au site et à la messagerie">
+              <div class="gallery-front">
+                <div><strong>Galerie Rivage</strong><span>Expositions　Artistes</span></div>
+                <img src="/mockups/your-friends-large.jpg" alt="">
+              </div>
+              <div class="gallery-back">
+                <div><strong>Inventaire</strong><span>Œuvre réservée</span></div>
+                <div><strong>Site web</strong><span>Disponibilité mise à jour</span></div>
+                <div><strong>Gmail</strong><span>Brouillon à valider</span></div>
+              </div>
+            </aside>
+            </div>
+            <p class="hero__copy hero__copy--connected">Une demi-journée pour commencer, ou toute l’année à vos côtés.</p>
+            <div class="hero__actions">
+              <a class="button" href="/fr/contact/?interest=workshop">Réserver un workshop</a>
+              <a class="hero-project" href="#membership">Découvrir le Membership</a>
+            </div>
+            <ul class="reassurances" aria-label="Avantages du service">
+              <li><i data-lucide="badge-euro" aria-hidden="true"></i>Tarifs clairs</li>
+              <li><i data-lucide="badge-check" aria-hidden="true"></i>Un seul contact</li>
+              <li><i data-lucide="plug" aria-hidden="true"></i>Adapté à vos méthodes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- offers -->
+      <section class="offers" id="offers" aria-labelledby="offers-title">
+        <h2 class="offers-title" id="offers-title">Se faire accompagner</h2>
+        <div class="offers-grid">
+          <article class="offer offer--membership" id="membership" aria-labelledby="membership-title">
+            <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""><img src="/logos/gmail.png" alt=""><img src="/logos/whatsapp.svg" alt=""></div>
+            <p class="eyebrow">Studio Membership</p>
+            <h3 id="membership-title">On s’occupe de la tech de votre galerie.</h3>
+            <p class="offer-lead">IA, connexions, site et inventaire : vous demandez, le studio s’en charge, une demande à la fois. Les tâches à la carte et nos logiciels sont compris.</p>
+            <div class="offer-foot">
+              <p class="offer-price"><strong>700 € TTC par mois</strong><span>Puis 990 € après six mois.</span></p>
+              <a class="plan-link" href="/fr/contact/?interest=membership">Rencontrer le studio</a>
+            </div>
+          </article>
+          <article class="offer offer--workshop" id="workshop" aria-labelledby="workshop-title">
+            <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""></div>
+            <p class="eyebrow">Workshop</p>
+            <h3 id="workshop-title">Mettez l’IA au travail sur un cas concret.</h3>
+            <p class="offer-lead">Une demi-journée avec le studio, sur vos vrais documents. Votre équipe repart avec Claude ou ChatGPT configuré et sait s’en servir.</p>
+            <div class="offer-foot">
+              <p class="offer-price"><strong>350 € TTC</strong><span>La demi-journée.</span></p>
+              <a class="plan-link" href="/fr/contact/?interest=workshop">Réserver un workshop</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- /offers -->
+      <section class="first-tasks" id="workshop-sujets" aria-labelledby="first-tasks-title">
+        <h2 id="first-tasks-title">Que faire pendant un Workshop ?</h2>
+        <div class="wk"><div class="rail" tabindex="0" role="region" aria-label="Sujets de Workshop"><article><div class="scene s1" aria-hidden="true"><img class="wash" src="/mockups/paintings/ia-orana-maria-gauguin.jpg" alt=""><div class="stage"><div class="brief"><b>Votre briefing</b><p>Claire Martin souhaite visiter l’exposition jeudi.</p><p>Le transporteur confirme l’enlèvement.</p><p>Deux dossiers à envoyer avant midi.</p></div></div></div><div class="copy"><h3>Faire de l’IA votre assistant quotidien</h3><p>Intégrez l’intelligence artificielle aux activités quotidiennes de votre galerie.</p><small>Ex. : briefing quotidien à partir de vos e‑mails.</small></div></article><article><div class="scene s2" aria-hidden="true"><img class="wash" src="/mockups/paintings/still-life-apples-primroses-cezanne.jpg" alt=""><div class="stage"><div class="pdf"><b>PDF</b><i></i><i></i><i></i><i></i><i></i></div><div class="record"><img src="/mockups/paintings/still-life-apples-primroses-cezanne.jpg" alt=""><b>Nature morte aux pommes et primevères</b><p>Paul Cézanne, vers 1890</p><p>Huile sur toile, 73 × 92,4 cm</p></div></div></div><div class="copy"><h3>Automatiser vos tâches répétitives</h3><p>Réduisez le temps consacré aux tâches administratives et opérationnelles.</p><small>Ex. : création automatique de fiches d’œuvres à partir de PDF.</small></div></article><article><div class="scene s3" aria-hidden="true"><img class="wash" src="/mockups/paintings/boating-manet.jpg" alt=""><div class="stage"><div class="talk"><div class="query">Claire Martin</div><div class="line"><img src="/logos/gmail.png" alt=""><p>Le tableau de Manet est‑il encore disponible ?</p></div><div class="line"><img src="/logos/whatsapp.svg" alt=""><p>Je passe à la galerie samedi.</p></div></div></div></div><div class="copy"><h3>Mieux exploiter vos outils existants</h3><p>Enrichissez les usages de vos logiciels sans changer votre environnement de travail.</p><small>Ex. : retrouver les échanges avec un collectionneur depuis votre CRM.</small></div></article><article><div class="scene s4" aria-hidden="true"><img class="wash" src="/mockups/paintings/wheat-field-with-cypresses-van-gogh.jpg" alt=""><div class="stage"><div class="pick"><img src="/mockups/paintings/cypresses-van-gogh.jpg" alt=""><img src="/mockups/paintings/wheat-field-with-cypresses-van-gogh.jpg" alt=""><img src="/mockups/paintings/ia-orana-maria-gauguin.jpg" alt=""><b>Sélection pour Claire Martin</b></div></div></div><div class="copy"><h3>Créer vos propres workflows</h3><p>Construisez des méthodes de travail adaptées aux besoins de votre équipe.</p><small>Ex. : générer une sélection personnalisée d’œuvres pour un collectionneur.</small></div></article></div><div class="controls"><button type="button" aria-label="Sujet précédent">←</button><button type="button" aria-label="Sujet suivant">→</button></div></div>
+      </section>
+      <section class="studio-statement personal" id="studio" aria-label="À propos de R.R Studio">
+        <div class="studio-card">
+        <p class="eyebrow">Le studio</p>
+        <p class="studio-statement__text" id="studio-lead" data-reveal>Un studio, pas une agence.</p>
+        <div class="studio-statement__notes" id="studio-notes">
+          <p data-reveal>Vous parlez directement au studio qui construit vos outils. Nous suivons peu de galeries, pour bien connaître la vôtre.</p>
+          <p data-reveal>Nous regardons d’abord ce que permettent vos outils actuels. Si Claude ou ChatGPT peut préparer une réponse à partir des données que vous autorisez, inutile d’ajouter un logiciel. Vous gardez la main sur l’envoi.</p>
+        </div>
+          <button class="studio-card__more" type="button" aria-expanded="false" aria-controls="studio-notes"><span class="studio-card__label">Lire la suite</span><svg class="i-expand" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><svg class="i-collapse" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+        </div>
+      </section>
+      <!-- portfolio -->
+      <section class="portfolio" id="products" aria-labelledby="software-promo-title">
+        <p class="eyebrow">Logiciels</p>
+        <h2 id="software-promo-title">Quand Claude ou ChatGPT ne suffit pas</h2>
+        <p class="launch-note">Disponibles seuls, inclus dans le Membership. Deux mois offerts en paiement annuel.</p>
+        <div class="portfolio-tabs" role="tablist" aria-labelledby="software-promo-title" hidden>
+          <button type="button" role="tab" id="tab-assistant"
+            aria-controls="panel-assistant" aria-selected="false" tabindex="-1"
+            data-product="assistant"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>Assistant</button>
+          <button type="button" role="tab" id="tab-crm"
+            aria-controls="panel-crm" aria-selected="false" tabindex="-1"
+            data-product="crm"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/><path d="M7 21v-2a2 2 0 012-2h6a2 2 0 012 2v2"/><path d="M8 2v2"/><circle cx="12" cy="10" r="3"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>CRM</button>
+          <button type="button" role="tab" id="tab-good-artworks"
+            aria-controls="panel-good-artworks" aria-selected="true" tabindex="0"
+            data-product="good-artworks"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>Messagerie</button>
+          <button type="button" role="tab" id="tab-inventory"
+            aria-controls="panel-inventory" aria-selected="false" tabindex="-1"
+            data-product="inventory"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10"/><path d="M5 6h14"/><rect width="18" height="12" x="3" y="10" rx="2"/></svg>Inventaire</button>
+        </div>
+        <article id="panel-assistant" class="portfolio-panel">
+          <div class="portfolio-copy">
+            <h3><img class="portfolio-logo" src="/logos/the-daywork.svg" alt="The Daywork"></h3>
+            <p>Voyez qui attend une réponse aujourd’hui.</p>
+            <a class="plan-more" href="/fr/logiciels/assistant/" data-product="assistant" data-placement="portfolio" target="_blank" rel="noopener"><span>Découvrir The Daywork</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="portfolio-pricing">
+              <div class="portfolio-purchase">
+                <div aria-live="polite" aria-atomic="true">
+                  <span data-plan-price="monthly"><strong>9 €</strong> / mois</span>
+                  <span data-plan-price="annual" hidden><strong>90 €</strong> / an</span>
+                </div>
+                <div class="portfolio-cycle" role="group" aria-label="Période de facturation" hidden>
+                  <button type="button" value="monthly" aria-pressed="true">Mensuel</button>
+                  <button type="button" value="annual" aria-pressed="false">Annuel</button>
+                </div>
+              </div>
+              <a class="plan-link" href="/fr/contact/?plan=assistant&amp;intent=trial" data-inquiry="trial" data-product="assistant" data-placement="portfolio_trial">Essayer gratuitement</a>
+              <small>14 jours sans carte bancaire</small>
+            </div>
+          </div>
+          <div class="software-example" data-scene="assistant"><div class="product-scene product-scene--assistant" role="img" aria-label="La vue du matin : qui attend une réponse, sur quel canal et au sujet de quelle œuvre."><div class="ps-stage" aria-hidden="true">
+ <div class="ps-panel ps-gos ps-layer" style="--ps-delay:0s">
+  <span class="ps-gos__light"></span>
+  <div class="ps-gos__top"><span>Conversations</span><span class="ps-gos__links"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Connexions</span></div>
+  <p class="ps-gos__hello">Bonjour.</p>
+  <p class="ps-gos__sub">Retrouvez les échanges et les œuvres qui méritent votre attention.</p>
+  <div class="ps-gos__brief">
+   <div class="ps-gos__row"><span class="ps-gos__avatar">MB</span><span class="ps-gos__text"><span class="ps-gos__kicker">À reprendre <i class="ps-gos__chip"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp</i></span><b>Marie Beaumont attend une réponse au sujet de « Evening Field ».</b></span><span class="ps-gos__arrow"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+   <div class="ps-gos__work"><span class="ps-gos__img"><img src="/mockups/gmail/painting-01.jpg" alt="" /></span><span><small>Sacha Elron</small><em>Evening Field</em></span></div>
+  </div>
+  <p class="ps-gos__label">Votre rythme</p>
+  <p class="ps-gos__tabs"><span class="is-on">Aujourd’hui · 1</span><span>Semaine passée</span><span>Collectionneurs</span></p>
+ </div>
+            </div></div></div>
+        </article>
+        <article id="panel-crm" class="portfolio-panel">
+          <div class="portfolio-copy">
+            <h3><img class="portfolio-logo" src="/logos/collector-name.svg" alt="Collector Name"></h3>
+            <p>Retrouvez les œuvres présentées à un collectionneur.</p>
+            <a class="plan-more" href="/fr/logiciels/crm/" data-product="crm" data-placement="portfolio" target="_blank" rel="noopener"><span>Découvrir Collector Name</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="portfolio-pricing">
+              <div class="portfolio-purchase">
+                <div aria-live="polite" aria-atomic="true">
+                  <span data-plan-price="monthly"><strong>29 €</strong> / mois</span>
+                  <span data-plan-price="annual" hidden><strong>290 €</strong> / an</span>
+                </div>
+                <div class="portfolio-cycle" role="group" aria-label="Période de facturation" hidden>
+                  <button type="button" value="monthly" aria-pressed="true">Mensuel</button>
+                  <button type="button" value="annual" aria-pressed="false">Annuel</button>
+                </div>
+              </div>
+              <a class="plan-link" href="/fr/contact/?plan=crm&amp;intent=trial" data-inquiry="trial" data-product="crm" data-placement="portfolio_trial">Essayer gratuitement</a>
+              <small>14 jours sans carte bancaire</small>
+            </div>
+          </div>
+          <div class="software-example" data-scene="crm"><div class="product-scene" role="img" aria-label="Historique de trois échanges avec Marie">
+    <div class="ps-stage" aria-hidden="true"><div class="history-profile">
+      <div class="history-name"><span>MB</span><div>Marie Beaumont<small>Paris · France</small></div></div>
+      <div class="history-entry">
+    <img alt="" src="/mockups/gmail/painting-05.jpg">
+    <div><small>16 mai · Foire</small><p>Marie cherche de plus petits formats.</p></div>
+  </div><div class="history-entry">
+    <img alt="" src="/mockups/gmail/painting-01.jpg">
+    <div><small>7 juin · Visite d’atelier</small><p>Elle a vu Evening Field à l’atelier.</p></div>
+  </div><div class="history-entry">
+    <img alt="" src="/mockups/gmail/painting-08.jpg">
+    <div><small>11 juin · E-mail</small><p>Elle souhaite recevoir une vue d’installation.</p></div>
+  </div>
+    </div></div></div></div>
+        </article>
+        <article id="panel-good-artworks" class="portfolio-panel">
+          <div class="portfolio-copy">
+            <h3><img class="portfolio-logo" src="/logos/liquid-artwork.svg" alt="Liquid Artwork"></h3>
+            <p>Intégrez vos fiches d’œuvres dans vos <span class="portfolio-line">réponses Gmail et vos conversations WhatsApp.</span></p>
+            <a class="plan-more" href="https://goodart.works/fr/product/sales-conversations?utm_source=rrstudio&amp;utm_medium=referral&amp;utm_campaign=good-artworks&amp;utm_content=portfolio_fr" data-product="good-artworks" data-placement="portfolio" target="_blank" rel="noopener"><span>Découvrir Liquid Artwork</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="portfolio-pricing">
+              <div class="portfolio-purchase">
+                <div aria-live="polite" aria-atomic="true">
+                  <span data-plan-price="monthly"><strong>19 €</strong> / mois</span>
+                  <span data-plan-price="annual" hidden><strong>190 €</strong> / an</span>
+                </div>
+                <div class="portfolio-cycle" role="group" aria-label="Période de facturation" hidden>
+                  <button type="button" value="monthly" aria-pressed="true">Mensuel</button>
+                  <button type="button" value="annual" aria-pressed="false">Annuel</button>
+                </div>
+              </div>
+              <a class="plan-link" href="/fr/contact/?plan=good-artworks&amp;intent=trial" data-inquiry="trial" data-product="good-artworks" data-placement="portfolio_trial">Essayer gratuitement</a>
+              <small>14 jours sans carte bancaire</small>
+            </div>
+          </div>
+          <div class="software-example software-example--channels" data-scene="good-artworks">
+            <div class="software-channel" id="good-artworks-whatsapp"><div class="product-scene product-scene--whatsapp">
+  <div class="good-artworks-chat" role="group" aria-label="Exemple de conversation WhatsApp">
+    <div class="ga-message ga-message--incoming">
+      <p>Bonjour, avez-vous des peintures de Sacha Elron disponibles à moins de 10&nbsp;000&nbsp;€&nbsp;?</p>
+      <time datetime="11:45">11:45</time>
+    </div>
+    <div class="ga-message ga-message--reply">
+      <p>Bonjour, oui, plusieurs œuvres sont disponibles. Je vous envoie une sélection.</p>
+      <time datetime="11:47">11:47</time>
+    </div>
+    <figure class="ga-message ga-message--artwork">
+      <span class="ga-forwarded">Transféré</span>
+      <img src="/mockups/whatsapp/good-artworks/evening-field.jpg" alt="" width="1100" height="614" loading="lazy" />
+      <figcaption>
+        Sacha Elron<br>
+        Evening Field, 2023<br>
+        Acrylique<br>
+        180 × 180 cm<br>
+        10&nbsp;000&nbsp;€
+      </figcaption>
+      <time datetime="11:48">11:48</time>
+    </figure>
+  </div>
+</div></div>
+            <div class="software-channel" id="good-artworks-gmail"><div class="product-scene product-scene--gmail" role="img" aria-label="Un brouillon Gmail avec une œuvre et ses informations insérées, prêt à envoyer."><div class="ps-stage" aria-hidden="true">
+ <div class="ps-panel ps-compose-window">
+  <div class="ps-compose-body">
+   <p>Bonjour Marie,<br />voici l’œuvre dont vous parliez :</p>
+   <div class="ps-compose-artwork">
+    <img src="/mockups/whatsapp/good-artworks/evening-field.jpg" alt="" width="1100" height="614" loading="lazy" />
+    <div class="ps-compose-caption"><div><b>Sacha Elron</b><em>Evening Field, 2023</em></div><span class="ps-compose-inquire">Demander</span></div>
+    <div class="ps-compose-medium">Acrylique sur toile<br />180 × 180 cm</div>
+   </div>
+  </div>
+  <div class="ps-compose-toolbar">
+   <span class="ps-gmail-send">Envoyer<i>▾</i></span><span class="ps-gmail-format">Aa</span>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 15 6-6M8 17l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2-1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></svg>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M6 6h12v12"/></svg>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M8 9h1m6 0h1"/></svg>
+   <span class="ps-gmail-addon"><img src="/mockups/gmail/gallery-os.svg" alt="" /></span><span class="ps-gmail-more">⋮</span>
+  </div>
+ </div>
+            </div></div></div>
+            <div class="channel-picker" role="group" aria-label="Choisir un exemple Liquid Artwork" hidden>
+              <button type="button" aria-controls="good-artworks-whatsapp" aria-pressed="true"><img src="/logos/whatsapp.svg" width="16" height="16" alt="">WhatsApp</button>
+              <button type="button" aria-controls="good-artworks-gmail" aria-pressed="false"><img src="/logos/gmail.png" width="16" height="16" alt="">Gmail</button>
+            </div>
+          </div>
+        </article>
+        <article id="panel-inventory" class="portfolio-panel">
+          <div class="portfolio-copy">
+            <h3><img class="portfolio-logo" src="/logos/good-artworks.svg" alt="Good Artworks"></h3>
+            <p>Vérifiez les disponibilités, les réservations et les ventes.</p>
+            <a class="plan-more" href="/fr/logiciels/inventory/" data-product="inventory" data-placement="portfolio" target="_blank" rel="noopener"><span>Découvrir Good Artworks</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="portfolio-pricing">
+              <div class="portfolio-purchase">
+                <div aria-live="polite" aria-atomic="true">
+                  <span data-plan-price="monthly"><strong>39 €</strong> / mois</span>
+                  <span data-plan-price="annual" hidden><strong>390 €</strong> / an</span>
+                </div>
+                <div class="portfolio-cycle" role="group" aria-label="Période de facturation" hidden>
+                  <button type="button" value="monthly" aria-pressed="true">Mensuel</button>
+                  <button type="button" value="annual" aria-pressed="false">Annuel</button>
+                </div>
+              </div>
+              <a class="plan-link" href="/fr/contact/?plan=inventory&amp;intent=trial" data-inquiry="trial" data-product="inventory" data-placement="portfolio_trial">Essayer gratuitement</a>
+              <small>14 jours sans carte bancaire</small>
+            </div>
+          </div>
+          <div class="software-example" data-scene="inventory"><div class="product-scene product-scene--artwork" role="img" aria-label="La fiche œuvre d’Evening Field de Sacha Elron : détails, dimensions, statut et image principale."><div class="ps-stage" aria-hidden="true">
+ <div class="ps-panel ps-gr ps-layer" style="--ps-delay:0s">
+  <div class="ps-gr__head"><span class="ps-gr__back"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Œuvres</span><div class="ps-gr__title"><span><b>Evening Field</b><small>Sacha Elron <em>·</em> <i></i>Sur le site</small></span><span class="ps-gr__save">Enregistrer</span></div></div>
+  <div class="ps-gr__grid">
+   <div class="ps-gr__main">
+    <p class="ps-gr__group">Détails</p>
+    <div class="ps-gr__field"><label>Titre</label><span class="ps-gr__input">Evening Field</span></div>
+    <div class="ps-gr__field"><label>Artiste</label><span class="ps-gr__input">Sacha Elron<em><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Lié</em></span></div>
+    <div class="ps-gr__row"><div class="ps-gr__field ps-gr__field--year"><label>Année</label><span class="ps-gr__input">2023</span></div><div class="ps-gr__field"><label>Technique</label><span class="ps-gr__input">Acrylique sur toile</span></div></div>
+    <p class="ps-gr__group ps-gr__group--rule">Dimensions et statut</p>
+    <div class="ps-gr__field"><label>Dimensions</label><span class="ps-gr__dims"><span class="ps-gr__dim"><i>120</i><small>Hauteur</small></span><b>×</b><span class="ps-gr__dim"><i>120</i><small>Largeur</small></span><b>×</b><span class="ps-gr__dim"><i>4</i><small>Profondeur</small></span><span class="ps-gr__dim"><i>cm</i><small>Unité</small></span></span></div>
+    <div class="ps-gr__field"><label>Statut</label><span class="ps-gr__pills"><span class="is-on">Disponible</span><span>Réservée</span><span>Vendue</span></span></div>
+   </div>
+   <div class="ps-gr__media">
+    <p class="ps-gr__media-head"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.3-1.3a2.4 2.4 0 0 0-3.4 0L12 17"/><circle cx="16" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg>Images<span>3</span></p>
+    <span class="ps-gr__image"><img src="/mockups/gmail/painting-01.jpg" alt="" /><em><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Principale</em></span>
+    <span class="ps-gr__thumbs"><img src="/mockups/artworks/t1.jpg" alt="" /><img src="/mockups/artworks/t2.jpg" alt="" /><i>+</i></span>
+   </div>
+  </div>
+ </div>
+            </div></div></div>
+        </article>
+      </section>
+      <!-- /portfolio -->
+      <!-- tasks -->
+      <section class="tasks home-tasks" id="services" aria-labelledby="services-title">
+        <p class="eyebrow">À la carte</p>
+        <h2 id="services-title">Une tâche ponctuelle, sans abonnement</h2>
+        <div class="task-fan task-wheel">
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="fix-website-issue" style="--wheel-index:-3" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Site web</p>
+              <h3>Corriger un problème sur le site</h3>
+              <p class="task-price">190 €</p>
+              <p class="task-description">Quelque chose s’affiche mal ou ne fonctionne plus ? Le studio cherche et corrige un problème défini.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="collector-emails" style="--wheel-index:-2" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Supports de vente</p>
+              <h3>Préparer vos e-mails aux collectionneurs</h3>
+              <p class="task-price">290 €</p>
+              <p class="task-description">Transformer les informations sur vos œuvres en modèles d’e-mails prêts à utiliser pour les demandes et les relances.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="clean-records" style="--wheel-index:-1" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Inventaire</p>
+              <h3>Nettoyer 50 fiches d’œuvres</h3>
+              <p class="task-price">380 €</p>
+              <p class="task-description">Corriger les champs incohérents de 50 fiches d’œuvres existantes au maximum.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="publish-exhibition" style="--wheel-index:0" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Site web</p>
+              <h3>Publier une exposition</h3>
+              <p class="task-price">250 €</p>
+              <p class="task-description">Textes, images et dates transformés en page d’exposition publiée.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="import-artworks" style="--wheel-index:1" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Inventaire</p>
+              <h3>Importer 50 œuvres</h3>
+              <p class="task-price">490 €</p>
+              <p class="task-description">Importer jusqu’à 50 lignes structurées depuis un tableur dans votre inventaire existant.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="art-fair" style="--wheel-index:2" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Supports de vente</p>
+              <h3>Préparer ma galerie pour une foire</h3>
+              <p class="task-price">490 €</p>
+              <p class="task-description">Mettre à jour les œuvres de la foire, publier la page, vérifier les prix et préparer un e-mail aux collectionneurs.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="seo-check" style="--wheel-index:3" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Visibilité</p>
+              <h3>Améliorer votre visibilité sur Google</h3>
+              <p class="task-price">350 €</p>
+              <p class="task-description">Améliorer le SEO de votre site pour que les collectionneurs vous trouvent. Sans promesse de classement.</p>
+            </div>
+          </a>
+          <a class="task-card has-glyph" href="/fr/taches/" data-preview-id="ai-search" style="--wheel-index:4" draggable="false">
+            <div class="task-card__body">
+              <p class="task-category">Visibilité</p>
+              <h3>Préparer votre galerie à la recherche par IA</h3>
+              <p class="task-price">390 €</p>
+              <p class="task-description">Aider les outils de recherche par IA à mieux découvrir et comprendre votre galerie, vos artistes et vos expositions.</p>
+            </div>
+          </a>
+        </div>
+        <a class="task-catalogue-toggle" href="/fr/taches/">Voir toutes les tâches <span aria-hidden="true">→</span></a>
+        <p class="home-tasks__website">Un nouveau site ?<br>Le studio le conçoit sur devis. <a href="/fr/creation-site-galerie-art/">Découvrir les sites web</a></p>
+      </section>
+      <!-- /tasks -->
+      <section class="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions.</h2>
+        <div class="faq__items">
+          <details>
+            <summary><span>Faut-il déjà utiliser Claude ou ChatGPT ?</span></summary>
+            <p>Non, nous l’installons ensemble.</p>
+          </details>
+          <details>
+            <summary><span>Que deviennent nos données ?</span></summary>
+            <p>Vous choisissez ce que l’IA peut consulter. Rien n’est connecté sans votre accord.</p>
+          </details>
+          <details>
+            <summary><span>Que veut dire « une demande à la fois » ?</span></summary>
+            <p>Le studio termine une demande avant de commencer la suivante. Vous choisissez l’ordre.</p>
+          </details>
+          <details>
+            <summary><span>Les tâches à la carte sont-elles comprises dans le Membership ?</span></summary>
+            <p>Oui, une à la fois. Un nouveau site ou une migration font l’objet d’un devis séparé.</p>
+          </details>
+          <details>
+            <summary><span>Qui bénéficie du tarif de lancement ?</span></summary>
+            <p>Les trois premières galeries, pendant six mois. Le tarif normal est de 990 € par mois.</p>
+          </details>
+          <details>
+            <summary><span>Peut-on arrêter le Membership ?</span></summary>
+            <p>Oui, avec un mois de préavis.</p>
+          </details>
+          <details>
+            <summary><span>Puis-je choisir un seul logiciel ?</span></summary>
+            <p>Oui. Chaque logiciel est disponible séparément, au mois ou à l’année, avec 14 jours d’essai sans carte bancaire. Ils sont tous inclus dans le Membership.</p>
+          </details>
+          <details>
+            <summary><span>Puis-je commander une tâche sans abonnement ?</span></summary>
+            <p>Oui. Choisissez une ou plusieurs tâches à la carte. Le studio confirme le prix et le délai avant de commencer.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="big-footer big-footer--statement">
+      <div class="big-footer__hero">
+        <p class="big-footer__headline">Faites entrer l’IA <br />dans votre galerie.</p>
+        <p class="big-footer__sub">Quelle tâche prend trop de temps à votre galerie ? <br />Parlons-en.</p>
+      </div>
+      <div class="big-footer__contact-row big-footer__contact-row--glyph">
+        <div class="cg cg--mail">
+          <span class="cg__tag">À : studio@rrstudio.online</span>
+          <div class="cg__card">
+            <p class="cg__label">Nouveau message</p>
+            <form class="big-footer__form cg__form" novalidate data-lang="fr" data-msgs='{"ok": "Merci, je reviens vers vous.", "invalid": "Indiquez une adresse e-mail valide.", "failed": "L’envoi a échoué. Réessayez, ou écrivez à studio@rrstudio.online."}'>
+              <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="big-footer__field">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+              <input type="email" name="email" placeholder="Votre e-mail" aria-label="Votre e-mail" autocomplete="email" required />
+              <button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+              <p class="big-footer__status" role="status">Nous utilisons votre e‑mail uniquement pour vous répondre.</p>
+            </form>
+          </div>
+        </div>
+        <a class="cg cg--wa" href="https://wa.me/33645642843?text=Bonjour%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer">
+          <span class="cg__tag cg__tag--wa-header"><img class="cg__avatar" src="/logos/whatsapp.svg" alt="" width="28" height="28" /><span class="cg__who"><b>R.R Studio</b><small>en ligne</small></span></span>
+          <span class="cg__card">
+            <span class="cg__bubble"><img class="cg__bubble-shadow" src="/footer/wa-bubble-shadow.svg" alt="" width="686" height="130" /><img class="cg__bubble-fill" src="/footer/wa-bubble.svg?v=5" alt="" width="687" height="128" /><span class="cg__msg">Bonjour, j’aimerais parler de mon projet.</span><span class="cg__meta">11:47<img src="/footer/wa-read.svg" alt="" width="29" height="20" /></span></span>
+            <span class="cg__open">Ouvrir WhatsApp <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      </div>
+      <nav class="big-footer__nav big-footer__nav--split" aria-label="Pied de page">
+        <div class="big-footer__nav-left">
+          <div>
+            <p class="big-footer__group">Logiciels</p>
+            <!-- software-links -->
+            <a href="/fr/logiciels/">Tous les tarifs</a>
+            <a href="/fr/logiciels/assistant/" data-product="assistant" data-placement="footer">The Daywork</a>
+            <a href="/fr/logiciels/crm/" data-product="crm" data-placement="footer">Collector Name</a>
+            <a href="https://goodart.works/fr/product/sales-conversations?utm_source=rrstudio&amp;utm_medium=referral&amp;utm_campaign=good-artworks&amp;utm_content=footer_fr" data-product="good-artworks" data-placement="footer">Liquid Artwork</a>
+            <a href="/fr/logiciels/inventory/" data-product="inventory" data-placement="footer">Good Artworks</a>
+            <!-- /software-links -->
+          </div>
+          <div>
+            <p class="big-footer__group">Services</p>
+            <a href="/fr/taches/">Tâches et tarifs</a>
+            <a href="/fr/#membership">Studio Membership</a>
+            <a href="/fr/creation-site-galerie-art/">Création de sites web pour galeries d’art</a>
+            <a href="/fr/referencement-galerie-art/">SEO pour galeries d’art</a>
+            <a href="/fr/migration-inventaire-art/">Gestion et migration d’inventaire d’œuvres d’art</a>
+            <a href="/art-advisor-websites/">Solutions digitales pour art advisors</a>
+          </div>
+        </div>
+        <!-- studio-links -->
+        <div>
+          <p class="big-footer__group">Studio et guides</p>
+          <a href="/fr/approach/">Notre approche</a>
+          <a href="/fr/what-we-do/">Tous les services</a>
+          <a href="/fr/use-cases/">Cas d’usage</a>
+          <a href="/fr/guides/">Tous les guides</a>
+          <a href="/fr/guides/prix-site-galerie-art/">Prix d’un site de galerie</a>
+          <a href="/fr/guides/alternatives-artlogic/">Alternatives à Artlogic</a>
+          <a href="/fr/chatgpt-galerie-art/">ChatGPT et les galeries d’art</a>
+        </div>
+        <!-- /studio-links -->
+        <div class="big-footer__connect">
+          <p class="big-footer__group">Contact</p>
+          <a href="mailto:studio@rrstudio.online"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>E‑mail</a>
+          <a href="https://wa.me/33645642843?text=Bonjour%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a>
+          <a href="https://www.instagram.com/r.r.studio.paris" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        </div>
+      </nav>
+      <div class="big-footer__meta">
+        <span class="big-footer__lang"><span class="lang-current">FR</span><i aria-hidden="true">·</i><a href="/" hreflang="en" aria-label="View the site in English">EN</a></span>
+        <span>© 2026 R.R Studio · Paris, France</span>
+      </div>
+    </footer>
+    <dialog class="access-modal" id="access-modal" aria-labelledby="access-title">
+      <button class="modal-close" type="button" aria-label="Fermer">×</button>
+      <form class="access-form" id="access-form" novalidate>
+        <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="access-eyebrow">En parler</p>
+        <h2 id="access-title">Parlons de votre galerie</h2>
+        <p class="access-lead">Chaque galerie fonctionne différemment : nous commençons par un court échange sur votre façon de travailler. Parlez‑nous un peu de votre galerie.</p>
+        <fieldset class="access-tools">
+          <legend>Les logiciels qui vous intéressent</legend>
+          <!-- software-options -->
+          <label class="access-tool"><input type="checkbox" name="tools" value="The Daywork" /><span>The Daywork</span></label>
+          <label class="access-tool"><input type="checkbox" name="tools" value="Collector Name" /><span>Collector Name</span></label>
+          <label class="access-tool"><input type="checkbox" name="tools" value="Liquid Artwork" /><span>Liquid Artwork</span></label>
+          <label class="access-tool"><input type="checkbox" name="tools" value="Good Artworks" /><span>Good Artworks</span></label>
+          <!-- /software-options -->
+        </fieldset>
+        <label class="access-field"><span>Nom de la galerie</span><input name="gallery" type="text" autocomplete="organization" required /></label>
+        <label class="access-field"><span>E‑mail</span><input name="email" type="email" autocomplete="email" required /></label>
+        <label class="access-field"><span>Site web <em>facultatif</em></span><input name="website" type="text" inputmode="url" autocomplete="url" placeholder="votregalerie.com" /></label>
+        <label class="access-field"><span>Où sont vos œuvres aujourd’hui ? <em>facultatif</em></span><textarea name="message" rows="3" placeholder="Artlogic, un tableur, votre site…"></textarea></label>
+        <p class="access-error" id="access-error" role="alert" hidden></p>
+        <div class="access-actions">
+          <button class="button" type="submit">Demander un échange</button>
+          <p class="access-note">Nous vous répondons par e‑mail pour fixer un court échange et voir ensemble si c’est adapté.</p>
+        </div>
+      </form>
+      <div class="access-done" id="access-done" hidden tabindex="-1">
+        <p class="access-eyebrow">En parler</p>
+        <h2>Merci.</h2>
+        <p class="access-lead">Nous vous répondons par e‑mail pour vous proposer un moment d’échange.</p>
+        <button class="button" type="button" data-access-close>Fermer</button>
+      </div>
+    </dialog>
+    <nav class="compare" aria-label="Comparer les deux formes"><a href="/previews/accueil-carrousel/#workshop-sujets" aria-current="page">Carrousel</a><a href="/fr/">Liste (accueil)</a></nav>
+  </body>
+</html>

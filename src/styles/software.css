@@ -485,7 +485,8 @@
   letter-spacing: -.025em;
 }
 .offers-title, #first-tasks-title { text-align: center; margin-bottom: clamp(28px, 3.5vw, 48px); }
-.offers-grid { display: grid; grid-template-columns: 6fr 5fr; gap: 20px; }
+/* Two equal cards sharing the same rows, so titles, texts, prices and buttons line up. */
+.offers-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 .offer {
   display: flex;
   flex-direction: column;
@@ -500,20 +501,26 @@
 .offer-marks img { box-sizing: border-box; width: 42px; height: 42px; padding: 9px; object-fit: contain; background: white; border-radius: 12px; }
 .offer .eyebrow { margin: 0 0 14px; text-align: left; color: #666; }
 .offer--membership .eyebrow { color: #bbb; }
-.offer h3 { margin: 0; font-size: clamp(26px, 2.5vw, 34px); font-weight: 500; line-height: 1.14; text-wrap: balance; }
+.offer h3 { margin: 0; max-width: 13em; font-size: clamp(26px, 2.5vw, 34px); font-weight: 500; line-height: 1.14; text-wrap: balance; }
 .offer-lead { margin: 18px 0 36px; max-width: 44ch; font-size: 18px; line-height: 1.5; color: #555; }
 .offer--membership .offer-lead { color: #ccc; }
-.offer-foot { margin-top: auto; width: 100%; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px; }
-.offer-price { flex: 1 1 220px; margin: 0; }
-.offer-price strong { display: block; font-size: 20px; font-weight: 500; }
+.offer-foot { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.offer-price { margin: 0; }
+.offer-price strong { display: block; white-space: nowrap; font-size: 20px; font-weight: 500; }
 .offer-price span { display: block; margin-top: 6px; max-width: 36ch; font-size: 15px; line-height: 1.45; color: #666; }
 .offer--membership .offer-price span { color: #bbb; }
+@media (min-width: 801px) {
+  .offer { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-items: start; }
+}
+@media (max-width: 1080px) {
+  .offer-foot { flex-direction: column; align-items: flex-start; }
+}
 .offer--membership .plan-link { background: white; color: var(--ink); font-weight: 500; }
-.first-tasks { padding-top: 0; }
-.first-tasks ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.first-tasks li { padding: 26px; border-radius: 22px; background: var(--surface-warm); }
-.first-tasks li h3 { margin: 0 0 10px; font-size: 18px; font-weight: 500; line-height: 1.25; }
-.first-tasks li p { margin: 0; font-size: 16px; line-height: 1.5; color: #555; }
+/* The home breathes more than the inner pages. */
+main:has(> .offers) > section:not(.hero) {
+  --section-gap: clamp(176px, 22vw, 320px);
+  --section-half-gap: calc(var(--section-gap) / 2);
+}
 .price-directory { max-width: 960px; text-align: center; }
 .rate-row { border-top: 1px solid var(--border); padding: 32px 0; text-align: left; display: grid; grid-template-columns: 1fr 110px auto; align-items: center; gap: 32px; }
 .rate-row img { display: block; height: 42px; max-width: 200px; object-fit: contain; object-position: left; }
@@ -522,16 +529,14 @@
 .membership-invite { display: block; background: var(--ink); color: white; padding: 32px; border-radius: 22px; }
 .membership-invite span { color: #ccc; margin-inline: auto; }
 @media (max-width: 800px) {
-  .offers-grid { grid-template-columns: 1fr; }
+  .offers-grid { grid-template-columns: 1fr; gap: 20px; }
   .offer { padding: 28px 24px; border-radius: 22px; }
   .offer-lead { font-size: 17px; }
-  .first-tasks ul { grid-template-columns: 1fr 1fr; gap: 12px; }
   .rate-row { grid-template-columns: 1fr auto; gap: 20px 12px; }
   .rate-row > div:first-child { grid-column: 1/-1; }
   .rate-row .plan-link { padding-inline: 16px; }
   .price-directory { padding: 60px 20px; }
 }
-@media (max-width: 520px) { .first-tasks ul { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .offers, .first-tasks { padding-inline: 0; }
 }
