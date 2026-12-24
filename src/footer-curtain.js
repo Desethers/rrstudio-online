@@ -1,14 +1,19 @@
 import "./styles/footer-curtain.css";
 
-/* Home footer: pure CSS sticky, this file only measures the footer and keeps keyboard focus in view. */
+/* Footer: pure CSS sticky, this file only measures the footer and keeps keyboard focus in view. */
 export function initFooterCurtain() {
   const root = document.documentElement;
-  const main = document.querySelector("main:has(> .offers)");
+  const main = document.querySelector(".header ~ main");
   const footer = document.querySelector(".big-footer");
   if (!main || !footer || root.dataset.component || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  new ResizeObserver(() => root.style.setProperty("--footer-height", `${footer.offsetHeight}px`)).observe(footer);
-  root.style.setProperty("--footer-height", `${footer.offsetHeight}px`);
+  const measure = () => {
+    root.style.setProperty("--footer-height", `${footer.offsetHeight}px`);
+    root.style.setProperty("--page-width", `${root.clientWidth}px`);
+  };
+  new ResizeObserver(measure).observe(footer);
+  addEventListener("resize", measure);
+  measure();
   root.classList.add("has-curtain");
 
   // A link reached with Tab may still be under the page: lift the page off it.

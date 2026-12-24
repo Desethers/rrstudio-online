@@ -1,27 +1,36 @@
-/* Home: the page lifts like a curtain and uncovers the black footer waiting underneath.
+/* The page lifts like a curtain and uncovers the black footer waiting underneath.
  * footer-curtain.js adds the class; without it the footer simply follows the page. */
 .has-curtain {
   .header,
   main {
     position: relative;
     z-index: 1;
-    background: white;
   }
-  /* Bleed over the seam below the header and the screen edges: at some zoom levels the footer would show there. */
-  .header { z-index: 95; box-shadow: 0 0 0 3px white; }
-  /* The white page runs the full width so the footer never shows at its sides; the content keeps its column. */
-  main {
-    box-sizing: border-box;
-    max-width: none;
-    padding-inline: max(10px, calc(50% - 630px));
+  /* Bleed over the seam below the header: at some zoom levels the footer would show there. */
+  .header { z-index: 95; background: white; box-shadow: 0 0 0 3px white; }
+  /* The white sheet runs the full width behind the page, whatever the width of its column. */
+  main::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--page-width);
+    transform: translateX(-50%);
+    background: white;
     border-radius: 0 0 40px 40px;
     box-shadow: 3px 0 white, -3px 0 white;
+    pointer-events: none;
   }
+  /* The sheet always ends below the first screen, and keeps the margin of its last block. */
+  main { min-height: calc(100svh - 24px); }
+  main::after { content: ""; display: table; }
   /* A footer taller than the screen is held by its top edge, then scrolls on as usual. */
   .big-footer {
     position: sticky;
     z-index: 0;
     bottom: min(0px, calc(100svh - var(--footer-height)));
   }
-  @media (max-width: 640px) { main { padding-inline: 18px; border-radius: 0 0 28px 28px; } }
+  @media (max-width: 640px) { main::before { border-radius: 0 0 28px 28px; } }
 }

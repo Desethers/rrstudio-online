@@ -327,11 +327,21 @@
   background: var(--surface-soft);
   border-radius: 36px;
   box-sizing: border-box;
-  margin: 24px auto 0;
+  margin: 0 auto;
   max-width: 600px;
   overflow: hidden;
   padding: 44px 40px 32px;
 }
+/* The card sits in the middle of the first screen, so the footer waits below it. */
+.cat:has(> .contact-card) {
+  align-content: center;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: calc(100svh - 24px);
+  padding-block: 24px 88px;
+}
+.contact-card { width: 100%; }
 .contact-head { margin-bottom: 28px; }
 .contact-card h1,
 .contact-done h2 {
@@ -439,7 +449,7 @@
   .contact-card {
     border-radius: 28px;
     margin-inline: -8px;
-    margin-top: 0;
+    width: auto;
     padding: 30px 16px 24px;
   }
   .contact-head,
