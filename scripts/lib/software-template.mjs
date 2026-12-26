@@ -85,8 +85,7 @@ export function portfolio(lang) {
           ${product.id === liquidArtwork.id ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>`}
         </article>`);
   return `<section class="portfolio" id="products" aria-labelledby="software-promo-title">
-        <p class="eyebrow">${fr ? "Logiciels" : "Software"}</p>
-        <h2 id="software-promo-title">${fr ? "Quand Claude ou ChatGPT ne suffit pas" : "When Claude or ChatGPT isn’t enough"}</h2>
+        <h2 id="software-promo-title">${fr ? "Les logiciels du studio" : "The studio’s software"}</h2>
         <p class="launch-note">${fr ? "Disponibles seuls, inclus dans le Membership. Deux mois offerts en paiement annuel." : "Available separately, included in the Membership. Get two months free with annual billing."}</p>
         <div class="portfolio-tabs" role="tablist" aria-labelledby="software-promo-title" hidden>
           ${tabs.join("\n          ")}
