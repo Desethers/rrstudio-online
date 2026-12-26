@@ -85,8 +85,8 @@ export function portfolio(lang) {
           ${product.id === liquidArtwork.id ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>`}
         </article>`);
   return `<section class="portfolio" id="products" aria-labelledby="software-promo-title">
-        <h2 id="software-promo-title">${fr ? "Les logiciels du studio" : "The studio’s software"}</h2>
-        <p class="launch-note">${fr ? "Disponibles seuls, inclus dans le Membership. Deux mois offerts en paiement annuel." : "Available separately, included in the Membership. Get two months free with annual billing."}</p>
+        <h2 id="software-promo-title">${fr ? "Des logiciels pensés pour le quotidien des galeries." : "Software designed around the way galleries work."}</h2>
+        <p class="launch-note">${fr ? "Des outils dédiés à la gestion de vos œuvres, de vos contacts et de vos échanges. Disponibles individuellement ou inclus dans le Membership." : "Small, dedicated tools for managing artworks, collectors and conversations. Available individually or included in your Membership."}</p>
         <div class="portfolio-tabs" role="tablist" aria-labelledby="software-promo-title" hidden>
           ${tabs.join("\n          ")}
         </div>
@@ -234,8 +234,8 @@ export function offers(lang) {
           <article class="offer offer--membership" id="membership" aria-labelledby="membership-title">
             <div class="offer-marks" aria-hidden="true"><img src="/logos/claude.svg" alt=""><img src="/logos/chatgpt.svg" alt=""><img src="/logos/gmail.png" alt=""><img src="/logos/whatsapp.svg" alt=""></div>
             <p class="eyebrow">Studio Membership</p>
-            <h3 id="membership-title">${fr ? "On s’occupe de la tech de votre galerie." : "We look after your gallery’s technology."}</h3>
-            <p class="offer-lead">${fr ? "IA, connexions, site et inventaire : vous demandez, le studio s’en charge, une demande à la fois. Les tâches à la carte et nos logiciels sont compris." : "AI, integrations, website and inventory: you ask, the studio takes care of it, one request at a time. One-off tasks and our software are included."}</p>
+            <h3 id="membership-title">${fr ? "Le partenaire technologique de votre galerie." : "Your gallery’s dedicated technology partner."}</h3>
+            <p class="offer-lead">${fr ? "Deux journées par mois consacrées à votre galerie. De l’amélioration de votre site à la connexion de votre inventaire, en passant par l’intégration de l’IA, nous travaillons aux côtés de votre équipe." : "Two days every month dedicated to your gallery. From improving your website to connecting your inventory or introducing AI, we work directly with your team."}</p>
             <div class="offer-foot">
               <p class="offer-price"><strong>${fr ? "700 € TTC par mois" : "€700 per month, VAT included"}</strong><span>${fr ? "Deux journées par mois." : "Two days a month."}</span></p>
               <a class="plan-link" href="${contact}membership">${fr ? "Rencontrer le studio" : "Meet the studio"}</a>
@@ -272,7 +272,7 @@ export function taskFan(lang) {
           </a>`;
   });
   return `<section class="tasks home-tasks" id="services" aria-labelledby="services-title">
-        <p class="eyebrow">${fr ? "À la carte" : "Tasks"}</p>
+        <p class="eyebrow">Services</p>
         <h2 id="services-title">${fr ? "Une tâche ponctuelle, sans abonnement" : "One-off tasks, no subscription required"}</h2>
         <div class="task-fan task-wheel">
           ${cards.join("\n          ")}

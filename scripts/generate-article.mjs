@@ -58,7 +58,7 @@ for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
     [home + '#membership', 'Membership'],
     [home + '#workshop', 'Workshop'],
     [home + '#products', fr ? 'Logiciels' : 'Software'],
-    [fr ? '/fr/taches/' : '/tasks/', fr ? 'À la carte' : 'Tasks'],
+    [fr ? '/fr/taches/' : '/tasks/', 'Services'],
     [fr ? '/fr/creation-site-galerie-art/' : '/art-gallery-websites/', fr ? 'Sites web' : 'Websites'],
     [home + 'contact/', 'Contact'],
   ];
