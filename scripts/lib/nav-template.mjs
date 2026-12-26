@@ -2,6 +2,7 @@
 import { products } from "../../content/software/catalogue.mjs";
 import { planRoutes, taskRoutes } from "../../content/software/plans.mjs";
 import { guideRoutes } from "../../content/guides/routes.mjs";
+import { aiRoutes } from "../../content/pages/ai-galleries.mjs";
 import galleryArticles from "../../content/articles/guides.fr.mjs";
 import { productLink } from "./software-template.mjs";
 
@@ -21,7 +22,8 @@ function groups(lang) {
     { id: "support", label: fr ? "Accompagnement" : "Work with us", links: [
       [home + "#workshop", "Workshop", fr ? "Une demi-journée pour mettre l’IA au travail sur un cas concret." : "Half a day to put AI to work on a real case."],
       [home + "#membership", "Membership", fr ? "Deux journées par mois consacrées à votre galerie." : "Two days every month dedicated to your gallery."],
-    ], own: [] },
+      [aiRoutes[lang], fr ? "L’IA et les galeries" : "AI and galleries", fr ? "Usages, limites et place de l’humain." : "Uses, limits and the human part."],
+    ], own: [aiRoutes[lang]] },
     { id: "tools", label: fr ? "Nos outils" : "Our tools",
       links: products.map(product => [productLink(product, lang, "nav"), product.name, product[lang]]),
       more: [home + "#products", fr ? "Tous les outils" : "All our tools"], own: [planRoutes[lang]] },

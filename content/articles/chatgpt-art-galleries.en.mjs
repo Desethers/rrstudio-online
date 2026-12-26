@@ -72,6 +72,7 @@ export default {
   ],
   sources: french.sources,
   related: [
+    ['AI for art galleries','/ai-for-art-galleries/'],
     ["Drafting a reply to a collector", "/guides/gallery-email-automation/"],
     ['Artwork inventory cleanup and migration','/art-inventory-migration/'],
     ['Review collector requests with The Daywork','/software/assistant/'],

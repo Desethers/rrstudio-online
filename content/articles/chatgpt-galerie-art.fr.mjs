@@ -177,6 +177,7 @@ export default {
     "privacy": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
   },
   "related": [
+    ["L’IA pour les galeries d’art", "/fr/ia-galerie-art/"],
     ["Préparer une réponse à un collectionneur", "/fr/guides/automatiser-reponses-collectionneurs/"],
     [
       "Nettoyer et migrer son inventaire",

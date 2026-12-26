@@ -1,12 +1,14 @@
 import { defineConfig } from "vite";
 import path from "path";
 import galleryArticles from "./content/articles/guides.fr.mjs";
+import { aiRoutes } from "./content/pages/ai-galleries.mjs";
 import { guideRoutes } from "./content/guides/routes.mjs";
 import { hosted, legacyMailRoutes, productUrl } from "./content/software/catalogue.mjs";
 
 import { taskRoutes } from "./content/software/plans.mjs";
 
 const generatedInputs = [
+  ...Object.values(aiRoutes),
   ...Object.values(taskRoutes),
   "/fr/logiciels/", "/software/",
   ...galleryArticles.map(article => article.path),

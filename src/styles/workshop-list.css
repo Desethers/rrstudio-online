@@ -41,7 +41,7 @@
   .wc-from { padding: 6px 4px 0; font-size: 11px; color: #71717a; }
   @media (prefers-reduced-motion: no-preference) {
     /* Long form: without a name, the build turns the shorthand into "animation: none". */
-    article:has([aria-expanded="true"]) {
+    article:is(.is-open, :has([aria-expanded="true"])) {
       .wc-ask, .wc-wait, .wc-answer, .wc-row { animation-duration: 8s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); animation-iteration-count: infinite; animation-fill-mode: both; }
       .wc-ask { animation-name: wc-ask; }
       .wc-wait { animation-name: wc-wait; }
@@ -81,7 +81,7 @@
   .wm-row em { font-size: 12px; color: #202124; }
   .wm-row b { color: #15803d; }
   @media (prefers-reduced-motion: no-preference) {
-    article:has([aria-expanded="true"]) {
+    article:is(.is-open, :has([aria-expanded="true"])) {
       .wm-text, .wm-work, .wm-tools img, .wm-panel, .wm-search span, .wm-row { animation-duration: 10s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); animation-iteration-count: infinite; animation-fill-mode: both; }
       .wm-text { white-space: nowrap; animation-name: wm-text; }
       .wm-work { animation-name: wm-work; }
@@ -123,7 +123,7 @@
   .wl-fold .wf-pdf small { display: inline; font-size: 10px; }
   .wf-add { display: flex; align-items: center; gap: 8px; margin: 8px !important; padding: 8px 12px; border: .5px dashed #cfcfcb; border-radius: 18px; font-size: 11.5px; color: #8a8985; }
   @media (prefers-reduced-motion: no-preference) {
-    article:has([aria-expanded="true"]) {
+    article:is(.is-open, :has([aria-expanded="true"])) {
       .wf-views, .wf-doc, .wf-add-views, .wf-add-doc, .wf-thumbs span, .wf-pdf { animation-duration: 8s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); animation-iteration-count: infinite; animation-fill-mode: both; }
       .wf-views { animation-name: wf-views; }
       .wf-doc { animation-name: wf-doc; }
@@ -165,7 +165,7 @@
     .wk-two { left: 152px; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    article:has([aria-expanded="true"]) {
+    article:is(.is-open, :has([aria-expanded="true"])) {
       .wk-start, .wk-hub span, .wk-hub img, .wk-one, .wk-two, .wk-ok, .wk-lines path[class] { animation-duration: 8s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); animation-iteration-count: infinite; animation-fill-mode: both; }
       .wk-start { animation-name: wk-start; }
       .wk-hub span { animation-name: wk-hub; }

@@ -1,0 +1,52 @@
+/* "The Gallery in the Age of AI": the layout of the Journal articles (article.css), with a photograph,
+   the Workshop illustrations and the two offers of the home page. */
+.ai-page {
+  --wide: min(1280px, 100vw - 24px);
+  --cards: min(1080px, 100vw - 52px);
+  section[id], .offers { scroll-margin-top: 110px; }
+
+  .svc-lead + .svc-lead { margin-top: 14px; }
+  .ai-cta, .offer-foot .plan-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box;
+    height: auto; min-height: 60px; padding: 14px 36px; border-radius: 99px; font-size: 16px; font-weight: 400; line-height: 1.25;
+  }
+  .ai-cta { margin-top: 36px; }
+
+  .ai-photo { width: var(--wide); margin: 96px 0 0 calc(50% - var(--wide) / 2); }
+  .ai-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 56%; border-radius: 22px; }
+  .ai-photo figcaption { margin-top: 14px; padding-inline: 16px; color: #737372; font-size: 12px; }
+
+  .ie-copy h3 { margin: 28px 0 4px; color: var(--ink); font-size: 17px; font-weight: 400; line-height: 1.5; }
+  .ie-copy h3:first-child { margin-top: 0; }
+  .ie-copy h3 + p { margin-top: 0; }
+
+  /* Each use reads like an article section: title, text, then its illustration. */
+  .ai-uses { max-width: none; gap: 96px; margin-top: 72px; letter-spacing: 0; }
+  .ai-uses article { border-radius: 0; background: none; }
+  .ai-uses article:not(:has([aria-expanded="true"])):hover { background: none; }
+  .ai-uses h3 { font-size: 17px; font-weight: 400; line-height: 1.4; }
+  .ai-uses .svc-row p + p { margin-top: 14px; }
+  .ai-uses .svc-row b { color: var(--ink); font-weight: 400; }
+  .ai-uses .ai-link { font-size: 14px; }
+  .ai-uses .wl-scene { height: 440px; margin-top: 40px; border-radius: 22px; }
+  .ai-uses .wl-file small { display: inline; padding: 0; font-size: 10.5px; line-height: inherit; color: #adadaa; }
+  .ai-uses .wf-row p small { margin-left: 6px; }
+
+  .ai-offers { width: var(--cards); margin-left: calc(50% - var(--cards) / 2); }
+  .ai-offers .offers { max-width: none; padding: 0; letter-spacing: 0; }
+  .ai-offers .offers > .svc-row { max-width: 740px; margin: 0 auto 56px; }
+  .ai-offers .ie-copy p + p { margin-top: 14px; }
+  .offers-grid { letter-spacing: -.025em; }
+  .offer-foot { flex-direction: column; align-items: flex-start; }
+
+  .svc-faq #faq-title { font-size: clamp(24px, 2.4vw, 28px); }
+  .svc-faq details p { color: #6b6b66; }
+
+  @media (max-width: 800px) {
+    --cards: calc(100vw - 24px);
+    .ai-photo { margin-top: 64px; }
+    .ai-photo img { aspect-ratio: 4 / 5; object-position: 50% 80%; }
+    .ai-uses { gap: 64px; margin-top: 48px; }
+    .ai-uses .wl-scene { height: 380px; margin-top: 24px; border-radius: 20px; }
+  }
+}

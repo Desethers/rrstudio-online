@@ -43,6 +43,8 @@ Contact: studio@rrstudio.online
 - [Artwork inventory migration](https://www.rrstudio.online/art-inventory-migration/)
 - [Migration d’inventaire](https://www.rrstudio.online/fr/migration-inventaire-art/)
 - [Digital support for art advisors](https://www.rrstudio.online/art-advisor-websites/)
+- [AI for art galleries: uses, limits, confidentiality and support](https://www.rrstudio.online/ai-for-art-galleries/)
+- [IA pour galeries d’art : usages, limites, confidentialité et accompagnement](https://www.rrstudio.online/fr/ia-galerie-art/)
 - [Workshop](https://www.rrstudio.online/#workshop)
 - [Workshop pour galeries](https://www.rrstudio.online/fr/#workshop)
 - [Studio Membership](https://www.rrstudio.online/#membership)

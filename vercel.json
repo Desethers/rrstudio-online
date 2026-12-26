@@ -151,6 +151,14 @@
     {
       "source": "/fr/taches",
       "destination": "/fr/taches/index.html"
+    },
+    {
+      "source": "/fr/ia-galerie-art",
+      "destination": "/fr/ia-galerie-art/index.html"
+    },
+    {
+      "source": "/ai-for-art-galleries",
+      "destination": "/ai-for-art-galleries/index.html"
     }
   ],
   "redirects": [

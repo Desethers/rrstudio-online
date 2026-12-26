@@ -12,6 +12,8 @@ import {renderGuide, comparisonCsv, updated} from './lib/guide-template.mjs';
 import {products, hosted, liquidArtwork, legacyMailRoutes, productUrl} from '../content/software/catalogue.mjs';
 import {legacyPersonalRoutes, planRoutes} from "../content/software/plans.mjs";
 import {renderPlans, offers, portfolio, taskFan, softwareFooter, renderSoftware} from './lib/software-template.mjs';
+import aiPage, {aiRoutes, updated as aiUpdated} from '../content/pages/ai-galleries.mjs';
+import {renderAiPage} from './lib/ai-template.mjs';
 import {renderHeader} from './lib/nav-template.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -35,6 +37,7 @@ function studioFooter(lang) {
     [home + 'approach/', fr ? 'Notre approche' : 'Our approach'],
     [home + 'what-we-do/', fr ? 'Tous les services' : 'All services'],
     [home + 'use-cases/', fr ? 'Cas d’usage' : 'Use cases'],
+    [aiRoutes[lang], fr ? 'L’IA pour les galeries d’art' : 'AI for art galleries'],
     [guideRoutes.index[lang], fr ? 'Tous les guides' : 'All guides'],
     [guideRoutes.website[lang], fr ? 'Prix d’un site de galerie' : 'Gallery website costs'],
     [guideRoutes.inventory[lang], fr ? 'Alternatives à Artlogic' : 'Artlogic alternatives'],
@@ -95,6 +98,8 @@ for (const article of [french, english]) {
       await writePage(guide.path, renderArticle(guide, chrome({...guide.translations, en: guideRoutes.index.en})));
     }
   }
+  await writePage(aiRoutes[lang], renderAiPage({lang, page: aiPage[lang], home, ...chrome(aiRoutes)}));
+  pages.push({path: aiRoutes[lang], updated: aiUpdated});
   await writePage(planRoutes[lang], renderPlans({lang, ...chrome(planRoutes)}));
   const destination = (fr ? '/fr/' : '/') + '#membership';
   await writePage(legacyPersonalRoutes[lang], `<!doctype html>
