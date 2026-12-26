@@ -34,7 +34,7 @@
   .header .header__inner { gap: 8px; }
   .header .brand { margin-right: auto; }
   .nav-foot { display: none; }
-  .header .nav { display: block; font-size: 15px; letter-spacing: -.02em; line-height: 36px; position: relative; }
+  .header .nav { display: block; font-size: 15px; letter-spacing: -.02em; isolation: isolate; line-height: 36px; position: relative; }
   .nav::before {
     background: var(--surface-soft);
     border-radius: 22px;
@@ -45,11 +45,15 @@
     top: 0;
     transition: width .5s var(--nav-ease);
     width: 44px;
+    z-index: -1;
   }
   .nav.is-open::before { transition: width .65s cubic-bezier(.3, 1.3, .5, 1); width: calc(100% + 56px); }
   .nav-list { align-items: center; display: flex; height: 44px; }
-  .nav-item { filter: blur(8px); opacity: 0; position: relative; transition: opacity .2s, filter .2s, visibility 0s .2s; visibility: hidden; }
-  .nav.is-open .nav-item { filter: none; opacity: 1; transition: opacity .5s .1s, filter .5s .1s, visibility 0s; visibility: visible; }
+  .nav-item { opacity: 0; transition: opacity .2s, visibility 0s .2s; visibility: hidden; }
+  .nav.is-open .nav-item { opacity: 1; transition: opacity .5s .1s, visibility 0s; visibility: visible; }
+  /* The blur sits on the title: on the item it would move the card's anchor from the bar to the title. */
+  .nav-item > button { filter: blur(8px); transition: filter .2s; }
+  .nav.is-open .nav-item > button { filter: none; transition: filter .5s .1s; }
   .nav-item > button { border-radius: 99px; display: block; padding: 0 16px; white-space: nowrap; }
   .nav :is(.nav-item > button, .nav-cta a):focus-visible { border-radius: 99px; outline-offset: -2px; }
   .nav-cta { position: relative; }
@@ -75,6 +79,7 @@
     position: absolute;
     top: 4px;
     transition: transform .45s var(--nav-ease), width .45s var(--nav-ease), opacity .2s;
+    z-index: -1;
   }
   .burger {
     align-items: center;
@@ -99,19 +104,19 @@
   .burger.is-open span:first-child { transform: translateY(3.75px) rotate(45deg); }
   .burger.is-open span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
+  /* One card as wide as the bar: links on the left, previews on the right. */
   .nav-panel {
-    left: -10px;
+    left: -4px;
     opacity: 0;
     line-height: 20px;
     padding-top: 12px; /* keeps the pointer inside between the title and the card */
     position: absolute;
+    right: -52px;
     top: 100%;
     transform: translateY(-8px);
     transition: opacity .18s, transform .3s var(--nav-ease), visibility 0s .18s;
     visibility: hidden;
-    width: 336px;
   }
-  #nav-services, #nav-journal { left: auto; right: -10px; }
   .nav-item.is-open .nav-panel {
     opacity: 1;
     transform: none;
@@ -124,8 +129,30 @@
     box-shadow: 0 0 0 1px #1111100d, 0 28px 56px -28px #11111038;
     display: flex;
     flex-direction: column;
-    padding: 14px 26px 16px;
+    justify-content: center;
+    min-height: 272px;
+    padding: 14px 52% 16px 26px;
   }
+  .nav-stage { bottom: 0; left: 50%; overflow: hidden; pointer-events: none; position: absolute; right: 0; top: 12px; }
+  .nav-fan img {
+    aspect-ratio: 4 / 3;
+    border-radius: 9px;
+    box-shadow: 0 0 0 1px #11111014, 0 18px 36px -20px #1111104d;
+    height: auto;
+    left: 25%;
+    object-fit: cover;
+    opacity: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) translateY(-10px) scale(.94);
+    transition: transform .6s var(--nav-ease), opacity .25s;
+    width: 50%;
+  }
+  .nav-fan img:nth-child(2) { z-index: 1; }
+  .nav-fan img:nth-child(3) { z-index: 2; }
+  .nav-fan.is-on img { opacity: 1; transform: translateY(-50%); }
+  .nav-fan.is-on img:nth-child(1) { transform: translateY(-50%) translate(-38%, 8px) rotate(-8deg); }
+  .nav-fan.is-on img:nth-child(3) { transform: translateY(-50%) translate(38%, 8px) rotate(8deg); }
   .nav-panel a { padding: 11px 0; transition: opacity .3s; }
   .nav-panel strong { font-size: 18px; letter-spacing: -.02em; line-height: 24px; }
   .nav-panel span { font-size: 13px; letter-spacing: 0; line-height: 18px; margin-top: 2px; text-wrap: pretty; }
@@ -145,7 +172,7 @@
 }
 
 @media (max-width: 900px) {
-  .nav-glide { display: none; }
+  .nav-glide, .nav-stage { display: none; }
   .header .header__inner { position: static; }
   .brand, .burger { position: relative; z-index: 2; }
   .burger {

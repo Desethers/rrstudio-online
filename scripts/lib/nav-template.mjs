@@ -9,6 +9,17 @@ import { productLink } from "./software-template.mjs";
 const e = (text) => text.replace(/&/g, "&amp;");
 const article = { en: "/chatgpt-art-galleries/", fr: "/fr/chatgpt-galerie-art/" };
 
+// The three previews fanned out beside each link on desktop: a capture (public/mockups/nav/<lang>/) or a full path.
+const room = (n) => `/mockups/studio/room-0${n}.webp`;
+const website = (name) => `/mockups/website/${name}.webp`;
+const fans = {
+  studio: [[room(3), room(7), room(2)], ["crm2", "appr1", "inv2"]],
+  support: [["scene1", "scene2", "scene4"], ["site4", "scene3", "member"], ["chat3", "/mockups/nav/visitor.webp", "scene2"]],
+  tools: { assistant: ["scene4", "scene1", "day2"], crm: [room(5), room(1), "crm2"], "good-artworks": ["scene2", room(7), "wa1"], inventory: [room(1), "scene3", "inv2"], more: ["day2", "wa1", "inv2"] },
+  services: [["task2", "task1", "task3"], [website("hilma-af-klint"), website("galerie"), website("caillebotte")]],
+  journal: { 0: ["chat3", "chat2", "chat4"], 1: ["site1", "prix1", "site4"], 2: ["crm1", "chat3", "inv1"], more: ["prix1", "/mockups/nav/visitor.webp", "chat2"] },
+};
+
 // Each group: label, links [href, title, short description], an optional last link, and the folders it stands for.
 function groups(lang) {
   const fr = lang === "fr";
@@ -49,9 +60,10 @@ export function renderHeader({ lang, route, other }) {
     `<a${className} ${href.startsWith("href=") ? href : `href="${href}"`}${here(href)}>${body}</a>`;
   const items = groups(lang).map(({ id, label, links, more, own }) => {
     const current = own.some(folder => route.startsWith(folder)) ? " is-current" : "";
-    const list = links.map(([href, title, text]) =>
-      `<li>${anchor(href, `<strong>${e(title)}</strong><span>${e(text)}</span>`)}</li>`);
-    if (more) list.push(`<li class="nav-more">${anchor(more[0], e(more[1]))}</li>`);
+    const fan = (key) => ` data-fan="${fans[id][key].map(name => name.startsWith("/") ? name : `/mockups/nav/${lang}/${name}.webp`).join(" ")}"`;
+    const list = links.map(([href, title, text], index) =>
+      `<li${fan(id === "tools" ? products[index].id : index)}>${anchor(href, `<strong>${e(title)}</strong><span>${e(text)}</span>`)}</li>`);
+    if (more) list.push(`<li class="nav-more"${fan("more")}>${anchor(more[0], e(more[1]))}</li>`);
     return `<li class="nav-item${current}">
               <button type="button" aria-expanded="false" aria-controls="nav-${id}">${label}</button>
               <div class="nav-panel" id="nav-${id}"><ul>

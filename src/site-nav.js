@@ -24,8 +24,34 @@ if (nav && burger) {
   };
   const rest = () => light(menuOpen() ? opened() ?? nav.querySelector(".nav-item.is-current") : null);
 
+  // Beside the links, three overlapping previews of the one under the pointer. Images load when the card first opens.
+  const spread = (link) => {
+    const panel = link.closest(".nav-panel");
+    panel.querySelectorAll(".nav-fan").forEach((fan) => fan.classList.toggle("is-on", fan === link.fan));
+  };
+  const preview = (item) => {
+    const links = [...item.querySelectorAll("[data-fan]")];
+    if (!links[0].fan) {
+      const stage = document.createElement("div");
+      stage.className = "nav-stage";
+      stage.setAttribute("aria-hidden", "true");
+      links.forEach((link) => {
+        link.fan = document.createElement("div");
+        link.fan.className = "nav-fan";
+        link.fan.append(...link.dataset.fan.split(" ").map((src) => Object.assign(new Image(520, 390), { src, alt: "" })));
+        stage.append(link.fan);
+        link.addEventListener("pointerenter", () => spread(link));
+        link.addEventListener("focusin", () => spread(link));
+      });
+      item.querySelector(".nav-panel").append(stage);
+      stage.getBoundingClientRect(); // so the first fan opens instead of appearing open
+    }
+    spread(links.find((link) => link.querySelector('[aria-current="page"]')) ?? links[0]);
+  };
+
   const show = (target) => {
     clearTimeout(timer);
+    if (target && wide.matches && !target.classList.contains("is-open")) preview(target);
     items.forEach((item) => {
       const open = item === target;
       item.classList.toggle("is-open", open);
