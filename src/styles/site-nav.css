@@ -1,4 +1,4 @@
-/* The site header (scripts/lib/nav-template.mjs, src/site-nav.js): white, no capsule. */
+/* The site header (scripts/lib/nav-template.mjs, src/site-nav.js): a burger that stretches into a bar on desktop, a full-screen menu below 900px. */
 .header { position: relative; z-index: 95; }
 .header .header__inner { display: flex; align-items: center; justify-content: space-between; }
 .nav {
@@ -21,7 +21,7 @@
 .nav-panel a { display: block; }
 .nav-panel strong { display: block; font-weight: 400; }
 .nav-panel span { color: var(--nav-grey); display: block; }
-/* Contact is the one line underlined; it redraws like the other links of the site. */
+/* In the phone menu, Contact is the one line underlined. */
 .nav-cta a {
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
   font-weight: 500;
@@ -30,31 +30,80 @@
 .nav-cta i { display: inline-block; transition: transform .45s var(--nav-ease); }
 
 @media (min-width: 901px) {
-  .burger, .nav-foot { display: none; }
-  .header .nav { display: block; font-size: 14px; line-height: 20px; }
-  .nav-list { align-items: center; display: flex; gap: clamp(22px, 2.9vw, 40px); }
-  .nav-item { position: relative; }
-  .nav-item > button { display: block; padding: 12px 0; transition: color .3s; white-space: nowrap; }
-  /* The section being read: a small dot, the underline stays with Contact. */
-  .nav-item.is-current > button::after {
-    background: currentColor;
-    border-radius: 50%;
-    bottom: 6px;
+  /* At rest: Contact as a pill and the burger. Open: the burger stretches into one bar that holds every title. */
+  .header .header__inner { gap: 8px; }
+  .header .brand { margin-right: auto; }
+  .nav-foot { display: none; }
+  .header .nav { display: block; font-size: 15px; letter-spacing: -.02em; line-height: 36px; position: relative; }
+  .nav::before {
+    background: var(--surface-soft);
+    border-radius: 22px;
     content: "";
-    height: 3px;
-    left: calc(50% - 1.5px);
+    height: 44px;
     position: absolute;
-    width: 3px;
+    right: -52px;
+    top: 0;
+    transition: width .5s var(--nav-ease);
+    width: 44px;
   }
-  /* The title being read stays black, the others step back. */
-  .nav-list:has(.is-open) .nav-item:not(.is-open) > button { color: #a3a3a0; }
-  .nav-cta { margin-left: 8px; }
-  .nav-cta a { padding: 3px 0; }
+  .nav.is-open::before { transition: width .65s cubic-bezier(.3, 1.3, .5, 1); width: calc(100% + 56px); }
+  .nav-list { align-items: center; display: flex; height: 44px; }
+  .nav-item { filter: blur(8px); opacity: 0; position: relative; transition: opacity .2s, filter .2s, visibility 0s .2s; visibility: hidden; }
+  .nav.is-open .nav-item { filter: none; opacity: 1; transition: opacity .5s .1s, filter .5s .1s, visibility 0s; visibility: visible; }
+  .nav-item > button { border-radius: 99px; display: block; padding: 0 16px; white-space: nowrap; }
+  .nav :is(.nav-item > button, .nav-cta a):focus-visible { border-radius: 99px; outline-offset: -2px; }
+  .nav-cta { position: relative; }
+  .nav-cta a {
+    background: var(--surface-soft);
+    border-radius: 99px;
+    display: block;
+    font-weight: 400;
+    line-height: 44px;
+    padding: 0 20px;
+    transition: background .2s;
+  }
+  .nav-cta a:hover { animation: none; background: #ebebe9; }
+  .nav.is-open .nav-cta a { background: none; line-height: 36px; padding: 0 16px; }
+  /* The white pill slides to the title under the pointer. */
+  .nav-glide {
+    background: #fff;
+    border-radius: 99px;
+    box-shadow: 0 2px 8px -3px rgba(17, 17, 16, .22);
+    height: 36px;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 4px;
+    transition: transform .45s var(--nav-ease), width .45s var(--nav-ease), opacity .2s;
+  }
+  .burger {
+    align-items: center;
+    background: var(--surface-soft);
+    border: 0;
+    border-radius: 99px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+    position: relative;
+    transition: background .2s;
+    width: 44px;
+  }
+  .burger:hover { background: #ebebe9; }
+  .burger.is-open { background: none; }
+  .burger:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .burger span { background: var(--ink); border-radius: 2px; height: 1.5px; transition: transform .4s var(--nav-ease); width: 18px; }
+  .burger.is-open span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .burger.is-open span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
   .nav-panel {
-    left: -26px;
+    left: -10px;
     opacity: 0;
-    padding-top: 6px; /* keeps the pointer inside between the title and the card */
+    line-height: 20px;
+    padding-top: 12px; /* keeps the pointer inside between the title and the card */
     position: absolute;
     top: 100%;
     transform: translateY(-8px);
@@ -62,7 +111,7 @@
     visibility: hidden;
     width: 336px;
   }
-  #nav-services, #nav-journal { left: auto; right: -26px; }
+  #nav-services, #nav-journal { left: auto; right: -10px; }
   .nav-item.is-open .nav-panel {
     opacity: 1;
     transform: none;
@@ -96,6 +145,7 @@
 }
 
 @media (max-width: 900px) {
+  .nav-glide { display: none; }
   .header .header__inner { position: static; }
   .brand, .burger { position: relative; z-index: 2; }
   .burger {
@@ -181,7 +231,7 @@
 @media (hover: hover) {
   .nav-cta a:hover i { transform: translate(2px, -2px); }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 900px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .nav-cta a:hover { animation: nav-line .7s cubic-bezier(.65, 0, .35, 1); }
 }
 @keyframes nav-line {
@@ -191,5 +241,5 @@
   100% { background-size: 100% 1px; background-position: 0 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav, .nav *, .nav *::after, .burger span { transition: none !important; }
+  .nav, .nav::before, .nav *, .nav *::after, .burger span { transition: none !important; }
 }

@@ -1,4 +1,4 @@
-// The site header. Desktop: a row of titles, each opening a small card. Below 900px: a full-screen menu.
+// The site header. Desktop: the burger stretches into a bar of titles, each opening a small card. Below 900px: a full-screen menu.
 import "./styles/site-nav.css";
 
 const nav = document.querySelector("#site-nav");
@@ -11,6 +11,19 @@ if (nav && burger) {
   let hovered = null; // the card the mouse opened: a click then keeps it instead of closing it
   let timer;
 
+  // The white pill follows the pointer or the focus, and rests on the open title or the current section.
+  const glide = document.createElement("i");
+  glide.className = "nav-glide";
+  glide.setAttribute("aria-hidden", "true");
+  nav.prepend(glide);
+  const light = (item) => {
+    glide.style.opacity = item ? 1 : 0;
+    if (!item) return;
+    glide.style.width = `${item.offsetWidth}px`;
+    glide.style.transform = `translateX(${item.offsetLeft}px)`;
+  };
+  const rest = () => light(menuOpen() ? opened() ?? nav.querySelector(".nav-item.is-current") : null);
+
   const show = (target) => {
     clearTimeout(timer);
     items.forEach((item) => {
@@ -19,6 +32,7 @@ if (nav && burger) {
       button(item).setAttribute("aria-expanded", String(open));
     });
     if (!target) hovered = null;
+    rest();
   };
   const opened = () => items.find((item) => item.classList.contains("is-open"));
 
@@ -26,9 +40,10 @@ if (nav && burger) {
   const setMenu = (open) => {
     burger.setAttribute("aria-expanded", String(open));
     burger.classList.toggle("is-open", open);
-    root.classList.toggle("menu-open", open);
+    nav.classList.toggle("is-open", open);
+    root.classList.toggle("menu-open", open && !wide.matches);
     show(null);
-    if (open) window.scrollTo(0, 0);
+    if (open && !wide.matches) window.scrollTo(0, 0);
   };
 
   items.forEach((item) => {
@@ -49,6 +64,11 @@ if (nav && burger) {
       timer = setTimeout(() => show(null), 180);
     });
   });
+  nav.querySelectorAll(".nav-item, .nav-cta").forEach((item) => {
+    item.addEventListener("pointerenter", () => { if (menuOpen()) light(item); });
+    item.addEventListener("focusin", () => { if (menuOpen()) light(item); });
+  });
+  nav.querySelector(".nav-list").addEventListener("pointerleave", rest);
   nav.addEventListener("focusout", ({ relatedTarget }) => {
     if (wide.matches && relatedTarget && !opened()?.contains(relatedTarget)) show(null);
   });
@@ -56,7 +76,7 @@ if (nav && burger) {
     if (target.closest("a")) setMenu(false);
   });
   document.addEventListener("pointerdown", ({ target }) => {
-    if (wide.matches && !nav.contains(target)) show(null);
+    if (wide.matches && menuOpen() && !nav.contains(target) && !burger.contains(target)) setMenu(false);
   });
 
   burger.addEventListener("click", () => setMenu(!menuOpen()));
@@ -66,7 +86,7 @@ if (nav && burger) {
       if (item) { show(null); button(item).focus(); }
       else if (menuOpen()) { setMenu(false); burger.focus(); }
     }
-    if (event.key === "Tab" && menuOpen()) {
+    if (event.key === "Tab" && menuOpen() && !wide.matches) {
       // The burger comes after the links in the page: Tab goes round between them.
       const focusable = [...nav.querySelectorAll("a[href], button")].filter((el) => el.checkVisibility({ visibilityProperty: true }));
       if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); burger.focus(); }

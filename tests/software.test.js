@@ -141,10 +141,8 @@ for (const lang of ["fr", "en"]) {
     assert.match(membership, /Deux journées par mois|Two days a month/);
     assert.match(membership, /350/);
     assert.ok(membership.includes(root + "contact/?interest=workshop"));
-    // The founder is named once, in the Studio section; everywhere else the studio speaks.
-    const studio = main.split('id="studio"')[1].split("</section>")[0];
-    assert.equal(studio.split("Raphaël Rossi").length - 1, 1);
-    assert.doesNotMatch(main.replace(studio, ""), /Raphaël/);
+    // The studio speaks: the founder is not named.
+    assert.doesNotMatch(main, /Raphaël/);
     assert.doesNotMatch(membership, /249|four products|quatre logiciels/);
     assert.ok(membership.includes(root + "contact/?interest=membership"));
     for (const product of products) {

@@ -1,4 +1,4 @@
-// The site header: one list of links, a row with small cards on desktop, a full-screen menu below 900px.
+// The site header: one list of links, a bar with small cards behind the burger on desktop, a full-screen menu below 900px.
 import { products } from "../../content/software/catalogue.mjs";
 import { planRoutes, taskRoutes } from "../../content/software/plans.mjs";
 import { guideRoutes } from "../../content/guides/routes.mjs";
