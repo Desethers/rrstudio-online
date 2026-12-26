@@ -11,7 +11,7 @@ import "./styles/component-mode.css";
 import "./software-preview.js";
 import { ACCESS_ENDPOINT } from "./endpoint.js";
 import "./footer-form.js";
-import "./mobile-menu.js";
+import "./site-nav.js";
 import { initTaskWheel } from "./task-wheel.js";
 import { initWorkshopList } from "./workshop-list.js";
 import { initSiteGlyph } from "./site-glyph.js";

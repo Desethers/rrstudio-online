@@ -12,6 +12,7 @@ import {renderGuide, comparisonCsv, updated} from './lib/guide-template.mjs';
 import {products, hosted, liquidArtwork, legacyMailRoutes, productUrl} from '../content/software/catalogue.mjs';
 import {legacyPersonalRoutes, planRoutes} from "../content/software/plans.mjs";
 import {renderPlans, offers, portfolio, taskFan, softwareFooter, renderSoftware} from './lib/software-template.mjs';
+import {renderHeader} from './lib/nav-template.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = [french, english, ...galleryArticles];
@@ -52,21 +53,8 @@ for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
   const before = await readFile(file, 'utf8');
   let html = fill(before, 'software-links', softwareFooter(lang), '            ');
   html = fill(html, 'studio-links', studioFooter(lang), '        ');
-  const fr = lang === 'fr';
-  const home = fr ? '/fr/' : '/';
-  const links = [
-    [home + '#membership', 'Membership'],
-    [home + '#workshop', 'Workshop'],
-    [home + '#products', fr ? 'Logiciels' : 'Software'],
-    [fr ? '/fr/taches/' : '/tasks/', 'Services'],
-    [fr ? '/fr/creation-site-galerie-art/' : '/art-gallery-websites/', fr ? 'Sites web' : 'Websites'],
-    [home + 'contact/', 'Contact'],
-  ];
-  html = html.replace(/(<nav class="(nav|mobile-menu__nav)"[^>]*>)[\s\S]*?<\/nav>/g, (_, start, type) =>
-    // The bar itself only keeps Contact; every section folds into the menu.
-    start + (type === 'nav' ? links.slice(-1) : links).map(([url, label]) =>
-      `<a${type === 'nav' ? '' : ' class="mm-row"'} href="${url}"${url === route ? ' aria-current="page"' : ''}>${label}</a>`
-    ).join('') + '</nav>');
+  const other = html.match(/href="([^"]*)" hreflang="(?:fr|en)" aria-label/)[1];
+  html = html.replace(/<header class="header">[\s\S]*?<\/header>/, () => renderHeader({lang, route, other}));
   if (route === '/' || route === '/fr/') {
     html = fill(html, 'portfolio', portfolio(lang), '      ');
     html = fill(html, 'offers', offers(lang), '      ');
@@ -89,16 +77,15 @@ for (const article of [french, english]) {
   const fr = lang === 'fr';
   const guides = fr ? frGuides : enGuides;
   const home = await readFile(path.join(root, fr ? 'fr/index.html' : 'index.html'), 'utf8');
-  const header = home.slice(home.indexOf('    <header class="header">'), home.indexOf('    <main'))
-    .replace('href="#top"', `href="${fr ? '/fr/' : '/'}"`);
   const start = home.indexOf('    <footer class="big-footer');
   const footer = home.slice(start, home.indexOf('    </footer>', start) + 13);
-  if (!header.includes('mobile-menu') || !footer.includes('big-footer--statement')) throw new Error('Site chrome missing');
+  if (!footer.includes('big-footer--statement')) throw new Error('Site chrome missing');
 
   function chrome(translations) {
     const localize = html => html.replace(/href="[^"]*" hreflang="(fr|en)"/g,
       (_, locale) => `href="${translations[locale]}" hreflang="${locale}"`);
-    return {header: localize(header), footer: localize(footer)};
+    const other = translations[fr ? 'en' : 'fr'];
+    return {header: '    ' + renderHeader({lang, route: translations[lang], other}) + '\n', footer: localize(footer)};
   }
 
   const related = fr ? [...article.related, ...galleryArticles.map(g => [g.title + ' ' + g.subtitle, g.path])] : article.related;

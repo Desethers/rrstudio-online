@@ -23,7 +23,7 @@ test("Every public page links to the directory and individual products in the co
   for (const route of sitemap) {
     const html = read(route + "index.html");
     const lang = route.startsWith("/fr/") ? "fr" : "en";
-    const directory = lang === "fr" ? '/fr/#products">Logiciels' : '/#products">Software';
+    const directory = lang === "fr" ? '/fr/#products">Tous les outils' : '/#products">All our tools';
     const header = html.split("</header>")[0];
     assert.equal(header.split(directory).length - 1, 1, route);
     const footer = html.slice(html.lastIndexOf("<footer"));
@@ -159,8 +159,8 @@ for (const lang of ["fr", "en"]) {
     assert.ok(read(website + "index.html").includes("contact/?interest=website"));
     for (const url of sitemap.filter(url => url.startsWith("/fr/") === (lang === "fr"))) {
       const header = read(url + "index.html").split("</header>")[0];
-      // Sections live in the burger menu; Contact is also in the bar.
-      for (const [href, times] of [[root + "#membership", 1], [root + "#workshop", 1], [tasks, 1], [website, 1], [root + "contact/", 2]]) {
+      // One list of links serves both the desktop row and the phone menu.
+      for (const [href, times] of [[root + "#membership", 1], [root + "#workshop", 1], [tasks, 1], [website, 1], [root + "contact/", 1], [root + "#studio", 1], [root + "approach/", 1], [lang === "fr" ? "/fr/guides/" : "/guides/", 1]]) {
         assert.equal(header.split('href="' + href + '"').length - 1, times, url + " → " + href);
       }
     }
