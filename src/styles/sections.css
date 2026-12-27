@@ -10031,13 +10031,21 @@ h2,
   box-shadow: 0 0 0 2px rgba(17, 17, 16, 0.06);
 }
 
-/* Centre the title composition (see centreHero in main.js) and tighten the sub-copy. */
+/* Each title line is as wide as its text and centred on its own. */
 .hero-stage {
   --shift: 0px;
   margin-bottom: 20px;
 }
-.hero-stage h1 {
-  transform: translateX(var(--shift));
+@media (min-width: 641px) {
+  .hero-stage h1 {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-line__l,
+  .hero-line__r {
+    flex: none;
+  }
 }
 .hero-stage .service-estimate {
   left: calc(50% + var(--shift));
@@ -12354,9 +12362,6 @@ h2,
   .hero-line__l,
   .hero-line__r {
     flex: none;
-  }
-  .hero-stage h1 {
-    transform: none;
   }
 }
 

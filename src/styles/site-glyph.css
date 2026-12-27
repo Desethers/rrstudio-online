@@ -7,6 +7,9 @@
 @media (min-width: 1200px) {
   .hero-stage h1 .hero-line .hero-gap { transition: width .8s cubic-bezier(.22, 1, .36, 1); }
   .hero-stage:has(.site-glyph:hover, .site-glyph.is-open) h1 .hero-line .hero-gap.hero-gap { width: calc(var(--site-open) * var(--site-scale) + .3em); }
+  /* Opened, both lines part around the site. */
+  .hero-stage h1 .hero-line { transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+  .hero-stage:has(.site-glyph:hover, .site-glyph.is-open) h1 .hero-line { transform: translateX(calc(var(--shift) - var(--line-shift, 0px))); }
 }
 /* The title is at its largest here with little margin: open a smaller site. */
 @media (min-width: 1281px) and (max-width: 1439px) { .hero-stage { --site-scale: .76; } }
@@ -97,5 +100,5 @@
 }
 @media (max-width: 640px) { .site-glyph { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .site-glyph :is(.sg-stack, .sg-layer, .sg-label), .hero-stage h1, .hero-stage h1 .hero-line .hero-gap { transition: none; }
+  .site-glyph :is(.sg-stack, .sg-layer, .sg-label), .hero-stage h1, .hero-stage h1 .hero-line, .hero-stage h1 .hero-line .hero-gap { transition: none; }
 }

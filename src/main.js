@@ -1585,9 +1585,8 @@ document.querySelectorAll(".product-visual--crm").forEach((visual) => {
   card.addEventListener("focusout", rest);
 });
 
-/* Hero title: the two lines are anchored on the invoice gap, so the longer right
- * halves would push the composition off-centre. Shift the whole stage so the widest
- * left and right extents sit symmetrically around the page centre. */
+/* Hero title: measure how far each line's gap sits from the page centre, so the glyph
+ * sits in its gap and both lines can part around it when it opens. */
 const heroStage = document.querySelector(".hero-stage");
 if (heroStage) {
   /* Union of the visible text rects only: the hidden measuring and screen-reader
@@ -1608,10 +1607,11 @@ if (heroStage) {
     return right > left ? right - left : 0;
   };
   const centreHero = () => {
-    const lefts = [...heroStage.querySelectorAll(".hero-line__l")].map(textWidth);
-    const rights = [...heroStage.querySelectorAll(".hero-line__r")].map(textWidth);
-    const shift = (Math.max(...lefts) - Math.max(...rights)) / 2;
-    heroStage.style.setProperty("--shift", `${shift.toFixed(1)}px`);
+    heroStage.querySelectorAll(".hero-line").forEach((line) => {
+      const shift = (textWidth(line.querySelector(".hero-line__l")) - textWidth(line.querySelector(".hero-line__r"))) / 2;
+      line.style.setProperty("--line-shift", `${shift.toFixed(1)}px`);
+      if (line.querySelector(".hero-gap--site")) heroStage.style.setProperty("--shift", `${shift.toFixed(1)}px`);
+    });
   };
   centreHero();
   (document.fonts?.ready || Promise.resolve()).then(centreHero);
