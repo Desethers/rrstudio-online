@@ -87,7 +87,7 @@ export function portfolio(lang) {
             <p>${e(product[lang])}</p>
             <a class="plan-more" ${productLink(product, lang, "portfolio")} target="_blank" rel="noopener" aria-label="${fr ? "Découvrir" : "Explore"} ${e(product.name)}"><span>${fr ? "Découvrir" : "Explore"}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             <div class="portfolio-pricing">
-              ${trialLink(product, lang, "portfolio_trial", `<span class="portfolio-price">${offer(product.id).demo ? "" : fr ? "puis " : "then "}${money(offer(product.id).monthly, lang)} / ${fr ? "mois" : "month"}</span>`)}
+              ${trialLink(product, lang, "portfolio_trial", `<span class="portfolio-price">${offer(product.id).demo ? "" : offer(product.id).regular ? `<span class="portfolio-then">${fr ? "puis" : "then"} </span>` : fr ? "puis " : "then "}${offer(product.id).regular ? `<s>${money(offer(product.id).regular, lang)}</s> ` : ""}${money(offer(product.id).monthly, lang)} / ${fr ? "mois" : "month"}</span>`)}
               <small>${offer(product.id).demo ? (fr ? "Offre de lancement, sans engagement" : "Early access, no commitment") : `${offer(product.id).trialDays} ${fr ? "jours sans carte bancaire" : "days, no card required"}`}</small>
             </div>
           </div>
@@ -213,6 +213,13 @@ export function renderPlans({ lang, header, footer }) {
   <link rel="canonical" href="${origin + planRoutes[lang]}">
   <link rel="alternate" hreflang="fr" href="${origin + planRoutes.fr}">
   <link rel="alternate" hreflang="en" href="${origin + planRoutes.en}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="R.R Studio">
+  <meta property="og:title" content="${title} — R.R Studio">
+  <meta property="og:description" content="${lead}">
+  <meta property="og:url" content="${origin + planRoutes[lang]}">
+  <meta property="og:image" content="${origin}/images/og-image${fr ? "-fr" : ""}.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
   <script type="module" src="/src/plans.js"></script>

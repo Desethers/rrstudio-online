@@ -14,7 +14,7 @@ export default {
     related: ["/fr/guides/automatiser-reponses-collectionneurs/", "Préparer une réponse à un collectionneur"],
   },
   crm: {
-    title: "CRM pour galeries d’art et suivi des collectionneurs",
+    title: "CRM pour galeries d’art",
     headline: "Quelles œuvres avez-vous déjà présentées ?",
     intro: "Retrouvez sur la fiche d’un collectionneur les œuvres qu’il a vues, ce qui l’a intéressé et la suite de vos échanges.",
     example: "Un visage familier au vernissage",
@@ -28,7 +28,7 @@ export default {
     related: ["/fr/taches/supports-de-vente/", "Faire préparer une sélection privée"],
   },
   inventory: {
-    title: "Logiciel d’inventaire d’œuvres pour galeries",
+    title: "Inventaire pour galeries d’art",
     headline: "Cette œuvre est-elle encore disponible ?",
     intro: "Conservez les images, les dimensions et la disponibilité sur la même fiche. Vérifiez l’œuvre exacte avant de communiquer un prix ou de la proposer à un collectionneur.",
     example: "Une réservation à la galerie pendant une foire",
@@ -36,7 +36,7 @@ export default {
     setup: "Quelques intitulés de colonnes et noms de fichiers suffisent pour étudier un import. Nous vérifions avec vous les références, les dimensions et les statuts à reprendre.",
     question: "Le studio peut-il préparer mon tableur ?",
     answer: "Oui. Le nettoyage et la migration sont des prestations distinctes. Nous pouvons examiner un échantillon et définir ensemble le travail à réaliser avant l’import.",
-    price: "Ou 144 € par an. Tarif réservé aux 100 premiers comptes. Indiquez le nombre approximatif d’œuvres et le format de vos fichiers pour connaître les éventuels frais de migration.",
+    price: "Ou 144 € par an. Tarif réservé aux 100 premiers comptes, puis 29 € par mois pour les suivants. Indiquez le nombre approximatif d’œuvres et le format de vos fichiers pour connaître les éventuels frais de migration.",
     controls: "Modifier le statut de l’exemple", choices: ["Disponible", "Réservée", "Vendue"],
     results: ["Evening Field est disponible.", "Evening Field est réservée.", "Evening Field est vendue."],
     related: ["/fr/migration-inventaire-art/", "Préparer une migration d’inventaire"],

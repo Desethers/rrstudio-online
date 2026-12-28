@@ -437,6 +437,7 @@
 }
 .portfolio-pricing .plan-link:hover { opacity: 1; }
 .portfolio-price { color: #ffffffb3; }
+.portfolio-price s { color: #ffffff80; }
 .portfolio-pricing small { display: block; text-align: center; margin-top: 16px; font-size: 13px; letter-spacing: -.02em; color: #494944; white-space: nowrap; }
 @media (hover: hover) and (min-width: 761px) {
   .portfolio-pricing { width: var(--rest); transition: width .7s cubic-bezier(.22, 1, .36, 1); }
@@ -454,6 +455,10 @@
   .portfolio-pricing { max-width: none; margin-top: 32px; font-size: 16px; }
   .portfolio-pricing .plan-link { min-height: 68px; padding: 0 22px; font-size: inherit; }
   .portfolio-price { font-size: 13px; }
+  /* Two prices take the room of the word before them. */
+  .portfolio-then { display: none; }
+  .portfolio-pricing .plan-link:has(s) { padding-inline: 18px; gap: 8px; font-size: 15px; }
+  .portfolio-price:has(s) { font-size: 12px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-pricing, .portfolio-price { transition: none !important; }

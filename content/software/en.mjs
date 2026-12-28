@@ -28,7 +28,7 @@ export default {
     related: ["/tasks/sales-material/", "Get help preparing a private selection"],
   },
   inventory: {
-    title: "Artwork inventory software for galleries",
+    title: "Art gallery inventory software",
     headline: "Is this work still available?",
     intro: "Keep images, dimensions and availability on the same artwork record. Check the right piece before quoting a price or promising it to a collector.",
     example: "A hold at the gallery during a fair",
@@ -36,7 +36,7 @@ export default {
     setup: "A sample of your column headings and image filenames helps us assess the import. We’ll check identifiers, dimensions and status labels with you before moving records.",
     question: "Can the studio clean up my spreadsheet first?",
     answer: "Yes. Spreadsheet cleanup and migration are separate services. We can review a small sample first and agree on the work before an import.",
-    price: "Or €144 a year. Price for the first 100 accounts. Share your approximate artwork count and current file format, and we’ll identify any optional migration costs.",
+    price: "Or €144 a year. Price for the first 100 accounts, then €29 a month for new ones. Share your approximate artwork count and current file format, and we’ll identify any optional migration costs.",
     controls: "Change the example status", choices: ["Available", "Reserved", "Sold"],
     results: ["Evening Field is available.", "Evening Field is on hold.", "Evening Field has been sold."],
     related: ["/art-inventory-migration/", "Plan an artwork inventory migration"],

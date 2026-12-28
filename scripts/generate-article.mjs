@@ -1,6 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import galleryArticles from '../content/articles/guides.fr.mjs';
 import french from '../content/articles/chatgpt-galerie-art.fr.mjs';
 import english from '../content/articles/chatgpt-art-galleries.en.mjs';
@@ -121,6 +122,21 @@ for (const article of [french, english]) {
 
 const entries=pages.map(a=>`  <url><loc>https://www.rrstudio.online${a.path}</loc><lastmod>${a.updated}</lastmod></url>`);
 sitemap=sitemap.replace('</urlset>',`  <!-- Generated:start -->\n${entries.join('\n')}\n  <!-- Generated:end -->\n</urlset>`);
+
+// Date each page by its own text, so a new menu or footer does not count as an update.
+const datesPath=path.join(root,'content/page-dates.json');
+const dates=JSON.parse(await readFile(datesPath,'utf8'));
+const today=new Date().toISOString().slice(0,10);
+for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
+  const route=new URL(url).pathname;
+  const html=await readFile(path.join(root,route,'index.html'),'utf8');
+  const text=(html.match(/<main[\s\S]*<\/main>/)||[html])[0]
+    .replace(/<(header|footer|script|style|svg)\b[\s\S]*?<\/\1>/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,'');
+  const hash=createHash('sha1').update(text).digest('hex').slice(0,12);
+  if (dates[route]?.hash!==hash) dates[route]={hash,date:dates[route]?.hash===''?dates[route].date:today};
+  sitemap=sitemap.replace(new RegExp(`(<loc>${url}</loc>)(?:\\s*<lastmod>[^<]*</lastmod>)?`),`$1<lastmod>${dates[route].date}</lastmod>`);
+}
+await writeFile(datesPath,JSON.stringify(dates,null,2)+'\n');
 await writeFile(sitemapPath,sitemap);
 const configPath=path.join(root,'vercel.json'),config=JSON.parse(await readFile(configPath,'utf8'));
 const mailRedirects = Object.entries(legacyMailRoutes).flatMap(([lang, route]) =>

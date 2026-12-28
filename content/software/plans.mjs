@@ -11,8 +11,8 @@ const rates = {
     demo: { fr: "https://replywith.art/fr#contact", en: "https://replywith.art/#contact" },
     offer: { fr: "Offre de lancement", en: "Early access" },
     note: { fr: "Tarif réservé aux 3 premières galeries, puis 99 € par mois.", en: "Price for the first 3 galleries, then €99 a month." } },
-  inventory: { monthly: 15, annual: 144, trialDays: 7, signup: "https://app.goodart.works/signup",
-    note: { fr: "Tarif réservé aux 100 premiers comptes.", en: "Price for the first 100 accounts." } },
+  inventory: { monthly: 15, annual: 144, regular: 29, trialDays: 7, signup: "https://app.goodart.works/signup",
+    note: { fr: "Tarif réservé aux 100 premiers comptes, puis 29 € par mois.", en: "Price for the first 100 accounts, then €29 a month." } },
 };
 export const offers = Object.entries(rates).map(([id, rate]) => ({
   ...products.find(product => product.id === id), ...rate,

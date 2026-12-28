@@ -15202,3 +15202,7 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
 }
 
 .brand { white-space: nowrap; }
+
+.tasks-more { margin: 32px 0 0; text-align: center; font-size: 15px; line-height: 1.5; color: #5f5f5b; }
+.tasks-more a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.tasks-more a:hover { color: #111110; }
