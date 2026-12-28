@@ -1,7 +1,7 @@
 // A stable public ID follows the product even if its commercial name or domain changes.
 export const liquidArtwork = {
-  id: "good-artworks", tab: "Mailing/Chat", tabFr: "Messagerie", name: "Replywith.art", icon: "messages-square", access: "external",
-  logo: "/logos/replywith-art.svg",
+  id: "good-artworks", tab: "Mailing/Chat", tabFr: "Messagerie", name: "Reply with art", icon: "messages-square", access: "external",
+  logo: "/logos/reply-with-art.svg",
   en: "Add artwork details to a Gmail reply or share them in a WhatsApp conversation.",
   fr: "Intégrez vos fiches d’œuvres dans vos réponses Gmail et vos conversations WhatsApp.",
   destinations: {

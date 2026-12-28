@@ -3,7 +3,7 @@ import { products } from "./catalogue.mjs";
 export const planRoutes = { fr: "/fr/logiciels/", en: "/software/" };
 export const legacyPersonalRoutes = { fr: "/fr/logiciel-sur-mesure/", en: "/custom-software/" };
 export const taskRoutes = { fr: "/fr/taches/", en: "/tasks/" };
-// Replywith.art and Good Artworks follow the prices shown on replywith.art and goodart.works: update both together.
+// Reply with art and Good Artworks follow the prices shown on replywith.art and goodart.works: update both together.
 const rates = {
   crm: { monthly: 29, annual: 290, trialDays: 14 },
   assistant: { monthly: 9, annual: 90, trialDays: 14 },

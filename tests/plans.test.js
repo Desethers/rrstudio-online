@@ -50,7 +50,7 @@ test("Software estimates validate the combination and recalculate totals before 
   assert.equal(await submit(["inventory"], {intent:"custom"}), 400);
   assert.equal(await submit(["good-artworks"], {intent:"trial"}), 200);
   const trial = JSON.parse(send.mock.calls.at(-1).arguments[1].body);
-  assert.match(trial.subject, /trial\/annual.*Replywith.art/);
+  assert.match(trial.subject, /trial\/annual.*Reply with art/);
   assert.match(trial.text, /588 €/);
   assert.equal(await submit(undefined, {product:"personal", intent:"custom"}), 400);
 });

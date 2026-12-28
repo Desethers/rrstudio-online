@@ -15,7 +15,7 @@ test("Product tabs describe the use case and each brand has its own logo", () =>
   assert.deepEqual(products.map(({ tab, name, logo }) => [tab, name, logo]), [
     ["Assistant", "The Daywork", "/logos/the-daywork.svg"],
     ["CRM", "Collector Name", "/logos/collector-name.svg"],
-    ["Mailing/Chat", "Replywith.art", "/logos/replywith-art.svg"],
+    ["Mailing/Chat", "Reply with art", "/logos/reply-with-art.svg"],
     ["Inventory", "Good Artworks", "/logos/good-artworks.webp"],
   ]);
 });
@@ -81,7 +81,7 @@ for (const lang of ["en", "fr"]) {
     }
   });
 
-  test(`${lang} Gmail and WhatsApp share the Replywith.art listing`, () => {
+  test(`${lang} Gmail and WhatsApp share the Reply with art listing`, () => {
     const home = read(lang === "fr" ? "/fr/index.html" : "/index.html");
     const panel = home.split('<article id="panel-good-artworks"')[1].split("</article>")[0];
     for (const channel of ["gmail", "whatsapp"]) {

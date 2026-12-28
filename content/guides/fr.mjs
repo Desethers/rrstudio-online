@@ -143,7 +143,7 @@ export default {
 Demande : « Après ma visite hier, pouvez-vous me confirmer la disponibilité et le prix de Reflet, RR-024 ? »
 PDF du 8 décembre : RR-024, Reflet, disponible.
 Fiche du 10 décembre : RR-024, Reflet, réservée. Prix public à confirmer.`,
-    link: [productUrl(liquidArtwork, "fr"), "Insérer une fiche dans Gmail avec Replywith.art"],
+    link: [productUrl(liquidArtwork, "fr"), "Insérer une fiche dans Gmail avec Reply with art"],
     secondary: ["/fr/chatgpt-galerie-art/", "Autres usages de ChatGPT en galerie"],
   },
 };
