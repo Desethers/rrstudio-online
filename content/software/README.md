@@ -14,11 +14,11 @@ Le catalogue décrit les produits commercialisés individuellement. Les prestati
 
 Le logo de l’onglet CRM provient du [cadre Collector Name 1684:1084 dans Figma](https://www.figma.com/design/GxEO7TW762qtkE6mwZWdYB/Good-Artworks?node-id=1684-1084). Le calque de texte vectorisé est conservé dans `public/logos/collector-name.svg`.
 
-Le logo de l’onglet Inventory provient du [cadre 1684:1043 dans Figma](https://www.figma.com/design/GxEO7TW762qtkE6mwZWdYB/Good-Artworks?node-id=1684-1043). Le fichier `public/logos/good-artworks.svg` contient les deux lignes vectorisées sur fond transparent.
+Le logo de l’onglet Inventory, `public/logos/good-artworks.webp`, est celui du site goodart.works (`good-artworks-logo.webp`). Le logo de l’onglet Messagerie, `public/logos/replywith-art.svg`, reprend en tracés le nom affiché sur replywith.art (Noto Sans, 600 puis 400).
 
-## Aperçus Liquid Artwork
+## Aperçus Replywith.art
 
-La fiche Liquid Artwork présente l’intégration des fiches d’œuvres dans Gmail et WhatsApp. Le sélecteur alterne entre les deux exemples. Les anciennes pages Mail redirigent vers l’offre Liquid Artwork. Son identifiant historique `good-artworks` reste inchangé pour le suivi des conversions. Le logiciel d’inventaire Good Artworks utilise l’identifiant `inventory`.
+La fiche Replywith.art présente l’intégration des fiches d’œuvres dans Gmail et WhatsApp. Le sélecteur alterne entre les deux exemples. Les anciennes pages Mail redirigent vers l’offre Replywith.art. Son identifiant historique `good-artworks` reste inchangé pour le suivi des conversions. Le logiciel d’inventaire Good Artworks utilise l’identifiant `inventory`.
 
 L’aperçu WhatsApp utilise les calques du [cadre Good Artworks dans Figma](https://www.figma.com/design/GxEO7TW762qtkE6mwZWdYB/Good-Artworks?node-id=1684-1083). Les bulles vectorielles et la photo sont dans `public/mockups/whatsapp/good-artworks/`. Les exemples bilingues sont dans `scenes/`.
 

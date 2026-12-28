@@ -1,19 +1,29 @@
 import { products } from "./catalogue.mjs";
 
 export const planRoutes = { fr: "/fr/logiciels/", en: "/software/" };
-export const annualMonthsBilled = 10;
 export const legacyPersonalRoutes = { fr: "/fr/logiciel-sur-mesure/", en: "/custom-software/" };
 export const taskRoutes = { fr: "/fr/taches/", en: "/tasks/" };
-const rates = { crm: 29, assistant: 9, "good-artworks": 19, inventory: 39 };
-export const offers = Object.entries(rates).map(([id, monthly]) => ({
-  ...products.find(product => product.id === id), monthly,
+// Replywith.art and Good Artworks follow the prices shown on replywith.art and goodart.works: update both together.
+const rates = {
+  crm: { monthly: 29, annual: 290, trialDays: 14 },
+  assistant: { monthly: 9, annual: 90, trialDays: 14 },
+  "good-artworks": { monthly: 49, annual: 588, trialDays: 0,
+    demo: { fr: "https://replywith.art/fr#contact", en: "https://replywith.art/#contact" },
+    offer: { fr: "Offre de lancement", en: "Early access" },
+    note: { fr: "Tarif réservé aux 3 premières galeries, puis 99 € par mois.", en: "Price for the first 3 galleries, then €99 a month." } },
+  inventory: { monthly: 15, annual: 144, trialDays: 7, signup: "https://app.goodart.works/signup",
+    note: { fr: "Tarif réservé aux 100 premiers comptes.", en: "Price for the first 100 accounts." } },
+};
+export const offers = Object.entries(rates).map(([id, rate]) => ({
+  ...products.find(product => product.id === id), ...rate,
 }));
+export const offer = id => offers.find(item => item.id === id);
 
 export function selection(ids, period = "monthly") {
   const chosen = new Set(ids);
   const annual = period === "annual";
   const items = offers.filter(item => chosen.has(item.id)).map(item => ({
-    ...item, amount: item.monthly * (annual ? annualMonthsBilled : 1),
+    ...item, amount: annual ? item.annual : item.monthly,
   }));
   const total = items.reduce((sum, item) => sum + item.amount, 0);
   const query = new URLSearchParams({
@@ -29,7 +39,7 @@ export function money(amount, lang) {
 
 export function priceLabel(id, lang) {
   const fr = lang === "fr";
-  const rate = money(rates[id], lang);
+  const rate = money(rates[id].monthly, lang);
   return rate + (fr ? "/mois" : "/month");
 }
 

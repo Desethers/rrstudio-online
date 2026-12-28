@@ -36,7 +36,7 @@ export default {
     setup: "A sample of your column headings and image filenames helps us assess the import. We’ll check identifiers, dimensions and status labels with you before moving records.",
     question: "Can the studio clean up my spreadsheet first?",
     answer: "Yes. Spreadsheet cleanup and migration are separate services. We can review a small sample first and agree on the work before an import.",
-    price: "Share your approximate artwork count and current file format. We’ll confirm the price of Good Artworks and identify any optional migration costs.",
+    price: "Or €144 a year. Price for the first 100 accounts. Share your approximate artwork count and current file format, and we’ll identify any optional migration costs.",
     controls: "Change the example status", choices: ["Available", "Reserved", "Sold"],
     results: ["Evening Field is available.", "Evening Field is on hold.", "Evening Field has been sold."],
     related: ["/art-inventory-migration/", "Plan an artwork inventory migration"],

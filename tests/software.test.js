@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { offer } from "../content/software/plans.mjs";
 import { liquidArtwork, hosted, legacyMailRoutes, products, productUrl } from "../content/software/catalogue.mjs";
 import { productLink } from "../scripts/lib/software-template.mjs";
 import contact from "../api/contact.js";
@@ -14,8 +15,8 @@ test("Product tabs describe the use case and each brand has its own logo", () =>
   assert.deepEqual(products.map(({ tab, name, logo }) => [tab, name, logo]), [
     ["Assistant", "The Daywork", "/logos/the-daywork.svg"],
     ["CRM", "Collector Name", "/logos/collector-name.svg"],
-    ["Mailing/Chat", "Liquid Artwork", "/logos/liquid-artwork.svg"],
-    ["Inventory", "Good Artworks", "/logos/good-artworks.svg"],
+    ["Mailing/Chat", "Replywith.art", "/logos/replywith-art.svg"],
+    ["Inventory", "Good Artworks", "/logos/good-artworks.webp"],
   ]);
 });
 
@@ -50,13 +51,14 @@ for (const lang of ["en", "fr"]) {
       assert.ok(panel.includes(`data-scene="${product.id}"`));
       if (product.logo) {
         assert.ok(panel.includes(`src="${product.logo}" alt="${product.name}"`));
-        assert.ok(read("/public" + product.logo).includes("<svg"));
+        if (product.logo.endsWith(".svg")) assert.ok(read("/public" + product.logo).includes("<svg"));
+        else assert.ok(existsSync(new URL("../public" + product.logo, import.meta.url)));
       }
       assert.ok(home.includes(`name="tools" value="${product.name}"`));
       const path = productUrl(product, lang);
       if (product.destinations) {
         const url = new URL(productUrl(product, lang, "portfolio"));
-        assert.equal(url.host, "goodart.works");
+        assert.equal(url.host, "replywith.art");
         assert.equal(url.searchParams.get("utm_campaign"), product.id);
         continue;
       }
@@ -79,7 +81,7 @@ for (const lang of ["en", "fr"]) {
     }
   });
 
-  test(`${lang} Gmail and WhatsApp share the Liquid Artwork listing`, () => {
+  test(`${lang} Gmail and WhatsApp share the Replywith.art listing`, () => {
     const home = read(lang === "fr" ? "/fr/index.html" : "/index.html");
     const panel = home.split('<article id="panel-good-artworks"')[1].split("</article>")[0];
     for (const channel of ["gmail", "whatsapp"]) {
@@ -138,7 +140,7 @@ for (const lang of ["fr", "en"]) {
     assert.doesNotMatch(main, /task-grid|Studio Partner|Personal Software|partner-chat|custom-link/);
     assert.match(membership, /700/);
     assert.doesNotMatch(membership, /990/);
-    assert.match(membership, /Deux journées par mois|Two days a month/);
+    assert.match(membership, /Deux journées par mois|Two days every month/);
     assert.match(membership, /350/);
     assert.ok(membership.includes(root + "contact/?interest=workshop"));
     // The studio speaks: the founder is not named.
@@ -147,7 +149,8 @@ for (const lang of ["fr", "en"]) {
     assert.ok(membership.includes(root + "contact/?interest=membership"));
     for (const product of products) {
       assert.ok(!membership.includes(product.name));
-      assert.ok(main.includes(root + "contact/?plan=" + product.id + "&amp;intent=trial"));
+      const { signup, demo } = offer(product.id);
+      assert.ok(main.includes(demo ? demo[lang] : signup || root + "contact/?plan=" + product.id + "&amp;intent=trial"));
     }
     for (const route of [tasks, website]) {
       assert.ok(sitemap.includes(route));

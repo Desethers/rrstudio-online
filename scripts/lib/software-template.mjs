@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { Contact, Sunrise, GalleryVerticalEnd, MessagesSquare, Wrench } from "lucide";
 import { liquidArtwork, products, productUrl } from "../../content/software/catalogue.mjs";
-import { planRoutes, taskRoutes, money, priceLabel, selection } from "../../content/software/plans.mjs";
+import { offer, planRoutes, taskRoutes, money, priceLabel } from "../../content/software/plans.mjs";
 import { catalogue, cost } from "../../src/catalogue.js";
 import english from "../../content/software/en.mjs";
 import french from "../../content/software/fr.mjs";
@@ -60,9 +60,18 @@ function liquidArtworkExample(lang) {
           </div>`;
 }
 
+const trialText = (product, lang) => {
+  const days = offer(product.id).trialDays;
+  return lang === "fr" ? `${days} jours d’essai sans carte` : `${days} days free, no card required`;
+};
+
 function trialLink(product, lang, placement, price = "") {
-  const text = lang === "fr" ? "Essayer gratuitement" : "Try for free";
+  const { signup, demo } = offer(product.id);
+  const text = demo ? (lang === "fr" ? "Réserver une démo" : "Book a demo") : lang === "fr" ? "Essayer gratuitement" : "Try for free";
   const label = price ? `<span>${text}</span>${price}` : text;
+  // Trials and demos handled on the product's own website.
+  const own = demo ? demo[lang] : signup;
+  if (own) return `<a class="plan-link" href="${own}" target="_blank" rel="noopener" data-product="${product.id}" data-placement="${placement}">${label}</a>`;
   return `<a class="plan-link" href="${home(lang)}contact/?plan=${product.id}&amp;intent=trial" data-inquiry="trial" data-product="${product.id}" data-placement="${placement}">${label}</a>`;
 }
 
@@ -78,8 +87,8 @@ export function portfolio(lang) {
             <p>${e(product[lang])}</p>
             <a class="plan-more" ${productLink(product, lang, "portfolio")} target="_blank" rel="noopener" aria-label="${fr ? "Découvrir" : "Explore"} ${e(product.name)}"><span>${fr ? "Découvrir" : "Explore"}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             <div class="portfolio-pricing">
-              ${trialLink(product, lang, "portfolio_trial", `<span class="portfolio-price">${fr ? "puis" : "then"} ${money(selection([product.id]).total, lang)} / ${fr ? "mois" : "month"}</span>`)}
-              <small>${fr ? "14 jours sans carte bancaire" : "14 days, no card required"}</small>
+              ${trialLink(product, lang, "portfolio_trial", `<span class="portfolio-price">${offer(product.id).demo ? "" : fr ? "puis " : "then "}${money(offer(product.id).monthly, lang)} / ${fr ? "mois" : "month"}</span>`)}
+              <small>${offer(product.id).demo ? (fr ? "Offre de lancement, sans engagement" : "Early access, no commitment") : `${offer(product.id).trialDays} ${fr ? "jours sans carte bancaire" : "days, no card required"}`}</small>
             </div>
           </div>
           ${product.id === liquidArtwork.id ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>`}
@@ -147,7 +156,7 @@ ${header}
       <h1>${e(data.headline)}</h1>
       <p class="software-lead">${e(data.intro)}</p>
       <noscript><a class="svc-pill" href="${demoByEmail}">${demo}</a></noscript>
-      <span class="plan-rate">${priceLabel(product.id, lang)} · ${fr ? "par galerie · 14 jours d’essai sans carte" : "per gallery · 14 days free, no card required"}</span>
+      <span class="plan-rate">${priceLabel(product.id, lang)} · ${fr ? "par galerie" : "per gallery"} · ${trialText(product, lang)}</span>
       <div class="software-actions">${trialLink(product, lang, "product_trial")}${cta("demo", demo)}</div>
     </header>
     <div class="software-demo">
@@ -167,7 +176,7 @@ ${header}
     <h2>${e(data.question)}</h2>
     <p>${e(data.answer)}</p>
     <h2 id="pricing">${fr ? "Tarif ·" : "Pricing for"} ${name}</h2>
-    <div><p>${priceLabel(product.id, lang)} · ${fr ? "par galerie · 14 jours d’essai sans carte" : "per gallery · 14 days free, no card required"}</p><p>${e(data.price)}</p>${cta("price", pricing)}
+    <div><p>${priceLabel(product.id, lang)} · ${fr ? "par galerie" : "per gallery"} · ${trialText(product, lang)}</p><p>${e(data.price)}</p>${cta("price", pricing)}
       <noscript><a class="svc-pill" href="mailto:studio@rrstudio.online?subject=${encodeURIComponent(product.name + " — " + pricing)}">studio@rrstudio.online</a></noscript>
     </div>
   </section>
@@ -182,15 +191,15 @@ ${footer}
 export function renderPlans({ lang, header, footer }) {
   const fr = lang === "fr";
   const title = fr ? "Logiciels et tarifs" : "Software and pricing";
-  const lead = fr ? "14 jours d’essai sans carte bancaire. Tarifs par galerie garantis 12 mois, avec deux mois offerts en paiement annuel." : "Try for 14 days without a card. Prices per gallery are locked for 12 months, with two months free on annual plans.";
+  const lead = fr ? "Des tarifs par galerie. Les essais sont gratuits et sans carte bancaire." : "Prices per gallery. Trials are free, with no card required.";
   const rows = products.map(product => `<article class="rate-row">
       <div>
         <a ${productLink(product, lang, "plans")}><img src="${product.logo}" alt="${e(product.name)}"></a>
-        <p>${e(product[lang])}${product.id === liquidArtwork.id ? (fr ? " Intégration seule, hors inventaire." : " Integration only, excluding inventory.") : ""}</p>
+        <p>${e(product[lang])}${offer(product.id).note ? " " + e(offer(product.id).note[lang]) : ""}</p>
       </div>
       <div>
         <strong>${priceLabel(product.id,lang)}</strong>
-        <span>${money(selection([product.id],"annual").total,lang)}${fr ? "/an" : "/year"}</span>
+        <span>${offer(product.id).offer?.[lang] || money(offer(product.id).annual, lang) + (fr ? "/an" : "/year")}</span>
       </div>
       ${trialLink(product, lang, "directory_trial")}
     </article>`);
@@ -214,7 +223,7 @@ ${header}
   <h1>${title}</h1>
   <p class="launch-note">${lead}</p>
   ${rows.join("\n  ")}
-  <p class="launch-note">${fr ? "Installation accompagnée pour les 10 premières galeries." : "Guided setup for the first 10 galleries."}</p>
+  <p class="launch-note">${fr ? "The Daywork et Collector Name : 14 jours d’essai, tarifs garantis 12 mois et deux mois offerts en paiement annuel. Installation accompagnée pour les 10 premières galeries." : "The Daywork and Collector Name: 14-day trial, prices locked for 12 months and two months free on annual plans. Guided setup for the first 10 galleries."}</p>
   <a class="membership-invite" href="${home(lang)}#membership">
     <strong>Studio Membership →</strong>
     <span>${fr ? "Besoin de relier votre inventaire, votre site et vos outils d’IA ? Découvrez le suivi technique du studio." : "Need to connect your inventory, website and AI tools? Explore ongoing support from the studio."}</span>
@@ -237,7 +246,7 @@ export function offers(lang) {
             <h3 id="membership-title">${fr ? "Le partenaire technologique de votre galerie." : "Your gallery’s dedicated technology partner."}</h3>
             <p class="offer-lead">${fr ? "Deux journées par mois consacrées à votre galerie. De l’amélioration de votre site à la connexion de votre inventaire, en passant par l’intégration de l’IA, nous travaillons aux côtés de votre équipe." : "Two days every month dedicated to your gallery. From improving your website to connecting your inventory or introducing AI, we work directly with your team."}</p>
             <div class="offer-foot">
-              <p class="offer-price"><strong>${fr ? "700 € TTC par mois" : "€700 per month, VAT included"}</strong><span>${fr ? "Deux journées par mois." : "Two days a month."}</span></p>
+              <p class="offer-price"><strong>${fr ? "700 € TTC par mois" : "€700 per month, VAT included"}</strong></p>
               <a class="plan-link" href="${contact}membership">${fr ? "Rencontrer le studio" : "Meet the studio"}</a>
             </div>
           </article>

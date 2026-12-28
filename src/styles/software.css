@@ -132,7 +132,6 @@
   max-width: 100%;
   height: auto;
 }
-#panel-inventory .portfolio-logo { width: 170px; }
 .portfolio-copy p {
   margin: 22px 0 10px;
   max-width: 29ch;
@@ -326,7 +325,6 @@
 /* Software pages */
 .software-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .software-name img { width: min(52vw, 196px); height: auto; }
-[data-software="inventory"] .software-name img { width: 108px; }
 .software-name span { font-size: 15px; color: #696965; font-weight: 400; }
 .software-page h1 { margin-top: 30px; }
 .software-lead { margin: 26px 0 34px; font-size: 20px; color: #61615e; line-height: 1.52; }
@@ -385,7 +383,6 @@
   }
   .portfolio-copy h3 { font-size: 31px; }
   .portfolio-logo { width: 230px; }
-  #panel-inventory .portfolio-logo { width: 124px; }
   .portfolio-copy { text-align: left; min-width: 0; }
   .portfolio-copy p { margin: 20px 0 10px; font-size: 18px; }
   .portfolio-copy a { font-size: 13px; padding: 12px 20px; }
@@ -445,6 +442,9 @@
   .portfolio-pricing { width: var(--rest); transition: width .7s cubic-bezier(.22, 1, .36, 1); }
   .portfolio-pricing:lang(en) { --rest: 9.7em; }
   .portfolio-pricing:lang(en) .plan-link { padding-inline: 2.4em; }
+  /* "Book a demo" is not as wide as the trial label. */
+  #panel-good-artworks .portfolio-pricing { --rest: 12.2em; }
+  #panel-good-artworks .portfolio-pricing:lang(en) { --rest: 10.65em; }
   .portfolio-price { opacity: 0; transform: translateX(16px); transition: opacity .2s, transform .7s cubic-bezier(.22, 1, .36, 1); }
   .portfolio-pricing:has(.plan-link:is(:hover, :focus-visible)) { width: 100%; }
   .plan-link:is(:hover, :focus-visible) > .portfolio-price { opacity: 1; transform: none; transition-delay: .16s, 0s; transition-duration: .35s, .7s; }
@@ -503,6 +503,8 @@
 .offer--membership .offer-price span { color: #bbb; }
 @media (min-width: 801px) {
   .offer { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-items: start; }
+  /* No note under the price: keep its line, so both cards' prices and buttons stay level. */
+  .offer-price:not(:has(span)) { padding-bottom: calc(6px + 15px * 1.45); }
 }
 @media (max-width: 1080px) {
   .offer-foot { flex-direction: column; align-items: flex-start; }
@@ -514,7 +516,8 @@ main:has(> .offers) > section:not(.hero) {
   --section-half-gap: calc(var(--section-gap) / 2);
 }
 .price-directory { max-width: 960px; text-align: center; }
-.rate-row { border-top: 1px solid var(--border); padding: 32px 0; text-align: left; display: grid; grid-template-columns: 1fr 110px auto; align-items: center; gap: 32px; }
+.rate-row { border-top: 1px solid var(--border); padding: 32px 0; text-align: left; display: grid; grid-template-columns: 1fr 146px 184px; align-items: center; gap: 32px; }
+.rate-row .plan-link { justify-content: center; white-space: nowrap; }
 .rate-row img { display: block; height: 42px; max-width: 200px; object-fit: contain; object-position: left; }
 .rate-row p, .rate-row span, .membership-invite span { display: block; color: #575751; line-height: 1.5; margin-top: 10px; max-width: 42ch; }
 .rate-row strong, .membership-invite strong { font-size: 20px; font-weight: 500; }

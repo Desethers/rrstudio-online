@@ -45,7 +45,8 @@ if (form) {
   const request = intent === "price" ? (fr ? "Tarif" : "Pricing") : (fr ? "Démo" : "Demo");
   const plan = selection((params.get("plan") || "").split(","), params.get("period"));
   const hasPlan = !hasQuote && !product && plan.items.length > 0;
-  const trial = hasPlan && params.get("intent") === "trial";
+  const trialDays = Math.min(...plan.items.map(item => item.trialDays));
+  const trial = hasPlan && trialDays > 0 && params.get("intent") === "trial";
   const membership = wanted === "membership";
   const workshop = wanted === "workshop";
   const service = !hasQuote && !hasPlan && !product && (membership || workshop || wanted === "website");
@@ -72,7 +73,7 @@ if (form) {
     for (const link of document.querySelectorAll("a[hreflang]")) link.search = "?interest=" + wanted;
   }
   if (hasPlan) {
-    const title = trial ? (fr ? "Essai gratuit de 14 jours" : "14-day free trial") : fr ? "Votre devis logiciel" : "Your software quote";
+    const title = trial ? (fr ? `Essai gratuit de ${trialDays} jours` : `${trialDays}-day free trial`) : fr ? "Votre devis logiciel" : "Your software quote";
     document.querySelector("h1").textContent = title;
     document.title = title + " — R.R Studio";
     document.querySelector(".cat-lead").textContent = trial

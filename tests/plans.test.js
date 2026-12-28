@@ -8,13 +8,13 @@ test("All four products work independently", () => {
   assert.deepEqual(assistant.items.map(item => item.id), ["assistant"]);
   assert.equal(assistant.total, 9);
   assert.equal(selection(["crm", "assistant", "crm"]).total, 38);
-  assert.equal(selection(["good-artworks"]).total, 19);
-  assert.equal(selection(["inventory"]).total, 39);
+  assert.equal(selection(["good-artworks"]).total, 49);
+  assert.equal(selection(["inventory"]).total, 15);
   assert.equal(selection(["crm"]).total, 29);
   assert.equal(selection(["unknown"]).total, 0);
   const all = selection(["crm", "assistant", "inventory", "good-artworks"], "annual");
-  assert.equal(all.total, 960);
-  assert.equal(selection(all.items.map(item => item.id)).total, 96);
+  assert.equal(all.total, 1112);
+  assert.equal(selection(all.items.map(item => item.id)).total, 102);
   assert.match(planText(all, "fr"), /Annuel/);
   assert.match(planText(all, "en"), /Annual/);
 });
@@ -50,7 +50,7 @@ test("Software estimates validate the combination and recalculate totals before 
   assert.equal(await submit(["inventory"], {intent:"custom"}), 400);
   assert.equal(await submit(["good-artworks"], {intent:"trial"}), 200);
   const trial = JSON.parse(send.mock.calls.at(-1).arguments[1].body);
-  assert.match(trial.subject, /trial\/annual.*Liquid Artwork/);
-  assert.match(trial.text, /190 €/);
+  assert.match(trial.subject, /trial\/annual.*Replywith.art/);
+  assert.match(trial.text, /588 €/);
   assert.equal(await submit(undefined, {product:"personal", intent:"custom"}), 400);
 });

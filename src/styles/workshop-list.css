@@ -52,7 +52,7 @@
     }
   }
 
-  /* Liquid Artwork: its Gmail panel at real size. A work is searched, then inserted in the reply. */
+  /* Replywith.art: its Gmail panel at real size. A work is searched, then inserted in the reply. */
   .wl-mail { position: relative; width: min(400px, 100cqw - 24px); font-size: 12px; line-height: 1.4; letter-spacing: 0; color: #202124; }
   .wm-window { display: flex; flex-direction: column; height: 330px; border-radius: 14px; overflow: hidden; background: white; box-shadow: var(--drop); }
   .wm-bar { display: flex; align-items: center; gap: 8px; height: 40px; padding-inline: 16px; background: #f5f5f3; }

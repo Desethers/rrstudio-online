@@ -36,7 +36,7 @@ export default {
     setup: "Quelques intitulés de colonnes et noms de fichiers suffisent pour étudier un import. Nous vérifions avec vous les références, les dimensions et les statuts à reprendre.",
     question: "Le studio peut-il préparer mon tableur ?",
     answer: "Oui. Le nettoyage et la migration sont des prestations distinctes. Nous pouvons examiner un échantillon et définir ensemble le travail à réaliser avant l’import.",
-    price: "Indiquez le nombre approximatif d’œuvres et le format de vos fichiers. Nous vous communiquerons le tarif de Good Artworks et les éventuels frais de migration.",
+    price: "Ou 144 € par an. Tarif réservé aux 100 premiers comptes. Indiquez le nombre approximatif d’œuvres et le format de vos fichiers pour connaître les éventuels frais de migration.",
     controls: "Modifier le statut de l’exemple", choices: ["Disponible", "Réservée", "Vendue"],
     results: ["Evening Field est disponible.", "Evening Field est réservée.", "Evening Field est vendue."],
     related: ["/fr/migration-inventaire-art/", "Préparer une migration d’inventaire"],

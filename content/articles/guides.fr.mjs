@@ -1,4 +1,4 @@
-const liquid = 'https://liquidart.work/fr';
+const liquid = 'https://replywith.art/fr';
 const artlogic = 'https://support.artlogic.net/hc/en-gb/articles/360020534099-How-to-export-artwork-details-images-and-image-filenames-to-excel';
 const whatsapp = 'https://faq.whatsapp.com/3398508707096369/?cms_platform=web&locale=fr_FR';
 
@@ -8,21 +8,21 @@ const guides = [
  slug: 'integration-gmail-whatsapp-galerie-art',
  title:'Comment connecter Gmail et WhatsApp', subtitle:'à l’inventaire d’une galerie d’art ?',
  seoTitle:'Gmail et WhatsApp pour galeries d’art | Connecter son inventaire',
- description:'Retrouvez une œuvre depuis Gmail ou WhatsApp, partagez son prix et ses dimensions et gardez une trace des envois avec Liquid Artwork.',
- intro:['« La grande peinture près de l’entrée est-elle toujours disponible ? Pourriez-vous m’envoyer son prix et ses dimensions ? »','Pour répondre à ce message, on ouvre l’inventaire, on retrouve la vue d’exposition, on vérifie la disponibilité auprès d’un collègue et on cherche le bon fichier image. Pendant une foire, la même opération se répète d’un collectionneur à l’autre.','Chez R.R Studio, nous avons conçu Liquid Artwork pour rendre les fiches des œuvres accessibles là où l’équipe rédige ses réponses.'],
+ description:'Retrouvez une œuvre depuis Gmail ou WhatsApp, partagez son prix et ses dimensions et gardez une trace des envois avec Replywith.art.',
+ intro:['« La grande peinture près de l’entrée est-elle toujours disponible ? Pourriez-vous m’envoyer son prix et ses dimensions ? »','Pour répondre à ce message, on ouvre l’inventaire, on retrouve la vue d’exposition, on vérifie la disponibilité auprès d’un collègue et on cherche le bon fichier image. Pendant une foire, la même opération se répète d’un collectionneur à l’autre.','Chez R.R Studio, nous avons conçu Replywith.art pour rendre les fiches des œuvres accessibles là où l’équipe rédige ses réponses.'],
  points:[['Gmail','Insérer une œuvre dans un brouillon.'],['WhatsApp','Obtenir une fiche à transférer soi-même.'],['Suivi','Retrouver les œuvres proposées à un contact.']],
  chapters:[
  ['Inventaire','Quelles informations faut-il connecter ?',[
  'Partez d’une demande récente. Pour la peinture près de l’entrée, une vue du stand permet d’identifier la toile. Sa référence permet ensuite de retrouver le bon format, même si plusieurs tableaux de la série portent le même titre.',
  'Choisissez les champs à communiquer au collectionneur. Une image, le nom de l’artiste, le titre, l’année, la technique, les dimensions et le prix dans la bonne devise suffisent souvent. Le coût d’achat et les conditions du dépôt restent dans la fiche interne.',
- 'Liquid Artwork accepte les fichiers Excel ou CSV. La connexion à Artlogic est proposée en bêta. Si vous travaillez à partir d’un export, décidez qui actualise les disponibilités avant de commencer à partager des fiches.'
+ 'Replywith.art accepte les fichiers Excel ou CSV. La connexion à Artlogic est proposée en bêta. Si vous travaillez à partir d’un export, décidez qui actualise les disponibilités avant de commencer à partager des fiches.'
  ]],
  ['Gmail','Insérer une œuvre dans une réponse Gmail',[
- 'Ouvrez le message du collectionneur et commencez votre réponse. Dans le brouillon, ouvrez Liquid Artwork et recherchez le nom de l’artiste. Sélectionnez l’œuvre en vous aidant de sa vignette et de ses dimensions. Son image et son prix rejoignent votre e-mail.',
+ 'Ouvrez le message du collectionneur et commencez votre réponse. Dans le brouillon, ouvrez Replywith.art et recherchez le nom de l’artiste. Sélectionnez l’œuvre en vous aidant de sa vignette et de ses dimensions. Son image et son prix rejoignent votre e-mail.',
  'Vous pouvez consacrer le reste du message à ce que le collectionneur a remarqué pendant sa visite. Voici une réponse possible pour une œuvre fictive.'
  ],'Bonjour Marie, vous aviez raison, il s’agit bien du grand format de la série. Evening Field mesure 120 × 120 cm et son prix est de 8 000 €. Je vous joins aussi une vue de l’accrochage pour que vous puissiez apprécier son échelle.'],
  ['WhatsApp','Retrouver une fiche depuis son téléphone',[
- 'Sur WhatsApp, la recherche se fait dans une conversation dédiée avec l’assistant Liquid Artwork. Envoyez-lui le nom de l’artiste et le titre. Il vous retourne la fiche avec le prix et la disponibilité enregistrés.',
+ 'Sur WhatsApp, la recherche se fait dans une conversation dédiée avec l’assistant Replywith.art. Envoyez-lui le nom de l’artiste et le titre. Il vous retourne la fiche avec le prix et la disponibilité enregistrés.',
  'Touchez « Envoyer à… » et choisissez le contact pour consigner la sélection dans son historique. Transférez ensuite vous-même la fiche depuis votre compte WhatsApp. L’assistant ne lit pas vos conversations habituelles et n’envoie rien au collectionneur.',
  'Cette distinction compte pour le suivi. Une fiche préparée pour Marie ne prouve ni son envoi effectif ni sa lecture.'
  ]],
@@ -34,8 +34,8 @@ const guides = [
  'Si vous transmettez régulièrement des sélections de cinq ou six œuvres, une fiche à la fois peut devenir laborieuse. Un développement sur mesure peut regrouper les œuvres dans un PDF ou une viewing room privée, avec une version sans prix pour un prescripteur.',
  'Pour définir le premier développement utile, reprenez vos dix dernières réponses. Repérez l’étape que vous avez répétée presque à l’identique et celle qui exigeait votre jugement. La première est généralement un bon point de départ.'
  ]]],
- cta:['Essayez avec une vraie demande','Choisissez un e-mail récent et une œuvre de votre inventaire. La démonstration de Liquid Artwork permet de suivre le parcours de la recherche au partage.','Découvrir Liquid Artwork',liquid],
- refs:[['Liquid Artwork — fonctionnement des intégrations',liquid],['Préparer un inventaire pour une migration','/fr/migration-inventaire-art/']], related:[1,2]
+ cta:['Essayez avec une vraie demande','Choisissez un e-mail récent et une œuvre de votre inventaire. La démonstration de Replywith.art permet de suivre le parcours de la recherche au partage.','Découvrir Replywith.art',liquid],
+ refs:[['Replywith.art — fonctionnement des intégrations',liquid],['Préparer un inventaire pour une migration','/fr/migration-inventaire-art/']], related:[1,2]
 },
 {
  cover:'/mockups/paintings/ia-orana-maria-gauguin.jpg',
@@ -61,14 +61,14 @@ const guides = [
  ]],
  ['Fiches','Que mettre dans une fiche d’œuvre sur WhatsApp ?',[
  'Sur un petit écran, associez une image nette à une légende courte. Indiquez si les dimensions comprennent le cadre. Pour une édition, précisez le numéro de l’exemplaire proposé. Un second visuel peut montrer le détail demandé, par exemple la tranche d’une toile ou la signature.',
- 'Si retrouver la bonne image prend trop de temps, un assistant relié à l’inventaire comme Liquid Artwork peut préparer la fiche dans une discussion séparée. Vous la vérifiez puis la transférez au destinataire. Cette recherche dans votre base nécessite une intégration complémentaire à WhatsApp Business.'
+ 'Si retrouver la bonne image prend trop de temps, un assistant relié à l’inventaire comme Replywith.art peut préparer la fiche dans une discussion séparée. Vous la vérifiez puis la transférez au destinataire. Cette recherche dans votre base nécessite une intégration complémentaire à WhatsApp Business.'
  ]],
  ['Relance','Que faire une fois la fiche envoyée ?',[
  'Consignez la référence, la date et l’engagement pris. « Envoyer une vue encadrée jeudi » suffit pour qu’un collègue puisse reprendre la conversation. Si la personne demande à poursuivre par e-mail, notez ce choix et envoyez les documents sur ce canal.',
  'Une fois le rendez-vous fixé, retirez l’étiquette correspondante. Une liste courte de demandes ouvertes reste beaucoup plus facile à parcourir pendant une journée de vernissage.'
  ]]],
  cta:['Préparer vos fiches depuis WhatsApp','Montrez-nous une fiche type et les informations que vous souhaitez partager selon le destinataire.','Parler au studio','/fr/contact/'],
- refs:[['WhatsApp — utiliser les étiquettes',whatsapp],['Liquid Artwork — assistant WhatsApp',liquid]],related:[0,3]
+ refs:[['WhatsApp — utiliser les étiquettes',whatsapp],['Replywith.art — assistant WhatsApp',liquid]],related:[0,3]
 },
 {
  cover:'/mockups/artworks/g4.jpg',
@@ -89,11 +89,11 @@ const guides = [
  'Datez le fichier et ouvrez-le sur le poste qui servira à préparer les envois. Une colonne de noms de fichiers peut sembler complète alors que les images restent sur un disque inaccessible à l’équipe.'
  ]],
  ['Messageries','Utiliser les données dans Gmail ou WhatsApp',[
- 'Pour un premier essai, importez une sélection Excel dans Liquid Artwork. Recherchez un même artiste depuis un brouillon Gmail puis depuis la conversation WhatsApp dédiée. Comparez les fiches obtenues avec celles d’Artlogic avant tout envoi.',
+ 'Pour un premier essai, importez une sélection Excel dans Replywith.art. Recherchez un même artiste depuis un brouillon Gmail puis depuis la conversation WhatsApp dédiée. Comparez les fiches obtenues avec celles d’Artlogic avant tout envoi.',
  'Ce test valide la présentation et la correspondance des données. Tant que vous travaillez sur un fichier exporté, les changements ultérieurs dans Artlogic restent à reporter. Vérifiez les options en cours dans la base de référence.'
  ]],
  ['Connexion','Quand passer à une synchronisation ?',[
- 'Si deux personnes mettent à jour les statuts pendant une foire, des exports successifs deviennent difficiles à suivre. Liquid Artwork présente sa connexion directe à Artlogic en version bêta. Vérifiez sa disponibilité pour votre compte, les champs pris en charge, le sens des échanges et le délai de mise à jour.',
+ 'Si deux personnes mettent à jour les statuts pendant une foire, des exports successifs deviennent difficiles à suivre. Replywith.art présente sa connexion directe à Artlogic en version bêta. Vérifiez sa disponibilité pour votre compte, les champs pris en charge, le sens des échanges et le délai de mise à jour.',
  'Pour une intégration sur mesure, demandez d’abord quels accès sont disponibles auprès de l’éditeur. Une lecture à sens unique peut suffire si les ventes et les réservations continuent à être saisies dans Artlogic.'
  ]],
  ['Recette','Tester quatre cas avant de connecter tout le stock',[
@@ -101,7 +101,7 @@ const guides = [
  'Modifiez ensuite un statut sur une fiche de test. Chronométrez son apparition dans l’outil connecté. Enfin, demandez ce que voit l’équipe si la connexion s’interrompt. Afficher la date du dernier échange réussi aide à décider quand revenir à Artlogic.'
  ]]],
  cta:['Tester votre export Artlogic','Nous pouvons examiner un extrait anonymisé de votre inventaire et identifier les champs à reprendre pour votre usage.','Étudier une intégration','/fr/contact/'],
- refs:[['Artlogic — exporter les œuvres et les images vers Excel',artlogic],['Liquid Artwork — options d’import',liquid],['Nettoyage et migration d’inventaire','/fr/migration-inventaire-art/']],related:[0,4]
+ refs:[['Artlogic — exporter les œuvres et les images vers Excel',artlogic],['Replywith.art — options d’import',liquid],['Nettoyage et migration d’inventaire','/fr/migration-inventaire-art/']],related:[0,4]
 },
 {
  cover:'/mockups/paintings/cypresses-van-gogh.jpg',
@@ -171,7 +171,7 @@ const guides = [
  'Si votre système actuel passe les trois essais mais que personne ne pense à reporter les envois, commencez par simplifier cette étape. Si vous ne pouvez pas reconstituer une proposition même avec des données complètes, le choix de la base mérite d’être revu.'
  ]]],
  cta:['Comparer vos options avec le studio','Prenons une vente récente, du premier message à la facture. Nous regarderons ce que vos outils couvrent déjà et ce qui mérite d’être adapté.','Parler de votre CRM','/fr/contact/'],
- refs:[['Notre approche des outils sur mesure','/fr/approach/'],['Liquid Artwork — suivi des œuvres partagées',liquid]],related:[3,0]
+ refs:[['Notre approche des outils sur mesure','/fr/approach/'],['Replywith.art — suivi des œuvres partagées',liquid]],related:[3,0]
 }
 ];
 

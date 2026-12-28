@@ -214,32 +214,32 @@
     },
     {
       "source": "/software/mail",
-      "destination": "https://goodart.works/product/sales-conversations",
+      "destination": "https://replywith.art/",
       "permanent": true
     },
     {
       "source": "/software/mail/",
-      "destination": "https://goodart.works/product/sales-conversations",
+      "destination": "https://replywith.art/",
       "permanent": true
     },
     {
       "source": "/software/mail/index.html",
-      "destination": "https://goodart.works/product/sales-conversations",
+      "destination": "https://replywith.art/",
       "permanent": true
     },
     {
       "source": "/fr/logiciels/mail",
-      "destination": "https://goodart.works/fr/product/sales-conversations",
+      "destination": "https://replywith.art/fr",
       "permanent": true
     },
     {
       "source": "/fr/logiciels/mail/",
-      "destination": "https://goodart.works/fr/product/sales-conversations",
+      "destination": "https://replywith.art/fr",
       "permanent": true
     },
     {
       "source": "/fr/logiciels/mail/index.html",
-      "destination": "https://goodart.works/fr/product/sales-conversations",
+      "destination": "https://replywith.art/fr",
       "permanent": true
     }
   ]
