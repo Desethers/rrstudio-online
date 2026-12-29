@@ -5,7 +5,7 @@ export const legacyPersonalRoutes = { fr: "/fr/logiciel-sur-mesure/", en: "/cust
 export const taskRoutes = { fr: "/fr/taches/", en: "/tasks/" };
 // Prices follow the ones shown on viewingroom.studio, liquidart.work, replywith.art and goodart.works: update both together.
 const rates = {
-  crm: { monthly: 29, annual: 279, trialDays: 7, signup: "https://viewingroom.studio/editor?sample=1" },
+  crm: { monthly: 29, annual: 279, trialDays: 7 },
   assistant: { monthly: 49, annual: 588, trialDays: 0,
     demo: { fr: "https://liquidart.work/fr#contact", en: "https://liquidart.work/#contact" },
     offer: { fr: "Offre de lancement", en: "Early access" },
@@ -14,7 +14,7 @@ const rates = {
     demo: { fr: "https://replywith.art/fr#contact", en: "https://replywith.art/#contact" },
     offer: { fr: "Offre de lancement", en: "Early access" },
     note: { fr: "Tarif réservé aux 3 premières galeries, puis 99 € par mois.", en: "Price for the first 3 galleries, then €99 a month." } },
-  inventory: { monthly: 15, annual: 144, regular: 29, trialDays: 7, signup: "https://app.goodart.works/signup",
+  inventory: { monthly: 15, annual: 144, regular: 29, trialDays: 7,
     note: { fr: "Tarif réservé aux 100 premiers comptes, puis 29 € par mois.", en: "Price for the first 100 accounts, then €29 a month." } },
 };
 export const offers = Object.entries(rates).map(([id, rate]) => ({

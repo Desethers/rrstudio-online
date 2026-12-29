@@ -152,8 +152,8 @@ for (const lang of ["fr", "en"]) {
     assert.ok(membership.includes(root + "contact/?interest=membership"));
     for (const product of products) {
       assert.ok(!membership.includes(product.name));
-      const { signup, demo } = offer(product.id);
-      assert.ok(main.includes(demo ? demo[lang] : signup || root + "contact/?plan=" + product.id + "&amp;intent=trial"));
+      const { demo } = offer(product.id);
+      assert.ok(main.includes(demo ? demo[lang] : productUrl(product, lang, "portfolio_trial").replaceAll("&", "&amp;")));
     }
     for (const route of [tasks, website]) {
       assert.ok(sitemap.includes(route));

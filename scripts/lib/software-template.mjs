@@ -52,13 +52,12 @@ const trialText = (product, lang) => {
 };
 
 function trialLink(product, lang, placement, price = "") {
-  const { signup, demo } = offer(product.id);
+  const { demo } = offer(product.id);
   const text = demo ? (lang === "fr" ? "Réserver une démo" : "Book a demo") : lang === "fr" ? "Essayer gratuitement" : "Try for free";
   const label = price ? `<span>${text}</span>${price}` : text;
-  // Trials and demos handled on the product's own website.
-  const own = demo ? demo[lang] : signup;
-  if (own) return `<a class="plan-link" href="${own}" target="_blank" rel="noopener" data-product="${product.id}" data-placement="${placement}">${label}</a>`;
-  return `<a class="plan-link" href="${home(lang)}contact/?plan=${product.id}&amp;intent=trial" data-inquiry="trial" data-product="${product.id}" data-placement="${placement}">${label}</a>`;
+  // Demos open the product site's contact form; trials open its landing page, never the sign-up form.
+  const link = demo ? `href="${demo[lang]}" data-product="${product.id}" data-placement="${placement}"` : productLink(product, lang, placement);
+  return `<a class="plan-link" ${link} target="_blank" rel="noopener">${label}</a>`;
 }
 
 export function portfolio(lang) {
