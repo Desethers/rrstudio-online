@@ -22,7 +22,7 @@ const guides = [
  'Vous pouvez consacrer le reste du message à ce que le collectionneur a remarqué pendant sa visite. Voici une réponse possible pour une œuvre fictive.'
  ],'Bonjour Marie, vous aviez raison, il s’agit bien du grand format de la série. Evening Field mesure 120 × 120 cm et son prix est de 8 000 €. Je vous joins aussi une vue de l’accrochage pour que vous puissiez apprécier son échelle.'],
  ['WhatsApp','Retrouver une fiche depuis son téléphone',[
- 'Sur WhatsApp, la recherche se fait dans une conversation dédiée avec l’assistant Reply with art. Envoyez-lui le nom de l’artiste et le titre. Il vous retourne la fiche avec le prix et la disponibilité enregistrés.',
+ 'Sur WhatsApp, la recherche se fait dans une conversation dédiée avec Reply with art. Envoyez-lui le nom de l’artiste et le titre. Il vous retourne la fiche avec le prix et la disponibilité enregistrés.',
  'Touchez « Envoyer à… » et choisissez le contact pour consigner la sélection dans son historique. Transférez ensuite vous-même la fiche depuis votre compte WhatsApp. L’assistant ne lit pas vos conversations habituelles et n’envoie rien au collectionneur.',
  'Cette distinction compte pour le suivi. Une fiche préparée pour Marie ne prouve ni son envoi effectif ni sa lecture.'
  ]],
@@ -61,14 +61,14 @@ const guides = [
  ]],
  ['Fiches','Que mettre dans une fiche d’œuvre sur WhatsApp ?',[
  'Sur un petit écran, associez une image nette à une légende courte. Indiquez si les dimensions comprennent le cadre. Pour une édition, précisez le numéro de l’exemplaire proposé. Un second visuel peut montrer le détail demandé, par exemple la tranche d’une toile ou la signature.',
- 'Si retrouver la bonne image prend trop de temps, un assistant relié à l’inventaire comme Reply with art peut préparer la fiche dans une discussion séparée. Vous la vérifiez puis la transférez au destinataire. Cette recherche dans votre base nécessite une intégration complémentaire à WhatsApp Business.'
+ 'Si retrouver la bonne image prend trop de temps, un outil relié à l’inventaire comme Reply with art peut préparer la fiche dans une discussion séparée. Vous la vérifiez puis la transférez au destinataire. Cette recherche dans votre base nécessite une intégration complémentaire à WhatsApp Business.'
  ]],
  ['Relance','Que faire une fois la fiche envoyée ?',[
  'Consignez la référence, la date et l’engagement pris. « Envoyer une vue encadrée jeudi » suffit pour qu’un collègue puisse reprendre la conversation. Si la personne demande à poursuivre par e-mail, notez ce choix et envoyez les documents sur ce canal.',
  'Une fois le rendez-vous fixé, retirez l’étiquette correspondante. Une liste courte de demandes ouvertes reste beaucoup plus facile à parcourir pendant une journée de vernissage.'
  ]]],
  cta:['Préparer vos fiches depuis WhatsApp','Montrez-nous une fiche type et les informations que vous souhaitez partager selon le destinataire.','Parler au studio','/fr/contact/'],
- refs:[['WhatsApp — utiliser les étiquettes',whatsapp],['Reply with art — assistant WhatsApp',liquid]],related:[0,3]
+ refs:[['WhatsApp — utiliser les étiquettes',whatsapp],['Reply with art — l’inventaire dans WhatsApp',liquid]],related:[0,3]
 },
 {
  cover:'/mockups/artworks/g4.jpg',

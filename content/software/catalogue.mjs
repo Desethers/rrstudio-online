@@ -2,8 +2,8 @@
 export const liquidArtwork = {
   id: "good-artworks", tab: "Mailing/Chat", tabFr: "Messagerie", name: "Reply with art", icon: "messages-square", access: "external",
   logo: "/logos/reply-with-art.svg",
-  en: "Add artwork details to a Gmail reply or share them in a WhatsApp conversation.",
-  fr: "Intégrez vos fiches d’œuvres dans vos réponses Gmail et vos conversations WhatsApp.",
+  en: "Use your inventory in your Gmail and WhatsApp conversations.",
+  fr: "Utilisez votre inventaire dans vos conversations Gmail et WhatsApp.",
   destinations: {
     en: "https://replywith.art/",
     fr: "https://replywith.art/fr",
@@ -14,7 +14,7 @@ export const legacyMailRoutes = { en: "/software/mail/", fr: "/fr/logiciels/mail
 
 export const products = [
   { id: "assistant", tab: "Assistant", name: "Liquid Artwork", logo: "/logos/liquid-artwork-wordmark.svg", icon: "sunrise", access: "demo",
-    en: "See who’s waiting for a reply, with each collector’s history.", fr: "Voyez qui attend une réponse et l’historique de chaque collectionneur.",
+    en: "The assistant that tells you who’s waiting for a reply and what was said.", fr: "L’assistant qui vous dit à qui répondre et ce qui s’est déjà dit.",
     site: { en: "https://liquidart.work/", fr: "https://liquidart.work/fr" } },
   { id: "crm", tab: "Viewing room", name: "Viewing Room Studio", logo: "/logos/viewing-room-studio.svg", icon: "presentation", access: "demo",
     en: "Send a private selection of works by link or PDF.", fr: "Envoyez une sélection d’œuvres privée, par lien ou en PDF.",

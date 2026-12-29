@@ -16,8 +16,8 @@ Viewing Room Studio, Liquid Artwork, Reply with art and Good Artworks are availa
 - [Liquid Artwork — assistant de vente et historique des collectionneurs](https://www.rrstudio.online/fr/logiciels/assistant/)
 - [Viewing Room Studio — private artwork selections](https://www.rrstudio.online/software/crm/)
 - [Viewing Room Studio — sélections d’œuvres privées](https://www.rrstudio.online/fr/logiciels/crm/)
-- [Reply with art — artwork records in Gmail and WhatsApp](https://replywith.art/)
-- [Reply with art — fiches d’œuvres dans Gmail et WhatsApp](https://replywith.art/fr)
+- [Reply with art — your inventory in Gmail and WhatsApp conversations](https://replywith.art/)
+- [Reply with art — votre inventaire dans vos conversations Gmail et WhatsApp](https://replywith.art/fr)
 - [Good Artworks — artwork records and availability](https://www.rrstudio.online/software/inventory/)
 - [Good Artworks — fiches et disponibilités](https://www.rrstudio.online/fr/logiciels/inventory/)
 

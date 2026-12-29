@@ -2,7 +2,7 @@ export default {
   assistant: {
     title: "Sales assistant for art galleries",
     headline: "Who’s waiting for a reply?",
-    intro: "Liquid Artwork knows your works, prepares what you send in Gmail and WhatsApp, and keeps each collector’s history.",
+    intro: "Liquid Artwork is your gallery’s assistant. It tells you who’s waiting for a reply, prepares what you send and keeps each collector’s history.",
     example: "Your first ten minutes after a fair",
     story: "Marie asked for dimensions on WhatsApp. Alex wanted an installation view by email. You see the requests to answer, what each collector has already received and where to start.",
     setup: "Your works are loaded from your spreadsheet or an Artlogic export. Allow about a week, with nothing to retype on your side.",
@@ -21,7 +21,7 @@ export default {
     story: "Marie loved Evening Field but hasn’t decided. Gather three works in a selection prepared for her and send the link by email or WhatsApp. She opens it without creating an account. If she asks a question, you know which work she means.",
     setup: "Import your images, add captions and choose a layout: a single work, a diptych or a triptych. The private link expires automatically after 30 days.",
     question: "How is Viewing Room Studio different from Liquid Artwork?",
-    answer: "Viewing Room Studio presents a selection to a collector. Liquid Artwork brings together your inventory, your conversations and each collector’s history. Use either application on its own or both together.",
+    answer: "Viewing Room Studio presents a selection to a collector. Liquid Artwork is an assistant: it tells you who to reply to and keeps each collector’s history. Use either application on its own or both together.",
     price: "Or €279 a year. The Private Sales plan, at €79 a month, adds collector profiles, personalized links and inquiry history.",
     controls: "Follow the selection", choices: ["Compose", "Send", "Follow up"],
     results: ["Three works gathered for Marie Beaumont.", "The private link goes out by email or WhatsApp.", "Marie opened the selection and has a question about High Tide."],

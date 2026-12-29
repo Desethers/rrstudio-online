@@ -2,7 +2,7 @@ export default {
   assistant: {
     title: "Assistant de vente pour galeries d’art",
     headline: "Qui attend encore une réponse ?",
-    intro: "Liquid Artwork connaît vos œuvres, prépare vos envois dans Gmail et WhatsApp et garde l’historique de chaque collectionneur.",
+    intro: "Liquid Artwork est l’assistant de votre galerie. Il vous dit qui attend une réponse, prépare vos envois et garde l’historique de chaque collectionneur.",
     example: "Les dix premières minutes après une foire",
     story: "Marie a demandé les dimensions sur WhatsApp. Alex attend une vue d’installation par e-mail. Vous voyez les demandes à traiter, ce que chacun a déjà reçu et par qui commencer.",
     setup: "Vos œuvres sont chargées depuis votre tableur ou un export Artlogic. Comptez environ une semaine, sans ressaisie de votre côté.",
@@ -21,7 +21,7 @@ export default {
     story: "Marie a aimé Evening Field, mais elle hésite. Réunissez trois œuvres dans une sélection à son nom et envoyez-lui le lien par e-mail ou WhatsApp. Elle l’ouvre sans créer de compte. Si elle pose une question, vous savez de quelle œuvre elle parle.",
     setup: "Importez vos images, ajoutez les légendes et choisissez une mise en page : œuvre seule, diptyque ou triptyque. Le lien privé expire automatiquement après 30 jours.",
     question: "Quelle différence entre Viewing Room Studio et Liquid Artwork ?",
-    answer: "Viewing Room Studio sert à présenter une sélection à un collectionneur. Liquid Artwork réunit votre inventaire, vos échanges et l’historique de vos collectionneurs. Les deux logiciels peuvent être utilisés séparément ou ensemble.",
+    answer: "Viewing Room Studio sert à présenter une sélection à un collectionneur. Liquid Artwork est un assistant : il vous dit à qui répondre et garde l’historique de chaque collectionneur. Les deux logiciels peuvent être utilisés séparément ou ensemble.",
     price: "Ou 279 € par an. La formule Private Sales, à 79 € par mois, ajoute les fiches collectionneurs, les liens personnalisés et l’historique des demandes.",
     controls: "Suivre la sélection", choices: ["Composer", "Envoyer", "Suivre"],
     results: ["Trois œuvres réunies pour Marie Beaumont.", "Le lien privé part par e-mail ou WhatsApp.", "Marie a ouvert la sélection et pose une question sur High Tide."],
