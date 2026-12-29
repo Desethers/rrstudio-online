@@ -13,7 +13,7 @@ export const liquidArtwork = {
 export const legacyMailRoutes = { en: "/software/mail/", fr: "/fr/logiciels/mail/" };
 
 export const products = [
-  { id: "assistant", tab: "Assistant", name: "Liquid Artwork", logo: "/logos/liquid-artwork-wordmark.svg", icon: "sunrise", access: "demo",
+  { id: "assistant", tab: "Assistant", name: "Liquid Artwork", logo: "/logos/liquid-artworks.webp", icon: "sunrise", access: "demo",
     en: "The assistant that tells you who’s waiting for a reply and what was said.", fr: "L’assistant qui vous dit à qui répondre et ce qui s’est déjà dit.",
     site: { en: "https://liquidart.work/", fr: "https://liquidart.work/fr" } },
   { id: "crm", tab: "Viewing room", name: "Viewing Room Studio", logo: "/logos/viewing-room-studio.svg", icon: "presentation", access: "demo",

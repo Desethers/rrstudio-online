@@ -13,7 +13,7 @@ const sitemap = [...read("/public/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)]
 
 test("Product tabs describe the use case and each brand has its own logo", () => {
   assert.deepEqual(products.map(({ tab, name, logo }) => [tab, name, logo]), [
-    ["Assistant", "Liquid Artwork", "/logos/liquid-artwork-wordmark.svg"],
+    ["Assistant", "Liquid Artwork", "/logos/liquid-artworks.webp"],
     ["Viewing room", "Viewing Room Studio", "/logos/viewing-room-studio.svg"],
     ["Mailing/Chat", "Reply with art", "/logos/reply-with-art.svg"],
     ["Inventory", "Good Artworks", "/logos/good-artworks.webp"],
