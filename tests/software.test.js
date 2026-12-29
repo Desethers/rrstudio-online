@@ -13,8 +13,8 @@ const sitemap = [...read("/public/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)]
 
 test("Product tabs describe the use case and each brand has its own logo", () => {
   assert.deepEqual(products.map(({ tab, name, logo }) => [tab, name, logo]), [
-    ["Assistant", "The Daywork", "/logos/the-daywork.svg"],
-    ["CRM", "Collector Name", "/logos/collector-name.svg"],
+    ["Assistant", "Liquid Artwork", "/logos/liquid-artwork-wordmark.svg"],
+    ["Viewing room", "Viewing Room Studio", "/logos/viewing-room-studio.svg"],
     ["Mailing/Chat", "Reply with art", "/logos/reply-with-art.svg"],
     ["Inventory", "Good Artworks", "/logos/good-artworks.webp"],
   ]);
@@ -74,7 +74,10 @@ for (const lang of ["en", "fr"]) {
       assert.ok(html.includes(`src="${product.logo}" alt="${product.name}"`));
       assert.equal(schema["@type"], "SoftwareApplication");
       assert.equal(schema.url, origin + path);
-      for (const intent of ["price", "demo"]) {
+      // Products with a demo on their own site send the demo request there.
+      const { demo } = offer(product.id);
+      if (demo) assert.ok(html.includes(`href="${demo[lang]}"`));
+      for (const intent of demo ? ["price"] : ["price", "demo"]) {
         const contactPath = lang === "fr" ? "/fr/contact/" : "/contact/";
         assert.ok(html.includes(`href="${contactPath}?product=${product.id}&amp;intent=${intent}"`));
       }

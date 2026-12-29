@@ -16,7 +16,7 @@ const demos = {
     scene.querySelectorAll(".ps-gr__pills span").forEach((el, i) => el.classList.toggle("is-on", index === i));
   },
   crm(index) {
-    scene.querySelectorAll(".history-entry").forEach((el, i) => el.classList.toggle("is-selected", index === i));
+    scene.querySelectorAll(".vr-status").forEach((el, i) => el.classList.toggle("is-on", index === i));
   },
   assistant(index) {
     select(".ps-gos__avatar").textContent = ["MB", "AM", "LP"][index];

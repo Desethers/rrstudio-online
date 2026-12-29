@@ -303,24 +303,24 @@
 .software-example .ps-compose-window { height: 400px; }
 .software-example .ps-compose-artwork > img { display: block; width: 100%; height: 166px; object-fit: contain; }
 .software-example .ps-compose-body { padding-top: 18px; }
-.history-profile { padding: 26px 22px; }
-.history-name, .history-entry { display: flex; align-items: center; gap: 14px; }
-.history-name { font-size: 19px; font-weight: 500; margin: 0 0 24px 6px; letter-spacing: -.045em; }
-.history-name > span {
-  border-radius: 50%;
-  background: #f1ece4;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  color: #805939;
-  font-size: 16px;
-}
-.history-profile small { display: block; font-size: 12px; color: #73736f; font-weight: 400; letter-spacing: normal; }
-.history-entry { padding: 13px 10px; border-radius: 10px; min-height: 91px; }
-.history-entry.is-selected, .portfolio .history-entry:last-child { background: var(--surface-soft); }
-.history-entry img { width: 58px; height: 58px; border-radius: 5px; object-fit: cover; }
-.history-entry p { margin-top: 4px; font-size: 13px; }
+.vr-room { display: flex; flex-direction: column; height: 100%; padding: 24px 24px 0; }
+.vr-room p { margin: 0; }
+.vr-kicker { font-size: 11px; color: #858581; }
+.vr-for { font-size: 19px; font-weight: 500; letter-spacing: -.045em; }
+.vr-room figure { margin: 0; min-width: 0; }
+.vr-room img { display: block; width: 100%; object-fit: cover; border-radius: 4px; }
+.vr-room figcaption { margin-top: 6px; font-size: 11px; line-height: 1.4; }
+.vr-room small { display: block; font-size: 10px; color: #858581; }
+.vr-main { margin-top: 14px !important; }
+.vr-main img { height: 126px; }
+.vr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.vr-pair img { height: 64px; }
+.vr-foot { margin: auto -24px 0; padding: 0 24px; border-top: 1px solid #ecebe8; }
+.vr-status { display: none; align-items: center; gap: 8px; height: 46px; font-size: 12px; }
+.vr-status.is-on { display: flex; }
+.vr-status i { width: 7px; height: 7px; border-radius: 50%; background: #4f9a6b; }
+.vr-status b { font-weight: 500; }
+.vr-status span { margin-left: auto; color: #73736f; }
 
 /* Software pages */
 .software-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }

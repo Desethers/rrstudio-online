@@ -3,16 +3,19 @@ import { products } from "./catalogue.mjs";
 export const planRoutes = { fr: "/fr/logiciels/", en: "/software/" };
 export const legacyPersonalRoutes = { fr: "/fr/logiciel-sur-mesure/", en: "/custom-software/" };
 export const taskRoutes = { fr: "/fr/taches/", en: "/tasks/" };
-// Reply with art and Good Artworks follow the prices shown on replywith.art and goodart.works: update both together.
+// Prices follow the ones shown on viewingroom.studio, liquidart.work, replywith.art and goodart.works: update both together.
 const rates = {
-  crm: { monthly: 29, annual: 290, trialDays: 14 },
-  assistant: { monthly: 9, annual: 90, trialDays: 14 },
+  crm: { monthly: 29, annual: 279, trialDays: 7, signup: "https://viewingroom.studio/editor?sample=1" },
+  assistant: { monthly: 49, annual: 588, trialDays: 0,
+    demo: { fr: "https://liquidart.work/fr#contact", en: "https://liquidart.work/#contact" },
+    offer: { fr: "Offre de lancement", en: "Early access" },
+    note: { fr: "Tarif réservé aux 3 premières galeries, puis 99 € par mois.", en: "Price for the first 3 galleries, then €99 a month." } },
   "good-artworks": { monthly: 49, annual: 588, trialDays: 0,
     demo: { fr: "https://replywith.art/fr#contact", en: "https://replywith.art/#contact" },
     offer: { fr: "Offre de lancement", en: "Early access" },
-    note: { fr: "Tarif réservé aux 3 premières galeries, puis 99 € par mois.", en: "Price for the first 3 galleries, then €99 a month." } },
+    note: { fr: "Tarif réservé aux 3 premières galeries, puis 99 € par mois.", en: "Price for the first 3 galleries, then €99 a month." } },
   inventory: { monthly: 15, annual: 144, regular: 29, trialDays: 7, signup: "https://app.goodart.works/signup",
-    note: { fr: "Tarif réservé aux 100 premiers comptes, puis 29 € par mois.", en: "Price for the first 100 accounts, then €29 a month." } },
+    note: { fr: "Tarif réservé aux 100 premiers comptes, puis 29 € par mois.", en: "Price for the first 100 accounts, then €29 a month." } },
 };
 export const offers = Object.entries(rates).map(([id, rate]) => ({
   ...products.find(product => product.id === id), ...rate,

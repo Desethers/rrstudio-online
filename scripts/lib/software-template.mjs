@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { Contact, Sunrise, GalleryVerticalEnd, MessagesSquare, Wrench } from "lucide";
+import { Presentation, Sunrise, GalleryVerticalEnd, MessagesSquare, Wrench } from "lucide";
 import { liquidArtwork, products, productUrl } from "../../content/software/catalogue.mjs";
 import { offer, planRoutes, taskRoutes, money, priceLabel } from "../../content/software/plans.mjs";
 import { catalogue, cost } from "../../src/catalogue.js";
@@ -8,7 +8,7 @@ import french from "../../content/software/fr.mjs";
 import { escapeHtml as e } from "./article-template.mjs";
 
 const origin = "https://www.rrstudio.online";
-const icons = { wrench: Wrench, contact: Contact, sunrise: Sunrise, "gallery-vertical-end": GalleryVerticalEnd, "messages-square": MessagesSquare };
+const icons = { wrench: Wrench, presentation: Presentation, sunrise: Sunrise, "gallery-vertical-end": GalleryVerticalEnd, "messages-square": MessagesSquare };
 const home = lang => lang === "fr" ? "/fr/" : "/";
 function icon(product) {
   const shapes = icons[product.icon].map(([tag, attrs]) => {
@@ -23,21 +23,6 @@ const copy = (product, lang) => (lang === "fr" ? french : english)[product.id];
 function readScene(id, lang) {
   const file = new URL(`../../content/software/scenes/${id}.${lang}.html`, import.meta.url);
   return readFileSync(file, "utf8").trim();
-}
-
-function scene(product, lang) {
-  const fr = lang === "fr";
-  if (product.id !== "crm") return readScene(product.id, lang);
-  const data = copy(product, lang);
-  const records = data.choices.map((label, index) => `<div class="history-entry">
-    <img alt="" src="/mockups/gmail/painting-${["05", "01", "08"][index]}.jpg">
-    <div><small>${fr ? ["16 mai", "7 juin", "11 juin"][index] : ["16 May", "7 June", "11 June"][index]} · ${e(label)}</small><p>${e(data.results[index])}</p></div>
-  </div>`);
-  return `<div class="product-scene" role="img" aria-label="${fr ? "Historique de trois échanges avec Marie" : "Three exchanges with Marie"}">
-    <div class="ps-stage" aria-hidden="true"><div class="history-profile">
-      <div class="history-name"><span>MB</span><div>Marie Beaumont<small>Paris · France</small></div></div>
-      ${records.join("")}
-    </div></div></div>`;
 }
 
 export function productLink(product, lang, placement) {
@@ -61,7 +46,8 @@ function liquidArtworkExample(lang) {
 }
 
 const trialText = (product, lang) => {
-  const days = offer(product.id).trialDays;
+  const { trialDays: days, offer: launch } = offer(product.id);
+  if (!days) return launch[lang];
   return lang === "fr" ? `${days} jours d’essai sans carte` : `${days} days free, no card required`;
 };
 
@@ -91,7 +77,7 @@ export function portfolio(lang) {
               <small>${offer(product.id).demo ? (fr ? "Offre de lancement, sans engagement" : "Early access, no commitment") : `${offer(product.id).trialDays} ${fr ? "jours sans carte bancaire" : "days, no card required"}`}</small>
             </div>
           </div>
-          ${product.id === liquidArtwork.id ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>`}
+          ${product.id === liquidArtwork.id ? liquidArtworkExample(lang) : `<div class="software-example" data-scene="${product.id}">${readScene(product.id, lang)}</div>`}
         </article>`);
   return `<section class="portfolio" id="products" aria-labelledby="software-promo-title">
         <h2 id="software-promo-title">${fr ? "Des logiciels pensés pour le quotidien des galeries." : "Software designed around the way galleries work."}</h2>
@@ -157,10 +143,10 @@ ${header}
       <p class="software-lead">${e(data.intro)}</p>
       <noscript><a class="svc-pill" href="${demoByEmail}">${demo}</a></noscript>
       <span class="plan-rate">${priceLabel(product.id, lang)} · ${fr ? "par galerie" : "per gallery"} · ${trialText(product, lang)}</span>
-      <div class="software-actions">${trialLink(product, lang, "product_trial")}${cta("demo", demo)}</div>
+      <div class="software-actions">${trialLink(product, lang, "product_trial")}${offer(product.id).demo ? "" : cta("demo", demo)}</div>
     </header>
     <div class="software-demo">
-      <div class="software-example" data-scene="${product.id}">${scene(product, lang)}</div>
+      <div class="software-example" data-scene="${product.id}">${readScene(product.id, lang)}</div>
       <div class="demo-picker" data-results="${selection}" hidden>
         <p id="controls">${e(data.controls)}</p>
         <div role="group" aria-labelledby="controls">${labels.join("")}</div>
@@ -230,7 +216,6 @@ ${header}
   <h1>${title}</h1>
   <p class="launch-note">${lead}</p>
   ${rows.join("\n  ")}
-  <p class="launch-note">${fr ? "The Daywork et Collector Name : 14 jours d’essai, tarifs garantis 12 mois et deux mois offerts en paiement annuel. Installation accompagnée pour les 10 premières galeries." : "The Daywork and Collector Name: 14-day trial, prices locked for 12 months and two months free on annual plans. Guided setup for the first 10 galleries."}</p>
   <a class="membership-invite" href="${home(lang)}#membership">
     <strong>Studio Membership →</strong>
     <span>${fr ? "Besoin de relier votre inventaire, votre site et vos outils d’IA ? Découvrez le suivi technique du studio." : "Need to connect your inventory, website and AI tools? Explore ongoing support from the studio."}</span>

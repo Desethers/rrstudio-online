@@ -184,7 +184,7 @@ export default {
       "/fr/migration-inventaire-art/"
     ],
     [
-      "Suivre les demandes avec The Daywork",
+      "Suivre les demandes avec Liquid Artwork",
       "/fr/logiciels/assistant/"
     ],
     [

@@ -13,10 +13,12 @@ export const liquidArtwork = {
 export const legacyMailRoutes = { en: "/software/mail/", fr: "/fr/logiciels/mail/" };
 
 export const products = [
-  { id: "assistant", tab: "Assistant", name: "The Daywork", logo: "/logos/the-daywork.svg", icon: "sunrise", access: "demo",
-    en: "See who’s waiting for a reply today.", fr: "Voyez qui attend une réponse aujourd’hui." },
-  { id: "crm", tab: "CRM", name: "Collector Name", logo: "/logos/collector-name.svg", icon: "contact", access: "demo",
-    en: "See which works you’ve shown a collector.", fr: "Retrouvez les œuvres présentées à un collectionneur." },
+  { id: "assistant", tab: "Assistant", name: "Liquid Artwork", logo: "/logos/liquid-artwork-wordmark.svg", icon: "sunrise", access: "demo",
+    en: "See who’s waiting for a reply, with each collector’s history.", fr: "Voyez qui attend une réponse et l’historique de chaque collectionneur.",
+    site: { en: "https://liquidart.work/", fr: "https://liquidart.work/fr" } },
+  { id: "crm", tab: "Viewing room", name: "Viewing Room Studio", logo: "/logos/viewing-room-studio.svg", icon: "presentation", access: "demo",
+    en: "Send a private selection of works by link or PDF.", fr: "Envoyez une sélection d’œuvres privée, par lien ou en PDF.",
+    site: { en: "https://viewingroom.studio/", fr: "https://viewingroom.studio/fr" } },
   liquidArtwork,
   { id: "inventory", tab: "Inventory", tabFr: "Inventaire", name: "Good Artworks", logo: "/logos/good-artworks.webp", icon: "gallery-vertical-end", access: "demo",
     en: "Check which works are available, reserved or sold.", fr: "Vérifiez les disponibilités, les réservations et les ventes.",

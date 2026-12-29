@@ -6,13 +6,13 @@ Le catalogue décrit les produits commercialisés individuellement. Les prestati
 
 1. Dans `catalogue.mjs`, choisir un identifiant stable, un nom public, un libellé d’onglet `tab`, un logo SVG, une icône et une phrase par langue. Garder le même identifiant lors d’un changement de marque. Seules les offres confirmées figurent dans ce fichier.
 2. Pour un domaine indépendant, renseigner `destinations.en` et `destinations.fr`. Pour une page locale, ajouter les deux textes dans `en.mjs` et `fr.mjs`. Les routes prennent les formes `/software/{id}/` et `/fr/logiciels/{id}/`.
-3. Préparer l’aperçu en français et anglais dans `scenes/`. La scène CRM est construite dans `scripts/lib/software-template.mjs` à partir de ses exemples. Les interactions des pages locales sont dans `src/software.js`. Sans interaction, l’aperçu reste fixe. Présenter des exemples fictifs sans coordonnées client.
+3. Préparer l’aperçu en français et anglais dans `scenes/`. Les interactions des pages locales sont dans `src/software.js`. Sans interaction, l’aperçu reste fixe. Présenter des exemples fictifs sans coordonnées client.
 4. Confirmer le mode d’accès et le tarif. Les pages actuelles proposent une demande de démonstration ou de prix. Aucun montant ni abonnement commun n’est présumé. Si l’offre ne permet pas de démo, adapter le parcours et sa validation avant de la publier.
 5. Mettre à jour les liens éditoriaux utiles et `public/llms.txt`. Exécuter `npm run build` et `npm test`. Versionner les HTML générés, le sitemap et les routes avec les sources. Lors d’un départ vers un domaine propre, prévoir explicitement les redirections des anciennes pages.
 
 ## Logos Figma
 
-Le logo de l’onglet CRM provient du [cadre Collector Name 1684:1084 dans Figma](https://www.figma.com/design/GxEO7TW762qtkE6mwZWdYB/Good-Artworks?node-id=1684-1084). Le calque de texte vectorisé est conservé dans `public/logos/collector-name.svg`.
+Les logos `viewing-room-studio.svg` et `liquid-artwork-wordmark.svg` reprennent les en-têtes de viewingroom.studio (Inter) et liquidart.work (Noto Sans), en tracés. Viewing Room Studio garde l’identifiant historique `crm` et Liquid Artwork l’identifiant `assistant` : leurs URL locales ne changent pas.
 
 Le logo de l’onglet Inventory, `public/logos/good-artworks.webp`, est celui du site goodart.works (`good-artworks-logo.webp`). Le logo de l’onglet Messagerie, `public/logos/reply-with-art.svg`, est celui du site replywith.art.
 

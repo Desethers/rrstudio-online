@@ -4,7 +4,7 @@
 
 ## Independent software
 
-Collector Name, The Daywork, Reply with art and Good Artworks are available separately. Collector Name (€29 a month) and The Daywork (€9 a month) have a 14-day trial on request. Good Artworks costs €15 a month, or €144 a year, for the first 100 accounts (then €29 a month), with a 7-day trial. Reply with art costs €49 a month for the first 3 galleries, then €99, with a demo on request. Studio Membership covers AI setup, integrations, website and inventory support, one request at a time, with one-off tasks and R.R Studio software included. It gives a gallery two days of studio work a month, for €700 per month including VAT. The Workshop is a half-day session to put Claude or ChatGPT to work on a real case, for €350 including VAT. New websites, redesigns and migrations are quoted separately.
+Viewing Room Studio, Liquid Artwork, Reply with art and Good Artworks are available separately. Viewing Room Studio costs €29 a month, or €279 a year, with a 7-day trial. Liquid Artwork costs €49 a month for the first 3 galleries, then €99, with a demo on request. Good Artworks costs €15 a month, or €144 a year, for the first 100 accounts (then €29 a month), with a 7-day trial. Reply with art costs €49 a month for the first 3 galleries, then €99, with a demo on request. Studio Membership covers AI setup, integrations, website and inventory support, one request at a time, with one-off tasks and R.R Studio software included. It gives a gallery two days of studio work a month, for €700 per month including VAT. The Workshop is a half-day session to put Claude or ChatGPT to work on a real case, for €350 including VAT. New websites, redesigns and migrations are quoted separately.
 
 - [One-off tasks](https://www.rrstudio.online/tasks/)
 - [Tâches à la carte](https://www.rrstudio.online/fr/taches/)
@@ -12,10 +12,10 @@ Collector Name, The Daywork, Reply with art and Good Artworks are available sepa
 - [Software plans and estimates](https://www.rrstudio.online/software/)
 - [Logiciels et tarifs de lancement](https://www.rrstudio.online/fr/logiciels/)
 
-- [The Daywork — daily collector follow-ups](https://www.rrstudio.online/software/assistant/)
-- [The Daywork — demandes à traiter](https://www.rrstudio.online/fr/logiciels/assistant/)
-- [Collector Name — collector history](https://www.rrstudio.online/software/crm/)
-- [Collector Name — historique des relations](https://www.rrstudio.online/fr/logiciels/crm/)
+- [Liquid Artwork — sales assistant and collector history](https://www.rrstudio.online/software/assistant/)
+- [Liquid Artwork — assistant de vente et historique des collectionneurs](https://www.rrstudio.online/fr/logiciels/assistant/)
+- [Viewing Room Studio — private artwork selections](https://www.rrstudio.online/software/crm/)
+- [Viewing Room Studio — sélections d’œuvres privées](https://www.rrstudio.online/fr/logiciels/crm/)
 - [Reply with art — artwork records in Gmail and WhatsApp](https://replywith.art/)
 - [Reply with art — fiches d’œuvres dans Gmail et WhatsApp](https://replywith.art/fr)
 - [Good Artworks — artwork records and availability](https://www.rrstudio.online/software/inventory/)
