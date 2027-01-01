@@ -12,7 +12,7 @@ Le catalogue décrit les produits commercialisés individuellement. Les prestati
 
 ## Logos Figma
 
-Le logo `viewing-room-studio.svg` reprend l’en-tête de viewingroom.studio (Inter), en tracés. Le logo `liquid-artworks.webp` est le fichier original du projet Liquid Art.Work (`public/logos/liquid-artworks.png`), rogné à gauche et en bas. Viewing Room Studio garde l’identifiant historique `crm` et Liquid Artwork l’identifiant `assistant` : leurs URL locales ne changent pas.
+Le logo `viewing-room-studio.svg` reprend l’en-tête de viewingroom.studio (Inter), en tracés. Le fichier `liquid-art.svg` reprend le logo 05 de Liquid Art avec une goutte dans le A. Viewing Room Studio garde l’identifiant historique `crm` et Liquid Art l’identifiant `assistant` : leurs URL locales ne changent pas.
 
 Le logo de l’onglet Inventory, `public/logos/good-artworks.webp`, est celui du site goodart.works (`good-artworks-logo.webp`). Le logo de l’onglet Messagerie, `public/logos/reply-with-art.svg`, est celui du site replywith.art.
 

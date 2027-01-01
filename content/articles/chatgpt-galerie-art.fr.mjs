@@ -184,7 +184,7 @@ export default {
       "/fr/migration-inventaire-art/"
     ],
     [
-      "Suivre les demandes avec Liquid Artwork",
+      "Suivre les demandes avec Liquid Art",
       "/fr/logiciels/assistant/"
     ],
     [

@@ -4,7 +4,7 @@
 
 ## Independent software
 
-Viewing Room Studio, Liquid Artwork, Reply with art and Good Artworks are available separately. Viewing Room Studio costs €29 a month, or €279 a year, with a 7-day trial. Liquid Artwork costs €49 a month for the first 3 galleries, then €99, with a demo on request. Good Artworks costs €15 a month, or €144 a year, for the first 100 accounts (then €29 a month), with a 7-day trial. Reply with art costs €49 a month for the first 3 galleries, then €99, with a demo on request. Studio Membership covers AI setup, integrations, website and inventory support, one request at a time, with one-off tasks and R.R Studio software included. It gives a gallery two days of studio work a month, for €700 per month including VAT. The Workshop is a half-day session to put Claude or ChatGPT to work on a real case, for €350 including VAT. New websites, redesigns and migrations are quoted separately.
+Viewing Room Studio, Liquid Art, Reply with art and Good Artworks are available separately. Viewing Room Studio costs €29 a month, or €279 a year, with a 7-day trial. Liquid Art costs €49 a month for the first 3 galleries, then €99, with a demo on request. Good Artworks costs €15 a month, or €144 a year, for the first 100 accounts (then €29 a month), with a 7-day trial. Reply with art costs €49 a month for the first 3 galleries, then €99, with a demo on request. Studio Membership covers AI setup, integrations, website and inventory support, one request at a time, with one-off tasks and R.R Studio software included. It gives a gallery two days of studio work a month, for €700 per month including VAT. The Workshop is a half-day session to put Claude or ChatGPT to work on a real case, for €350 including VAT. New websites, redesigns and migrations are quoted separately.
 
 - [One-off tasks](https://www.rrstudio.online/tasks/)
 - [Tâches à la carte](https://www.rrstudio.online/fr/taches/)
@@ -12,8 +12,8 @@ Viewing Room Studio, Liquid Artwork, Reply with art and Good Artworks are availa
 - [Software plans and estimates](https://www.rrstudio.online/software/)
 - [Logiciels et tarifs de lancement](https://www.rrstudio.online/fr/logiciels/)
 
-- [Liquid Artwork — sales assistant and collector history](https://www.rrstudio.online/software/assistant/)
-- [Liquid Artwork — assistant de vente et historique des collectionneurs](https://www.rrstudio.online/fr/logiciels/assistant/)
+- [Liquid Art — sales assistant and collector history](https://www.rrstudio.online/software/assistant/)
+- [Liquid Art — assistant de vente et historique des collectionneurs](https://www.rrstudio.online/fr/logiciels/assistant/)
 - [Viewing Room Studio — private artwork selections](https://www.rrstudio.online/software/crm/)
 - [Viewing Room Studio — sélections d’œuvres privées](https://www.rrstudio.online/fr/logiciels/crm/)
 - [Reply with art — your inventory in Gmail and WhatsApp conversations](https://replywith.art/)

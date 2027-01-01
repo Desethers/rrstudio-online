@@ -75,7 +75,7 @@ export default {
     ['AI for art galleries','/ai-for-art-galleries/'],
     ["Drafting a reply to a collector", "/guides/gallery-email-automation/"],
     ['Artwork inventory cleanup and migration','/art-inventory-migration/'],
-    ['Review collector requests with Liquid Artwork','/software/assistant/'],
+    ['Review collector requests with Liquid Art','/software/assistant/'],
     ['Our approach','/approach/']
   ]
 };

@@ -40,11 +40,11 @@ test("Software estimates validate the combination and recalculate totals before 
   assert.equal(send.mock.calls.length, 0);
   assert.equal(await submit(["crm", "assistant"]), 200);
   const message = JSON.parse(send.mock.calls[0].arguments[1].body);
-  assert.match(message.subject, /Viewing Room Studio, Liquid Artwork/);
+  assert.match(message.subject, /Viewing Room Studio, Liquid Art\b/);
   assert.match(message.text, /867 €/);
   assert.equal(await submit(["assistant"]), 200);
   const solo = JSON.parse(send.mock.calls[1].arguments[1].body);
-  assert.match(solo.subject, /Liquid Artwork/);
+  assert.match(solo.subject, /Liquid Art\b/);
   assert.doesNotMatch(solo.subject, /Viewing Room Studio/);
   assert.match(solo.text, /588 €/);
   assert.equal(await submit(["inventory"], {intent:"custom"}), 400);

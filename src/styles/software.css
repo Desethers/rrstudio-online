@@ -133,7 +133,7 @@
   height: auto;
 }
 #panel-good-artworks .portfolio-logo { width: 280px; }
-#panel-assistant .portfolio-logo { width: 150px; margin-bottom: 28px; }
+#panel-assistant .portfolio-logo { width: 208px; }
 .portfolio-copy p {
   margin: 22px 0 10px;
   max-width: 29ch;
@@ -327,7 +327,7 @@
 /* Software pages */
 .software-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .software-name img { width: min(52vw, 196px); height: auto; }
-.software-name img[src*="liquid-artworks"] { width: 120px; }
+.software-name img[src$="/liquid-art.svg"] { width: min(48vw, 152px); }
 .software-name span { font-size: 15px; color: #696965; font-weight: 400; }
 .software-page h1 { margin-top: 30px; }
 .software-lead { margin: 26px 0 34px; font-size: 20px; color: #61615e; line-height: 1.52; }
@@ -387,7 +387,7 @@
   .portfolio-copy h3 { font-size: 31px; }
   .portfolio-logo { width: 230px; }
   #panel-good-artworks .portfolio-logo { width: 190px; }
-  #panel-assistant .portfolio-logo { width: 112px; margin-bottom: 24px; }
+  #panel-assistant .portfolio-logo { width: 156px; }
   .portfolio-copy { text-align: left; min-width: 0; }
   .portfolio-copy p { margin: 20px 0 10px; font-size: 18px; }
   .portfolio-copy a { font-size: 13px; padding: 12px 20px; }
