@@ -10,10 +10,10 @@
   margin: auto;
   max-width: 1280px;
 }
-.brand {
-  font-size: 16px;
-  letter-spacing: -0.4px;
-  line-height: 24px;
+.brand img {
+  display: block;
+  height: auto;
+  width: 120px;
 }
 .nav {
   display: flex;
@@ -14494,10 +14494,10 @@ main > .studio-statement.personal {
   }
 }
 .brand {
-  transition: color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 .brand:hover {
-  color: rgba(17, 17, 16, 0.75);
+  opacity: 0.75;
 }
 
 /* Collapsed task cards: no "Add task" button (it lives in the expanded card) and a larger glyph. */
@@ -15201,7 +15201,6 @@ img.cg__avatar { display: block; object-fit: cover; background: none; }
   .hero .hero__actions a { font-size: 13px; }
 }
 
-.brand { white-space: nowrap; }
 
 .tasks-more { margin: 32px 0 0; text-align: center; font-size: 15px; line-height: 1.5; color: #5f5f5b; }
 .tasks-more a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

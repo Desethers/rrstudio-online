@@ -73,7 +73,7 @@ export function renderHeader({ lang, route, other }) {
   });
   return `<header class="header">
       <div class="header__inner">
-        <a class="brand" href="${route === home ? "#top" : home}"${route === home ? "" : ` aria-label="${fr ? "Accueil R.R Studio" : "R.R Studio home"}"`}>R.R <span>Studio</span></a>
+        <a class="brand" href="${route === home ? "#top" : home}"${route === home ? "" : ` aria-label="${fr ? "Accueil R.R Studio" : "R.R Studio home"}"`}><img src="/logos/rr-studio.png" alt="R.R Studio" width="120" height="28" /></a>
         <nav class="nav" id="site-nav" aria-label="${fr ? "Navigation principale" : "Main navigation"}">
           <ul class="nav-list">
             ${items.join("\n            ")}
