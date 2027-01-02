@@ -19,6 +19,8 @@ import { initFooterCurtain } from "./footer-curtain.js";
 import {
   BadgeCheck,
   BadgeEuro,
+  CalendarDays,
+  IdCard,
   createIcons,
   Plug,
 } from "lucide";
@@ -1254,7 +1256,7 @@ initTaskWheel(document.querySelector(".task-wheel"));
 initWorkshopList(document.querySelector(".workshop-list"));
 
 
-createIcons({ icons: { BadgeCheck, BadgeEuro, Plug } });
+createIcons({ icons: { BadgeCheck, BadgeEuro, CalendarDays, IdCard, Plug } });
 
 function initCatalogue() {
   document.querySelector(".task-filters").addEventListener("click", (event) => {

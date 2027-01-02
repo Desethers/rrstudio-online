@@ -23,3 +23,43 @@ main:has(> .offers) {
     & > .hero .hero__actions { flex-direction: column; align-items: stretch; width: min(100%, 300px); margin-inline: auto; }
   }
 }
+
+.hero .hero__actions a {
+  position: relative;
+  --reveal: 360ms cubic-bezier(.2,.75,.23,1);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid currentColor;
+    border-radius: inherit;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--reveal);
+    pointer-events: none;
+  }
+  & > span {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    transition: transform var(--reveal);
+  }
+  & > span svg {
+    position: absolute;
+    right: 100%;
+    width: 17px;
+    height: 17px;
+    stroke-width: 1.7;
+    opacity: 0;
+    transform: translateX(4px) scale(.6);
+    transition: transform var(--reveal), opacity var(--reveal);
+  }
+  &:is(:hover, :focus-visible) {
+    &::after { clip-path: inset(0); }
+    & > span { transform: translateX(12px); }
+    & > span svg { opacity: 1; transform: translateX(-8px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    --reveal: 0s;
+  }
+}

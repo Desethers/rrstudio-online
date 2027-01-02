@@ -3806,20 +3806,6 @@ h1 {
     transform: none;
   }
 }
-/* The arrow leans out on hover, and comes back on its own. */
-.hero__actions .button span {
-  display: inline-block;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hero__actions .button:hover span,
-.hero__actions .button:focus-visible span {
-  transform: translateX(5px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero__actions .button span {
-    transition: none;
-  }
-}
 
 /* Below 640px the hero keeps the tuned mobile scale defined above; these
    rules only restore values the desktop block would otherwise win on. */
